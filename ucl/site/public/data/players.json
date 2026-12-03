@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-02T12:21:17.167110+00:00",
+ "generatedAt": "2026-12-03T16:26:44.601773+00:00",
  "season": "2026-27",
  "tour": 90,
  "matchday": 6,
@@ -17,7 +17,7 @@
  "subsAllowed": 2,
  "checklist": [
   "MD6 spans 2 days (2026-12-08, 2026-12-09) \u2014 up to 2 manual subs allowed.",
-  "Captain L. Yamal (Tue). If he scores 7 or fewer, switch the armband to K. Mbapp\u00e9 before Wed's kick-offs \u2014 the switch is one-way.",
+  "Captain Bruno Fernandes (Tue). If he scores 7 or fewer, switch the armband to K. Mbapp\u00e9 before Wed's kick-offs \u2014 the switch is one-way.",
   "After day 1, reassess: move the armband to an unstarted player if your captain blanked. Top-5000 do this 44.6% of the time; average 6.1%.",
   "Sub out anyone who did not play, before the next day kicks off.",
   "WARNING: any manual change \u2014 a sub, a captain switch, even reordering the bench \u2014 disables auto-subs for this whole matchday, and reverting does not restore them."
@@ -53,27 +53,6 @@
    "status": "",
    "day": "2026-12-09",
    "priorPoints": 48
-  },
-  {
-   "id": 250176450,
-   "name": "L. Yamal",
-   "pos": "MID",
-   "team": "Barcelona",
-   "teamId": 50080,
-   "value": 10.2,
-   "points": 6.26,
-   "minutes": 79,
-   "minutesSource": "observed_ucl",
-   "minutesTrusted": true,
-   "minutesNote": "UCL minutes share, this season + last at this club",
-   "pStart": 1.0,
-   "canCaptain": true,
-   "opponentAdj": 1.079,
-   "owned": 36.0,
-   "recoveriesPer90": 2.0,
-   "status": "",
-   "day": "2026-12-08",
-   "priorPoints": 41
   },
   {
    "id": 250078886,
@@ -263,6 +242,27 @@
    "status": "",
    "day": "2026-12-08",
    "priorPoints": 37
+  },
+  {
+   "id": 250171184,
+   "name": "M. Olise",
+   "pos": "MID",
+   "team": "Bayern M\u00fcnchen",
+   "teamId": 50037,
+   "value": 9.1,
+   "points": 5.22,
+   "minutes": 65,
+   "minutesSource": "observed_ucl",
+   "minutesTrusted": true,
+   "minutesNote": "UCL minutes share, this season + last at this club",
+   "pStart": 0.88,
+   "canCaptain": true,
+   "opponentAdj": 1.224,
+   "owned": 25.0,
+   "recoveriesPer90": null,
+   "status": "",
+   "day": "2026-12-08",
+   "priorPoints": 23
   },
   {
    "id": 250153621,
@@ -4332,7 +4332,7 @@
    "pStart": 1.0,
    "canCaptain": true,
    "opponentAdj": 1.079,
-   "owned": 16.0,
+   "owned": 15.0,
    "recoveriesPer90": null,
    "status": "",
    "day": "2026-12-08",
@@ -4526,27 +4526,6 @@
    "status": "",
    "day": "2026-12-09",
    "priorPoints": 13
-  },
-  {
-   "id": 250171184,
-   "name": "M. Olise",
-   "pos": "MID",
-   "team": "Bayern M\u00fcnchen",
-   "teamId": 50037,
-   "value": 9.1,
-   "points": 2.61,
-   "minutes": 33,
-   "minutesSource": "observed_ucl",
-   "minutesTrusted": true,
-   "minutesNote": "UCL minutes share, this season + last at this club",
-   "pStart": 0.44,
-   "canCaptain": false,
-   "opponentAdj": 1.224,
-   "owned": 25.0,
-   "recoveriesPer90": null,
-   "status": "D",
-   "day": "2026-12-08",
-   "priorPoints": 23
   },
   {
    "id": 250163454,
@@ -5534,6 +5513,27 @@
    "status": "",
    "day": "2026-12-08",
    "priorPoints": 16
+  },
+  {
+   "id": 250124068,
+   "name": "C. Lukeba",
+   "pos": "DEF",
+   "team": "Leipzig",
+   "teamId": 2603790,
+   "value": 4.5,
+   "points": 2.3,
+   "minutes": 72,
+   "minutesSource": "observed_ucl",
+   "minutesTrusted": true,
+   "minutesNote": "UCL minutes share",
+   "pStart": 0.98,
+   "canCaptain": true,
+   "opponentAdj": 0.95,
+   "owned": 0.0,
+   "recoveriesPer90": 5.5,
+   "status": "",
+   "day": "2026-12-08",
+   "priorPoints": 11
   },
   {
    "id": 250061361,
@@ -7909,6 +7909,27 @@
    "priorPoints": 7
   },
   {
+   "id": 250082664,
+   "name": "Rodri",
+   "pos": "MID",
+   "team": "Barcelona",
+   "teamId": 50080,
+   "value": 6.9,
+   "points": 1.4,
+   "minutes": 37,
+   "minutesSource": "imputed_price",
+   "minutesTrusted": false,
+   "minutesNote": "changed clubs since last season -- prior minutes were elsewhere",
+   "pStart": null,
+   "canCaptain": false,
+   "opponentAdj": 1.079,
+   "owned": 4.0,
+   "recoveriesPer90": null,
+   "status": "",
+   "day": "2026-12-08",
+   "priorPoints": 7
+  },
+  {
    "id": 250210288,
    "name": "P. Navarro",
    "pos": "DEF",
@@ -8411,27 +8432,6 @@
    "status": "",
    "day": "2026-12-09",
    "priorPoints": 5
-  },
-  {
-   "id": 250172787,
-   "name": "J. Schouten",
-   "pos": "MID",
-   "team": "PSV",
-   "teamId": 50062,
-   "value": 5.5,
-   "points": 1.14,
-   "minutes": 32,
-   "minutesSource": "observed_ucl",
-   "minutesTrusted": true,
-   "minutesNote": "UCL minutes share, this season + last at this club",
-   "pStart": 0.43,
-   "canCaptain": false,
-   "opponentAdj": 0.973,
-   "owned": 0.0,
-   "recoveriesPer90": null,
-   "status": "",
-   "day": "2026-12-09",
-   "priorPoints": 0
   }
  ]
 }
