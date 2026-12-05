@@ -101,14 +101,15 @@ def chip_windows_from_bootstrap_chips(chips: list) -> list[ChipWindow]:
     ]
 
 
-def bench_boost_ev(result: OptimizationResult, ev_by_code: dict[int, float]) -> float:
-    """EV = full projected points of the entire bench (3 outfield + backup GK) —
-    what bench_boost mode's objective already values at full weight, extracted
-    here as a human-readable number for the report/alert."""
-    bench_codes = [c for c in result.bench_order if c is not None]
-    if result.bench_gk is not None:
-        bench_codes.append(result.bench_gk)
-    return sum(ev_by_code.get(c, 0.0) for c in bench_codes)
+def bench_boost_ev(boosted_result: OptimizationResult,
+                   normal_result: OptimizationResult) -> float:
+    """EV = boosted objective minus normal objective, both solved off the same
+    squad and transfer rules. NOT the sum of the boosted solve's "bench": with
+    every bench weight at 1.0 the solver is indifferent to which four players it
+    labels bench, so that sum was an arbitrary tie -- live GW13 2026-27 it
+    benched Alisson, Palmer and Gross and read "PLAY, +18.4" for a real bench
+    of 7.7. The objective difference does not depend on the labels."""
+    return boosted_result.objective_value - normal_result.objective_value
 
 
 def triple_captain_ev(result: OptimizationResult, ev_by_code: dict[int, float]) -> float:
@@ -237,7 +238,9 @@ def evaluate_chip_windows(
                     **{**vars(normal_input), "chip_mode": "bench_boost"}
                 )
                 boosted_result = optimize(boosted_input)
-                ev = bench_boost_ev(boosted_result, ev_by_code)
+                if boosted_result.status != "Optimal":
+                    continue
+                ev = bench_boost_ev(boosted_result, normal_result)
             elif window.chip == "3xc":
                 ev = triple_captain_ev(normal_result, ev_by_code)
             elif window.chip == "freehit":

@@ -59,12 +59,35 @@ def test_chip_windows_from_bootstrap_chips():
     assert windows[1] == ChipWindow(chip="bboost", start_gw=1, stop_gw=19)
 
 
-def test_bench_boost_ev_sums_all_bench_players_including_gk():
-    result = OptimizationResult(
-        status="Optimal", bench_order=[10, 11, 12], bench_gk=13,
-    )
-    ev_by_code = {10: 5.0, 11: 3.0, 12: 1.0, 13: 2.0}
-    assert bench_boost_ev(result, ev_by_code) == pytest.approx(11.0)
+def test_bench_boost_ev_is_the_objective_gain_not_the_labelled_bench():
+    boosted = OptimizationResult(status="Optimal", objective_value=70.0,
+                                 bench_order=[10, 11, 12], bench_gk=13)
+    normal = OptimizationResult(status="Optimal", objective_value=62.5)
+    assert bench_boost_ev(boosted, normal) == pytest.approx(7.5)
+
+
+def test_bench_boost_value_is_the_real_bench_not_a_solver_tie():
+    """Owned squad, no transfers possible: the chip is worth the bench's EV
+    minus the autosub credit the normal solve already gives it."""
+    evs = {"GKP": [6, 2], "DEF": [6, 6, 6, 3, 1], "MID": [8, 8, 7, 7, 1.5],
+           "FWD": [9, 8, 0.5]}
+    rows, code = [], 0
+    for pos, vals in evs.items():
+        for ev in vals:
+            code += 1
+            rows.append({"code": code, "position": pos, "team_id": code,
+                         "price": 50, "total_ev": float(ev)})
+    frame = pd.DataFrame(rows)
+    owned = set(frame["code"])
+    base = OptimizerInput(projections=frame, current_squad=owned,
+                          purchase_prices=dict.fromkeys(owned, 50), bank=0,
+                          free_transfers=0, max_hits=0)
+    ev = evaluate_chip_windows([ChipWindow("bboost", 1, 1)], {1: frame}, base)
+    # The four weakest (2, 1.5, 1, 0.5 = 5.0) sit out. Boosting them gains
+    # their 5.0 minus the autosub credit (at most a quarter) they already get.
+    # The labelled-bench sum this replaced returned 11.0 here: it "benched" a
+    # 7.0 midfielder, because XI and bench weigh the same under the chip.
+    assert 5.0 * 0.75 <= ev[("bboost", 1)] <= 5.0
 
 
 def test_triple_captain_ev_is_the_extra_multiple_not_total():
