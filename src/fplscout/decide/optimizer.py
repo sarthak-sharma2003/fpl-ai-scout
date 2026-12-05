@@ -186,8 +186,13 @@ def optimize(inp: OptimizerInput) -> OptimizationResult:
         prob += pos_xi <= hi
 
     # bench slots: distinct, subset of squad minus xi, each player at most one slot
+    # The three autosub slots are outfield: FPL only subs a keeper for a keeper,
+    # so the backup GK is always the bench_gk leftover. Without this the
+    # backup GK took bench1 and earned 0.25 of his EV as autosub credit.
     for c in codes:
         prob += bench1[c] + bench2[c] + bench3[c] <= squad[c] - xi[c]
+        if position[c] == "GKP":
+            prob += bench1[c] + bench2[c] + bench3[c] == 0
     prob += pulp.lpSum(bench1[c] for c in codes) == 1
     prob += pulp.lpSum(bench2[c] for c in codes) == 1
     prob += pulp.lpSum(bench3[c] for c in codes) == 1

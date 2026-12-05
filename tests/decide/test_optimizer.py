@@ -535,3 +535,23 @@ def test_xi_excluded_bars_starting_but_not_buying(draft_universe):
     # ...but they stay purchasable, which is the whole point of barring the XI
     # rather than removing them from the pool
     assert result.squad & barred
+
+
+def test_backup_keeper_never_takes_an_outfield_autosub_slot():
+    """FPL only subs a keeper for a keeper: the backup GK is bench_gk, never in
+    bench_order, even when his EV beats every outfield bench player."""
+    squad = [
+        _player(1, "GKP", 1, 40, 6), _player(2, "GKP", 2, 40, 2),
+        *[_player(10 + i, "DEF", 10 + i, 40, ev) for i, ev in enumerate([6, 6, 6, 3, 1])],
+        *[_player(20 + i, "MID", 20 + i, 40, ev) for i, ev in enumerate([8, 8, 7, 7, 1.5])],
+        *[_player(30 + i, "FWD", 30 + i, 40, ev) for i, ev in enumerate([9, 8, 0.5])],
+    ]
+    universe = pd.DataFrame(squad)
+    owned = set(universe["code"])
+    result = optimize(OptimizerInput(
+        projections=universe, current_squad=owned,
+        purchase_prices=dict.fromkeys(owned, 40), bank=0, free_transfers=0,
+    ))
+    assert result.bench_gk == 2
+    assert 2 not in result.bench_order
+    assert result.bench_order == [24, 14, 32]  # 1.5, 1, 0.5: best first
