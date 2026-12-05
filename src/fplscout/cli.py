@@ -41,13 +41,10 @@ app = typer.Typer(no_args_is_help=True, add_completion=False)
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SETTINGS_PATH = REPO_ROOT / "config" / "settings.yaml"
 
-# Horizon-EV gain a wildcard must clear before `optimize` recommends burning it.
-# ponytail: untuned judgement call, NOT a swept constant — it deliberately sits
-# well above the ~4-8 EV a one-or-two-transfer patch buys, so the chip is only
-# suggested when the squad needs a real rebuild (ROADMAP §7 / CHIP_GUIDANCE:
-# "don't burn it to fix one player"). Tune it properly with a backtest sweep on
-# 2024-25 only, per ROADMAP §2.4, before treating the number as meaningful.
-WILDCARD_MIN_GAIN = 15.0
+# Horizon-EV gain a wildcard must clear before `optimize` stores it as advice:
+# one hit's cost, the same bar as chip_planner.PLAY_BARS["wildcard"] (see there
+# for why 15.0 was wrong).
+WILDCARD_MIN_GAIN = 4.0
 
 # Earliest gameweek the first wildcard may be recommended in. Not a tuned
 # number — it is config/rules.yaml's own `chip-hold-discipline` rule ("the one

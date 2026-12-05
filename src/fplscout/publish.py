@@ -519,7 +519,10 @@ def build_transfers(
     elif playing is not None:
         # the weekly chip verdict (build_chips) says this is the week
         chip_advice = {"chip": playing["chip"], "gw": gw, "ev": playing.get("this_week_ev")}
-    elif len(rec) and pd.notna(rec["wildcard_gain"][0]):
+    elif (len(rec) and pd.notna(rec["wildcard_gain"][0])
+          # the weekly verdict sees every week; this gain sees only this one
+          and not any(c.get("chip") == "wildcard" and c.get("advice") in ("planned", "hold")
+                      for c in (chips or {}).get("chips", []))):
         chip_advice = {"chip": "wildcard", "gw": gw, "ev": float(rec["wildcard_gain"][0])}
 
     # Off the squad AFTER this week's recommended moves: pairing a player the

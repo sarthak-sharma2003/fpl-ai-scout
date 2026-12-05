@@ -327,3 +327,21 @@ def test_chip_bars_fall_as_the_window_runs_out():
     early = {("3xc", 7): 3.0, ("bboost", 8): 4.0}
     v = chip_verdicts(7, windows, early, plan_chips(windows, early), bars=bars)
     assert v[("3xc", 1, 19)]["bar"] == 8.0
+
+
+def test_wildcard_is_played_in_its_best_week_not_held_until_it_is_worthless():
+    from fplscout.decide.chip_planner import chip_verdicts
+
+    # live GW14 2026-27: the gain is gone by GW17 because the weekly free
+    # transfers fix the same holes, and the chip dies at GW19. A 15.0 bar said
+    # "hold" to +7.8 and would have played it at GW17+ for ~0.
+    windows = [ChipWindow("wildcard", 2, 19), ChipWindow("freehit", 2, 19),
+               ChipWindow("bboost", 1, 19)]
+    ev = {("wildcard", 14): 7.8, ("wildcard", 15): 3.9, ("wildcard", 16): 1.9}
+    ev |= {("wildcard", gw): 0.0 for gw in range(17, 22)}
+    ev |= {("freehit", gw): 0.2 for gw in range(14, 22)}
+    ev |= {("bboost", gw): 6.6 for gw in range(14, 22)} | {("bboost", 17): 6.9}
+    plan = plan_chips(windows, ev)
+    v = chip_verdicts(14, windows, ev, plan)
+    assert v[("wildcard", 2, 19)]["advice"] == "play"
+    assert v[("bboost", 1, 19)]["advice"] == "planned"

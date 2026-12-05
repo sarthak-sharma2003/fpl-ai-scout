@@ -57,7 +57,14 @@ REAL_HIT_COST = 4.0
 # 3xc was 8.0 until 2026-10-29: above every single-fixture EV the model made
 # after GW2 (weekly top 6.7-7.7), so only a double gameweek could clear it, and
 # 2024-25 to 2026-27 had no first-half doubles. 7.0 = a normal top-captain week.
-PLAY_BARS = {"wildcard": 15.0, "freehit": 12.0, "bboost": 15.0, "3xc": 7.0}
+# The wildcard's was 15.0 until 2026-12-05, which threw the chip away: its gain
+# is gone within two weeks, because the free transfers you get anyway fix the
+# same holes (GW14 2026-27: +7.8 now, +0.8..3.9 a week later, ~0 from GW17, in
+# the live model and 3 retrains), and the chip dies at GW19. A fixed bar above
+# every gain the squad ever offers meant waiting it out to ~0. Now it is one
+# hit's cost, the noise floor plan_chips already applies to it: play in the
+# plan's week once the gain beats a -4.
+PLAY_BARS = {"wildcard": REAL_HIT_COST, "freehit": 12.0, "bboost": 15.0, "3xc": 7.0}
 
 
 def dgw_bgw_counts(fixtures: pd.DataFrame) -> pd.DataFrame:
