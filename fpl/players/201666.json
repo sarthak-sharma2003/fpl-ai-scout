@@ -1,0 +1,91 @@
+{
+  "code": 201666,
+  "name": "Barnes",
+  "position": "MID",
+  "team": "NEW",
+  "price": 6.3,
+  "ev_points": 5.38,
+  "horizon_ev": 19.7,
+  "q10_points": 1.0,
+  "q90_points": 11.33,
+  "ev_minutes": 86.2,
+  "p_appearance": 0.982,
+  "p_60_plus": 0.946,
+  "p_clean_sheet": 0.289,
+  "model_version": "20261205T151104Z",
+  "pk": true,
+  "recent": [
+    {
+      "gw": 13,
+      "opp": "MUN",
+      "home": true,
+      "minutes": 90,
+      "points": 15,
+      "goals": 2,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 3,
+      "xgi": 1.38
+    },
+    {
+      "gw": 12,
+      "opp": "BHA",
+      "home": false,
+      "minutes": 90,
+      "points": 9,
+      "goals": 1,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 1,
+      "xgi": 0.86
+    },
+    {
+      "gw": 11,
+      "opp": "ARS",
+      "home": true,
+      "minutes": 90,
+      "points": 7,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 1,
+      "xgi": 0.39
+    },
+    {
+      "gw": 10,
+      "opp": "FUL",
+      "home": false,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.66
+    },
+    {
+      "gw": 9,
+      "opp": "EVE",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.11
+    },
+    {
+      "gw": 8,
+      "opp": "CRY",
+      "home": false,
+      "minutes": 76,
+      "points": 8,
+      "goals": 1,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.28
+    }
+  ]
+}

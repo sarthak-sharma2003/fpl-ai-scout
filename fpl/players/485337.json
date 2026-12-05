@@ -1,0 +1,95 @@
+{
+  "code": 485337,
+  "name": "Guessand",
+  "position": "MID",
+  "team": "CRY",
+  "price": 5.3,
+  "ev_points": 0.0,
+  "horizon_ev": 5.14,
+  "q10_points": 0.0,
+  "q90_points": 0.0,
+  "ev_minutes": 0.1,
+  "p_appearance": 0.002,
+  "p_60_plus": 0.001,
+  "p_clean_sheet": 0.218,
+  "model_version": "20261205T151104Z",
+  "flag": {
+    "status": "n",
+    "news": "Ineligible to face parent club - Expected back 13 Dec",
+    "chance": 0
+  },
+  "recent": [
+    {
+      "gw": 13,
+      "opp": "CHE",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 12,
+      "opp": "HUL",
+      "home": true,
+      "minutes": 81,
+      "points": 4,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.11
+    },
+    {
+      "gw": 11,
+      "opp": "COV",
+      "home": false,
+      "minutes": 11,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.24
+    },
+    {
+      "gw": 10,
+      "opp": "LIV",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 9,
+      "opp": "TOT",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 8,
+      "opp": "NEW",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

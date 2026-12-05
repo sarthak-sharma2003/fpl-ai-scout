@@ -1,0 +1,90 @@
+{
+  "code": 690838,
+  "name": "Madjo",
+  "position": "FWD",
+  "team": "AVL",
+  "price": 5.3,
+  "ev_points": 2.27,
+  "horizon_ev": 9.13,
+  "q10_points": 0.0,
+  "q90_points": 4.98,
+  "ev_minutes": 39.0,
+  "p_appearance": 0.862,
+  "p_60_plus": 0.219,
+  "p_clean_sheet": 0.27,
+  "model_version": "20261205T151104Z",
+  "recent": [
+    {
+      "gw": 13,
+      "opp": "EVE",
+      "home": true,
+      "minutes": 16,
+      "points": 7,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 2,
+      "xgi": 0.75
+    },
+    {
+      "gw": 12,
+      "opp": "IPS",
+      "home": false,
+      "minutes": 7,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 11,
+      "opp": "SUN",
+      "home": true,
+      "minutes": 17,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 10,
+      "opp": "MUN",
+      "home": false,
+      "minutes": 4,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 9,
+      "opp": "FUL",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 8,
+      "opp": "MCI",
+      "home": true,
+      "minutes": 8,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

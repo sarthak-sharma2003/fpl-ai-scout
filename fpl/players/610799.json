@@ -1,0 +1,90 @@
+{
+  "code": 610799,
+  "name": "Vuskovic",
+  "position": "DEF",
+  "team": "BHA",
+  "price": 5.4,
+  "ev_points": 4.15,
+  "horizon_ev": 18.75,
+  "q10_points": 1.0,
+  "q90_points": 8.64,
+  "ev_minutes": 78.1,
+  "p_appearance": 0.945,
+  "p_60_plus": 0.83,
+  "p_clean_sheet": 0.415,
+  "model_version": "20261205T151104Z",
+  "recent": [
+    {
+      "gw": 13,
+      "opp": "BOU",
+      "home": false,
+      "minutes": 90,
+      "points": 5,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.37
+    },
+    {
+      "gw": 12,
+      "opp": "NEW",
+      "home": true,
+      "minutes": 43,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.08
+    },
+    {
+      "gw": 11,
+      "opp": "HUL",
+      "home": false,
+      "minutes": 90,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 10,
+      "opp": "BRE",
+      "home": true,
+      "minutes": 90,
+      "points": 12,
+      "goals": 0,
+      "assists": 1,
+      "cs": 1,
+      "bonus": 3,
+      "xgi": 0.05
+    },
+    {
+      "gw": 9,
+      "opp": "MCI",
+      "home": false,
+      "minutes": 90,
+      "points": 6,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 8,
+      "opp": "LIV",
+      "home": false,
+      "minutes": 90,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.15
+    }
+  ]
+}

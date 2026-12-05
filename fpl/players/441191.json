@@ -1,0 +1,90 @@
+{
+  "code": 441191,
+  "name": "Livramento",
+  "position": "DEF",
+  "team": "NEW",
+  "price": 4.8,
+  "ev_points": 2.09,
+  "horizon_ev": 8.5,
+  "q10_points": 0.0,
+  "q90_points": 5.35,
+  "ev_minutes": 52.3,
+  "p_appearance": 0.762,
+  "p_60_plus": 0.491,
+  "p_clean_sheet": 0.289,
+  "model_version": "20261205T151104Z",
+  "recent": [
+    {
+      "gw": 13,
+      "opp": "MUN",
+      "home": true,
+      "minutes": 1,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 12,
+      "opp": "BHA",
+      "home": false,
+      "minutes": 83,
+      "points": 7,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 1,
+      "xgi": 0.0
+    },
+    {
+      "gw": 11,
+      "opp": "ARS",
+      "home": true,
+      "minutes": 45,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 10,
+      "opp": "FUL",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 9,
+      "opp": "EVE",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 8,
+      "opp": "CRY",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

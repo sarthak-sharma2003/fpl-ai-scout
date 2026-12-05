@@ -1,0 +1,90 @@
+{
+  "code": 219168,
+  "name": "Isak",
+  "position": "FWD",
+  "team": "LIV",
+  "price": 9.5,
+  "ev_points": 3.73,
+  "horizon_ev": 17.64,
+  "q10_points": 1.0,
+  "q90_points": 7.61,
+  "ev_minutes": 78.6,
+  "p_appearance": 0.959,
+  "p_60_plus": 0.831,
+  "p_clean_sheet": 0.359,
+  "model_version": "20261205T151104Z",
+  "recent": [
+    {
+      "gw": 14,
+      "opp": "CHE",
+      "home": false,
+      "minutes": 63,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.09
+    },
+    {
+      "gw": 13,
+      "opp": "SUN",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.6
+    },
+    {
+      "gw": 12,
+      "opp": "EVE",
+      "home": false,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.9
+    },
+    {
+      "gw": 11,
+      "opp": "MUN",
+      "home": true,
+      "minutes": 84,
+      "points": 5,
+      "goals": 0,
+      "assists": 1,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 1.36
+    },
+    {
+      "gw": 10,
+      "opp": "CRY",
+      "home": false,
+      "minutes": 90,
+      "points": 8,
+      "goals": 1,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 2,
+      "xgi": 0.55
+    },
+    {
+      "gw": 9,
+      "opp": "ARS",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.21
+    }
+  ]
+}

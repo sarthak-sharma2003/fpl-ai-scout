@@ -1,0 +1,42 @@
+{
+  "code": 629583,
+  "name": "Proctor",
+  "position": "MID",
+  "team": "SUN",
+  "price": 4.5,
+  "ev_points": 0.04,
+  "horizon_ev": 0.21,
+  "q10_points": 0.0,
+  "q90_points": 0.06,
+  "ev_minutes": 1.3,
+  "p_appearance": 0.031,
+  "p_60_plus": 0.006,
+  "p_clean_sheet": 0.336,
+  "model_version": "20261205T151104Z",
+  "recent": [
+    {
+      "gw": 13,
+      "opp": "LIV",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 12,
+      "opp": "TOT",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

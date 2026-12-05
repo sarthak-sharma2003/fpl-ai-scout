@@ -1,0 +1,90 @@
+{
+  "code": 198869,
+  "name": "White",
+  "position": "DEF",
+  "team": "ARS",
+  "price": 5.3,
+  "ev_points": 2.55,
+  "horizon_ev": 11.96,
+  "q10_points": 0.0,
+  "q90_points": 6.01,
+  "ev_minutes": 53.5,
+  "p_appearance": 0.813,
+  "p_60_plus": 0.485,
+  "p_clean_sheet": 0.467,
+  "model_version": "20261205T151104Z",
+  "recent": [
+    {
+      "gw": 13,
+      "opp": "BRE",
+      "home": false,
+      "minutes": 60,
+      "points": 8,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 2,
+      "xgi": 0.44
+    },
+    {
+      "gw": 12,
+      "opp": "MCI",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 11,
+      "opp": "NEW",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 10,
+      "opp": "HUL",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 9,
+      "opp": "LIV",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 8,
+      "opp": "EVE",
+      "home": true,
+      "minutes": 90,
+      "points": 10,
+      "goals": 0,
+      "assists": 1,
+      "cs": 1,
+      "bonus": 1,
+      "xgi": 0.36
+    }
+  ]
+}

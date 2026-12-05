@@ -1,0 +1,90 @@
+{
+  "code": 591386,
+  "name": "Nyoni",
+  "position": "MID",
+  "team": "LIV",
+  "price": 4.8,
+  "ev_points": 2.13,
+  "horizon_ev": 10.16,
+  "q10_points": 0.0,
+  "q90_points": 4.52,
+  "ev_minutes": 48.8,
+  "p_appearance": 0.839,
+  "p_60_plus": 0.393,
+  "p_clean_sheet": 0.359,
+  "model_version": "20261205T151104Z",
+  "recent": [
+    {
+      "gw": 14,
+      "opp": "CHE",
+      "home": false,
+      "minutes": 26,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 13,
+      "opp": "SUN",
+      "home": true,
+      "minutes": 62,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.17
+    },
+    {
+      "gw": 12,
+      "opp": "EVE",
+      "home": false,
+      "minutes": 31,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.06
+    },
+    {
+      "gw": 11,
+      "opp": "MUN",
+      "home": true,
+      "minutes": 18,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.13
+    },
+    {
+      "gw": 10,
+      "opp": "CRY",
+      "home": false,
+      "minutes": 21,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.03
+    },
+    {
+      "gw": 9,
+      "opp": "ARS",
+      "home": true,
+      "minutes": 57,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.08
+    }
+  ]
+}

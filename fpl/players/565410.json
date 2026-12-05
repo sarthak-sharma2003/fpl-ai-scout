@@ -1,0 +1,30 @@
+{
+  "code": 565410,
+  "name": "G. Pickford",
+  "position": "GKP",
+  "team": "EVE",
+  "price": 4.0,
+  "ev_points": 0.02,
+  "horizon_ev": 0.12,
+  "q10_points": 0.0,
+  "q90_points": 0.0,
+  "ev_minutes": 0.7,
+  "p_appearance": 0.009,
+  "p_60_plus": 0.006,
+  "p_clean_sheet": 0.205,
+  "model_version": "20261205T151104Z",
+  "recent": [
+    {
+      "gw": 13,
+      "opp": "AVL",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

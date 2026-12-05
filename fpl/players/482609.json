@@ -1,0 +1,90 @@
+{
+  "code": 482609,
+  "name": "Gusto",
+  "position": "DEF",
+  "team": "CHE",
+  "price": 4.8,
+  "ev_points": 1.26,
+  "horizon_ev": 7.7,
+  "q10_points": 0.0,
+  "q90_points": 2.47,
+  "ev_minutes": 41.9,
+  "p_appearance": 0.752,
+  "p_60_plus": 0.322,
+  "p_clean_sheet": 0.103,
+  "model_version": "20261205T151104Z",
+  "recent": [
+    {
+      "gw": 14,
+      "opp": "LIV",
+      "home": true,
+      "minutes": 17,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.04
+    },
+    {
+      "gw": 13,
+      "opp": "CRY",
+      "home": true,
+      "minutes": 61,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.07
+    },
+    {
+      "gw": 12,
+      "opp": "NFO",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 11,
+      "opp": "LEE",
+      "home": true,
+      "minutes": 17,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 10,
+      "opp": "SUN",
+      "home": false,
+      "minutes": 28,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.15
+    },
+    {
+      "gw": 9,
+      "opp": "MUN",
+      "home": true,
+      "minutes": 3,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.15
+    }
+  ]
+}

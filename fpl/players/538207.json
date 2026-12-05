@@ -1,0 +1,90 @@
+{
+  "code": 538207,
+  "name": "Osula",
+  "position": "FWD",
+  "team": "NEW",
+  "price": 5.8,
+  "ev_points": 3.06,
+  "horizon_ev": 11.18,
+  "q10_points": 1.0,
+  "q90_points": 8.16,
+  "ev_minutes": 63.9,
+  "p_appearance": 0.923,
+  "p_60_plus": 0.603,
+  "p_clean_sheet": 0.289,
+  "model_version": "20261205T151104Z",
+  "recent": [
+    {
+      "gw": 13,
+      "opp": "MUN",
+      "home": true,
+      "minutes": 65,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 12,
+      "opp": "BHA",
+      "home": false,
+      "minutes": 66,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 11,
+      "opp": "ARS",
+      "home": true,
+      "minutes": 90,
+      "points": 5,
+      "goals": 0,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.16
+    },
+    {
+      "gw": 10,
+      "opp": "FUL",
+      "home": false,
+      "minutes": 84,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.03
+    },
+    {
+      "gw": 9,
+      "opp": "EVE",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.06
+    },
+    {
+      "gw": 8,
+      "opp": "CRY",
+      "home": false,
+      "minutes": 76,
+      "points": 9,
+      "goals": 1,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 3,
+      "xgi": 0.52
+    }
+  ]
+}

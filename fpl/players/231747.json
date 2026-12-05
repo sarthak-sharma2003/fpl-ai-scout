@@ -1,0 +1,91 @@
+{
+  "code": 231747,
+  "name": "Mateta",
+  "position": "FWD",
+  "team": "CRY",
+  "price": 6.3,
+  "ev_points": 2.63,
+  "horizon_ev": 11.0,
+  "q10_points": 0.0,
+  "q90_points": 5.5,
+  "ev_minutes": 50.5,
+  "p_appearance": 0.886,
+  "p_60_plus": 0.399,
+  "p_clean_sheet": 0.218,
+  "model_version": "20261205T151104Z",
+  "pk": true,
+  "recent": [
+    {
+      "gw": 13,
+      "opp": "CHE",
+      "home": false,
+      "minutes": 68,
+      "points": 7,
+      "goals": 1,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 1,
+      "xgi": 0.71
+    },
+    {
+      "gw": 12,
+      "opp": "HUL",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 11,
+      "opp": "COV",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 10,
+      "opp": "LIV",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 9,
+      "opp": "TOT",
+      "home": false,
+      "minutes": 12,
+      "points": -2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 8,
+      "opp": "NEW",
+      "home": true,
+      "minutes": 61,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.8
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "code": 543158,
+  "name": "Barco",
+  "position": "MID",
+  "team": "CHE",
+  "price": 5.3,
+  "ev_points": 0.98,
+  "horizon_ev": 5.17,
+  "q10_points": 0.0,
+  "q90_points": 1.86,
+  "ev_minutes": 23.4,
+  "p_appearance": 0.64,
+  "p_60_plus": 0.07,
+  "p_clean_sheet": 0.103,
+  "model_version": "20261205T151104Z",
+  "recent": [
+    {
+      "gw": 14,
+      "opp": "LIV",
+      "home": true,
+      "minutes": 7,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 13,
+      "opp": "CRY",
+      "home": true,
+      "minutes": 6,
+      "points": 4,
+      "goals": 0,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.12
+    },
+    {
+      "gw": 12,
+      "opp": "NFO",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 11,
+      "opp": "LEE",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 10,
+      "opp": "SUN",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 9,
+      "opp": "MUN",
+      "home": true,
+      "minutes": 3,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.51
+    }
+  ]
+}

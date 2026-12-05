@@ -1,0 +1,91 @@
+{
+  "code": 154566,
+  "name": "Solanke",
+  "position": "FWD",
+  "team": "TOT",
+  "price": 5.8,
+  "ev_points": 3.0,
+  "horizon_ev": 13.0,
+  "q10_points": 1.0,
+  "q90_points": 7.4,
+  "ev_minutes": 61.2,
+  "p_appearance": 0.926,
+  "p_60_plus": 0.557,
+  "p_clean_sheet": 0.233,
+  "model_version": "20261205T151104Z",
+  "pk": true,
+  "recent": [
+    {
+      "gw": 13,
+      "opp": "FUL",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 12,
+      "opp": "SUN",
+      "home": false,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.06
+    },
+    {
+      "gw": 11,
+      "opp": "IPS",
+      "home": true,
+      "minutes": 63,
+      "points": 7,
+      "goals": 1,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 1,
+      "xgi": 1.35
+    },
+    {
+      "gw": 10,
+      "opp": "LEE",
+      "home": false,
+      "minutes": 47,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 9,
+      "opp": "CRY",
+      "home": true,
+      "minutes": 65,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.39
+    },
+    {
+      "gw": 8,
+      "opp": "CHE",
+      "home": false,
+      "minutes": 25,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.03
+    }
+  ]
+}

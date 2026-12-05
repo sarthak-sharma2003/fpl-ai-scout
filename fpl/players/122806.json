@@ -1,0 +1,91 @@
+{
+  "code": 122806,
+  "name": "McGinn",
+  "position": "MID",
+  "team": "AVL",
+  "price": 5.5,
+  "ev_points": 4.06,
+  "horizon_ev": 17.14,
+  "q10_points": 1.0,
+  "q90_points": 9.04,
+  "ev_minutes": 77.8,
+  "p_appearance": 0.952,
+  "p_60_plus": 0.821,
+  "p_clean_sheet": 0.27,
+  "model_version": "20261205T151104Z",
+  "pk": true,
+  "recent": [
+    {
+      "gw": 13,
+      "opp": "EVE",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.12
+    },
+    {
+      "gw": 12,
+      "opp": "IPS",
+      "home": false,
+      "minutes": 77,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.45
+    },
+    {
+      "gw": 11,
+      "opp": "SUN",
+      "home": true,
+      "minutes": 30,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.27
+    },
+    {
+      "gw": 10,
+      "opp": "MUN",
+      "home": false,
+      "minutes": 70,
+      "points": 10,
+      "goals": 1,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.97
+    },
+    {
+      "gw": 9,
+      "opp": "FUL",
+      "home": true,
+      "minutes": 86,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.89
+    },
+    {
+      "gw": 8,
+      "opp": "MCI",
+      "home": true,
+      "minutes": 65,
+      "points": 6,
+      "goals": 0,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 1,
+      "xgi": 0.21
+    }
+  ]
+}

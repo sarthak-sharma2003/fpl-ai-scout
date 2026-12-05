@@ -1,0 +1,156 @@
+{
+  "gw": 15,
+  "season": "2026-27",
+  "is_live": true,
+  "state": "live",
+  "deadline": "2026-12-12T13:30:00Z",
+  "generated_at": "2026-12-05T15:11:45.666618Z",
+  "avg_points": 687,
+  "our_points": 57.8,
+  "overall_rank": null,
+  "mini_league": null,
+  "insight": {
+    "text": "Live recommendation for the upcoming gameweek.",
+    "transfer_summary": "No hits taken",
+    "captain": "Barnes"
+  },
+  "captain_code": 201666,
+  "vice_captain_code": 223094,
+  "bench_order": [
+    {
+      "code": 201658,
+      "name": "Tavernier",
+      "team": "BOU",
+      "position": "MID",
+      "price": 7.0,
+      "ev": 3.74,
+      "xi_ev": 3.37
+    },
+    {
+      "code": 522047,
+      "name": "Muharemovi\u0107",
+      "team": "LEE",
+      "position": "DEF",
+      "price": 5.3,
+      "ev": 3.29
+    },
+    {
+      "code": 173774,
+      "name": "Elvedi",
+      "team": "LEE",
+      "position": "DEF",
+      "price": 4.5,
+      "ev": 3.15
+    },
+    {
+      "code": 465247,
+      "name": "Lammens",
+      "team": "MUN",
+      "position": "GKP",
+      "price": 4.7,
+      "ev": 2.55
+    }
+  ],
+  "pitch": {
+    "gk": [
+      {
+        "code": 80201,
+        "name": "Leno",
+        "team": "FUL",
+        "position": "GKP",
+        "price": 4.5,
+        "ev": 3.95
+      }
+    ],
+    "def": [
+      {
+        "code": 226597,
+        "name": "Gabriel",
+        "team": "ARS",
+        "position": "DEF",
+        "price": 8.2,
+        "ev": 5.8
+      },
+      {
+        "code": 465730,
+        "name": "De Cuyper",
+        "team": "BHA",
+        "position": "DEF",
+        "price": 5.6,
+        "ev": 4.56
+      },
+      {
+        "code": 606702,
+        "name": "Jacquet",
+        "team": "LIV",
+        "position": "DEF",
+        "price": 5.2,
+        "ev": 5.3
+      }
+    ],
+    "mid": [
+      {
+        "code": 201666,
+        "name": "Barnes",
+        "team": "NEW",
+        "position": "MID",
+        "price": 6.3,
+        "ev": 5.38,
+        "pk": true
+      },
+      {
+        "code": 463210,
+        "name": "Charles",
+        "team": "FUL",
+        "position": "MID",
+        "price": 4.9,
+        "ev": 3.96
+      },
+      {
+        "code": 494595,
+        "name": "Wirtz",
+        "team": "LIV",
+        "position": "MID",
+        "price": 7.9,
+        "ev": 4.95
+      },
+      {
+        "code": 60307,
+        "name": "Gro\u00df",
+        "team": "BHA",
+        "position": "MID",
+        "price": 6.4,
+        "ev": 4.25,
+        "pk": true
+      }
+    ],
+    "fwd": [
+      {
+        "code": 517052,
+        "name": "N.Jackson",
+        "team": "AVL",
+        "position": "FWD",
+        "price": 7.2,
+        "ev": 4.3
+      },
+      {
+        "code": 223094,
+        "name": "Haaland",
+        "team": "MCI",
+        "position": "FWD",
+        "price": 15.7,
+        "ev": 6.23,
+        "pk": true
+      },
+      {
+        "code": 586309,
+        "name": "Barry",
+        "team": "EVE",
+        "position": "FWD",
+        "price": 5.7,
+        "ev": 3.7,
+        "pk": true
+      }
+    ]
+  }
+}

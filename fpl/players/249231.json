@@ -1,0 +1,90 @@
+{
+  "code": 249231,
+  "name": "Lewis-Potter",
+  "position": "MID",
+  "team": "BRE",
+  "price": 5.5,
+  "ev_points": 3.16,
+  "horizon_ev": 15.5,
+  "q10_points": 1.0,
+  "q90_points": 8.47,
+  "ev_minutes": 77.8,
+  "p_appearance": 0.968,
+  "p_60_plus": 0.813,
+  "p_clean_sheet": 0.283,
+  "model_version": "20261205T151104Z",
+  "recent": [
+    {
+      "gw": 13,
+      "opp": "ARS",
+      "home": true,
+      "minutes": 78,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.39
+    },
+    {
+      "gw": 12,
+      "opp": "MUN",
+      "home": false,
+      "minutes": 90,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.17
+    },
+    {
+      "gw": 11,
+      "opp": "EVE",
+      "home": true,
+      "minutes": 73,
+      "points": 16,
+      "goals": 2,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 3,
+      "xgi": 0.85
+    },
+    {
+      "gw": 10,
+      "opp": "BHA",
+      "home": false,
+      "minutes": 58,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.13
+    },
+    {
+      "gw": 9,
+      "opp": "NFO",
+      "home": true,
+      "minutes": 90,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.02
+    },
+    {
+      "gw": 8,
+      "opp": "HUL",
+      "home": false,
+      "minutes": 77,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.02
+    }
+  ]
+}

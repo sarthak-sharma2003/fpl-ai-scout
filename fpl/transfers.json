@@ -1,0 +1,185 @@
+{
+  "gw": 15,
+  "confidence": 37.1,
+  "bank": 0,
+  "free_transfers": 2,
+  "chip_advice": {
+    "chip": "bboost",
+    "gw": 15,
+    "ev": 11.9
+  },
+  "moves": [
+    {
+      "out": {
+        "code": 219168,
+        "name": "Isak",
+        "team": "LIV",
+        "position": "FWD",
+        "price": 9.5,
+        "ev": 3.73
+      },
+      "in": {
+        "code": 517052,
+        "name": "N.Jackson",
+        "team": "AVL",
+        "position": "FWD",
+        "price": 7.2,
+        "ev": 4.3
+      },
+      "compare": {
+        "position": "FWD",
+        "out_ev": 3.73,
+        "in_ev": 4.3
+      },
+      "net_ev": 0.58
+    },
+    {
+      "out": {
+        "code": 215379,
+        "name": "Anderson",
+        "team": "MCI",
+        "position": "MID",
+        "price": 6.2,
+        "ev": 3.7
+      },
+      "in": {
+        "code": 494595,
+        "name": "Wirtz",
+        "team": "LIV",
+        "position": "MID",
+        "price": 7.9,
+        "ev": 4.95
+      },
+      "compare": {
+        "position": "MID",
+        "out_ev": 3.7,
+        "in_ev": 4.95
+      },
+      "net_ev": 1.25
+    }
+  ],
+  "alternatives": [
+    {
+      "out": {
+        "code": 465247,
+        "name": "Lammens",
+        "team": "MUN",
+        "position": "GKP",
+        "price": 4.7,
+        "ev": 2.55
+      },
+      "in": {
+        "code": 473284,
+        "name": "Tzolakis",
+        "team": "HUL",
+        "position": "GKP",
+        "price": 4.7,
+        "ev": 4.31
+      },
+      "compare": {
+        "position": "GKP",
+        "out_ev": 2.55,
+        "in_ev": 4.31
+      },
+      "net_ev": 1.76
+    },
+    {
+      "out": {
+        "code": 522047,
+        "name": "Muharemovi\u0107",
+        "team": "LEE",
+        "position": "DEF",
+        "price": 5.3,
+        "ev": 3.29
+      },
+      "in": {
+        "code": 487838,
+        "name": "Hall",
+        "team": "NEW",
+        "position": "DEF",
+        "price": 5.1,
+        "ev": 4.84
+      },
+      "compare": {
+        "position": "DEF",
+        "out_ev": 3.29,
+        "in_ev": 4.84
+      },
+      "net_ev": 1.55
+    },
+    {
+      "out": {
+        "code": 173774,
+        "name": "Elvedi",
+        "team": "LEE",
+        "position": "DEF",
+        "price": 4.5,
+        "ev": 3.15
+      },
+      "in": {
+        "code": 146426,
+        "name": "Ajayi",
+        "team": "HUL",
+        "position": "DEF",
+        "price": 4.2,
+        "ev": 4.45
+      },
+      "compare": {
+        "position": "DEF",
+        "out_ev": 3.15,
+        "in_ev": 4.45
+      },
+      "net_ev": 1.3
+    },
+    {
+      "out": {
+        "code": 522047,
+        "name": "Muharemovi\u0107",
+        "team": "LEE",
+        "position": "DEF",
+        "price": 5.3,
+        "ev": 3.29
+      },
+      "in": {
+        "code": 146426,
+        "name": "Ajayi",
+        "team": "HUL",
+        "position": "DEF",
+        "price": 4.2,
+        "ev": 4.45
+      },
+      "compare": {
+        "position": "DEF",
+        "out_ev": 3.29,
+        "in_ev": 4.45
+      },
+      "net_ev": 1.17
+    },
+    {
+      "out": {
+        "code": 173774,
+        "name": "Elvedi",
+        "team": "LEE",
+        "position": "DEF",
+        "price": 4.5,
+        "ev": 3.15
+      },
+      "in": {
+        "code": 232892,
+        "name": "Bassey",
+        "team": "FUL",
+        "position": "DEF",
+        "price": 4.5,
+        "ev": 4.3
+      },
+      "compare": {
+        "position": "DEF",
+        "out_ev": 3.15,
+        "in_ev": 4.3
+      },
+      "net_ev": 1.14
+    }
+  ],
+  "squad_source": "synced",
+  "rotations": []
+}
