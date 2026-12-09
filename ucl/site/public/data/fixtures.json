@@ -1,41 +1,41 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-08T08:02:42.372448+00:00",
+ "generatedAt": "2026-12-09T00:31:42.171435+00:00",
  "season": "2026-27",
  "tour": 90,
- "matchday": 6,
+ "matchday": 7,
  "lastMatchday": 17,
- "deadline": "2026-12-08T17:45:00+00:00",
- "subs": null,
+ "deadline": "2027-01-19T17:45:00+00:00",
+ "subs": {
+  "matchday": 6,
+  "deadline": "2026-12-09T17:45:00+00:00",
+  "gameday": "2026-12-09",
+  "manualSubs": 2
+ },
  "budget": 101.5,
  "maxPerClub": 3,
  "round": "league",
  "gamedays": [
-  "2026-12-08",
-  "2026-12-09"
+  "2027-01-19",
+  "2027-01-20"
  ],
  "subsAllowed": 2,
  "checklist": [
-  "MD6 spans 2 days (2026-12-08, 2026-12-09) \u2014 up to 2 manual subs allowed.",
-  "Captain D. Malen (Tue). If he scores 4 or fewer, switch the armband to N. Paz before Wed's kick-offs \u2014 the switch is one-way.",
+  "MD7 spans 2 days (2027-01-19, 2027-01-20) \u2014 up to 2 manual subs allowed.",
+  "Captain D. Malen (Tue). If he scores 6 or fewer, switch the armband to E. Haaland before Wed's kick-offs \u2014 the switch is one-way.",
   "After day 1, reassess: move the armband to an unstarted player if your captain blanked. Top-5000 do this 44.6% of the time; average 6.1%.",
   "Sub out anyone who did not play, before the next day kicks off.",
   "WARNING: any manual change \u2014 a sub, a captain switch, even reordering the bench \u2014 disables auto-subs for this whole matchday, and reverting does not restore them."
  ],
  "lineups": {
-  "sources": [
-   "futbolfantasy",
-   "rotowire"
-  ],
-  "failed": [
-   "sportsgambler"
-  ],
-  "players": 1099,
-  "clubs": 36,
-  "matched": 1362,
-  "listed": 1470,
-  "matchRate": 0.927,
-  "note": "MD6: 36 clubs kick off within 40h"
+  "sources": [],
+  "failed": [],
+  "players": 0,
+  "clubs": 0,
+  "matched": 0,
+  "listed": 0,
+  "matchRate": 0.0,
+  "note": "MD7: no club kicks off within 40h; not fetched"
  },
  "matchdays": [
   {
@@ -647,55 +647,55 @@
      "home": 52319,
      "away": 52749,
      "kickoff": "2026-12-08T17:45:00+00:00",
-     "lineupAnnounced": false
+     "lineupAnnounced": true
     },
     {
      "home": 70691,
      "away": 2609356,
      "kickoff": "2026-12-08T17:45:00+00:00",
-     "lineupAnnounced": false
+     "lineupAnnounced": true
     },
     {
      "home": 50137,
      "away": 50149,
      "kickoff": "2026-12-08T20:00:00+00:00",
-     "lineupAnnounced": false
+     "lineupAnnounced": true
     },
     {
      "home": 50080,
      "away": 52919,
      "kickoff": "2026-12-08T20:00:00+00:00",
-     "lineupAnnounced": false
+     "lineupAnnounced": true
     },
     {
      "home": 50037,
      "away": 52498,
      "kickoff": "2026-12-08T20:00:00+00:00",
-     "lineupAnnounced": false
+     "lineupAnnounced": true
     },
     {
      "home": 52682,
      "away": 2603790,
      "kickoff": "2026-12-08T20:00:00+00:00",
-     "lineupAnnounced": false
+     "lineupAnnounced": true
     },
     {
      "home": 52683,
      "away": 52747,
      "kickoff": "2026-12-08T20:00:00+00:00",
-     "lineupAnnounced": false
+     "lineupAnnounced": true
     },
     {
      "home": 50129,
      "away": 50067,
      "kickoff": "2026-12-08T20:00:00+00:00",
-     "lineupAnnounced": false
+     "lineupAnnounced": true
     },
     {
      "home": 50136,
      "away": 50043,
      "kickoff": "2026-12-08T20:00:00+00:00",
-     "lineupAnnounced": false
+     "lineupAnnounced": true
     },
     {
      "home": 52265,
