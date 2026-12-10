@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-09T19:48:13.527028+00:00",
+ "generatedAt": "2026-12-10T11:03:26.083854+00:00",
  "season": "2026-27",
  "tour": 90,
  "matchday": 7,
@@ -32,7 +32,7 @@
   "matchRate": 0.0,
   "note": "MD7: no club kicks off within 40h; not fetched"
  },
- "survivalNote": "2000 simulations; 45 league matches and 0 drawn knockout matches still to play",
+ "survivalNote": "2000 simulations; 36 league matches and 0 drawn knockout matches still to play",
  "teams": [
   {
    "id": 52747,
@@ -42,12 +42,28 @@
    "eliminated": false,
    "elo": 1770,
    "pAlive": {
-    "top8": 0.96,
-    "playoff": 0.041,
-    "r16": 0.992,
-    "qf": 0.707,
+    "top8": 0.97,
+    "playoff": 0.03,
+    "r16": 0.996,
+    "qf": 0.688,
+    "sf": 0.44,
+    "final": 0.284
+   }
+  },
+  {
+   "id": 50051,
+   "short": "RMA",
+   "name": "Real Madrid",
+   "pot": 1,
+   "eliminated": false,
+   "elo": 1738,
+   "pAlive": {
+    "top8": 1.0,
+    "playoff": 0.0,
+    "r16": 1.0,
+    "qf": 0.71,
     "sf": 0.452,
-    "final": 0.286
+    "final": 0.275
    }
   },
   {
@@ -56,14 +72,14 @@
    "name": "Arsenal",
    "pot": 1,
    "eliminated": false,
-   "elo": 1757,
+   "elo": 1724,
    "pAlive": {
-    "top8": 0.773,
-    "playoff": 0.227,
-    "r16": 0.94,
-    "qf": 0.659,
-    "sf": 0.427,
-    "final": 0.267
+    "top8": 0.54,
+    "playoff": 0.46,
+    "r16": 0.867,
+    "qf": 0.553,
+    "sf": 0.343,
+    "final": 0.198
    }
   },
   {
@@ -74,28 +90,12 @@
    "eliminated": false,
    "elo": 1706,
    "pAlive": {
-    "top8": 0.984,
-    "playoff": 0.017,
-    "r16": 0.993,
-    "qf": 0.64,
-    "sf": 0.369,
-    "final": 0.208
-   }
-  },
-  {
-   "id": 50051,
-   "short": "RMA",
-   "name": "Real Madrid",
-   "pot": 1,
-   "eliminated": false,
-   "elo": 1705,
-   "pAlive": {
-    "top8": 0.997,
-    "playoff": 0.003,
-    "r16": 0.999,
-    "qf": 0.634,
-    "sf": 0.377,
-    "final": 0.217
+    "top8": 0.994,
+    "playoff": 0.006,
+    "r16": 1.0,
+    "qf": 0.651,
+    "sf": 0.386,
+    "final": 0.211
    }
   },
   {
@@ -106,28 +106,12 @@
    "eliminated": false,
    "elo": 1664,
    "pAlive": {
-    "top8": 0.043,
-    "playoff": 0.812,
-    "r16": 0.548,
-    "qf": 0.276,
-    "sf": 0.149,
-    "final": 0.074
-   }
-  },
-  {
-   "id": 7889,
-   "short": "LIV",
-   "name": "Liverpool",
-   "pot": 1,
-   "eliminated": false,
-   "elo": 1658,
-   "pAlive": {
-    "top8": 0.867,
-    "playoff": 0.133,
-    "r16": 0.955,
-    "qf": 0.566,
-    "sf": 0.296,
-    "final": 0.144
+    "top8": 0.08,
+    "playoff": 0.754,
+    "r16": 0.551,
+    "qf": 0.268,
+    "sf": 0.137,
+    "final": 0.077
    }
   },
   {
@@ -136,14 +120,46 @@
    "name": "Real Betis",
    "pot": 2,
    "eliminated": false,
-   "elo": 1648,
+   "elo": 1643,
    "pAlive": {
-    "top8": 0.701,
-    "playoff": 0.299,
-    "r16": 0.886,
-    "qf": 0.514,
-    "sf": 0.247,
-    "final": 0.118
+    "top8": 0.628,
+    "playoff": 0.372,
+    "r16": 0.864,
+    "qf": 0.494,
+    "sf": 0.246,
+    "final": 0.12
+   }
+  },
+  {
+   "id": 7889,
+   "short": "LIV",
+   "name": "Liverpool",
+   "pot": 1,
+   "eliminated": false,
+   "elo": 1628,
+   "pAlive": {
+    "top8": 0.722,
+    "playoff": 0.278,
+    "r16": 0.888,
+    "qf": 0.513,
+    "sf": 0.245,
+    "final": 0.12
+   }
+  },
+  {
+   "id": 52758,
+   "short": "BVB",
+   "name": "B. Dortmund",
+   "pot": 2,
+   "eliminated": false,
+   "elo": 1617,
+   "pAlive": {
+    "top8": 0.765,
+    "playoff": 0.234,
+    "r16": 0.905,
+    "qf": 0.491,
+    "sf": 0.228,
+    "final": 0.106
    }
   },
   {
@@ -154,59 +170,11 @@
    "eliminated": false,
    "elo": 1610,
    "pAlive": {
-    "top8": 0.272,
-    "playoff": 0.728,
-    "r16": 0.712,
-    "qf": 0.342,
-    "sf": 0.149,
-    "final": 0.076
-   }
-  },
-  {
-   "id": 50138,
-   "short": "INT",
-   "name": "Inter",
-   "pot": 1,
-   "eliminated": false,
-   "elo": 1605,
-   "pAlive": {
-    "top8": 0.349,
-    "playoff": 0.638,
-    "r16": 0.716,
-    "qf": 0.365,
-    "sf": 0.17,
-    "final": 0.072
-   }
-  },
-  {
-   "id": 50124,
-   "short": "ATM",
-   "name": "Atleti",
-   "pot": 1,
-   "eliminated": false,
-   "elo": 1600,
-   "pAlive": {
-    "top8": 0.075,
-    "playoff": 0.763,
-    "r16": 0.495,
-    "qf": 0.228,
-    "sf": 0.107,
-    "final": 0.05
-   }
-  },
-  {
-   "id": 52758,
-   "short": "BVB",
-   "name": "B. Dortmund",
-   "pot": 2,
-   "eliminated": false,
-   "elo": 1599,
-   "pAlive": {
-    "top8": 0.443,
-    "playoff": 0.555,
-    "r16": 0.768,
-    "qf": 0.37,
-    "sf": 0.172,
+    "top8": 0.286,
+    "playoff": 0.714,
+    "r16": 0.705,
+    "qf": 0.344,
+    "sf": 0.158,
     "final": 0.073
    }
   },
@@ -218,12 +186,28 @@
    "eliminated": false,
    "elo": 1598,
    "pAlive": {
-    "top8": 0.262,
-    "playoff": 0.739,
-    "r16": 0.675,
-    "qf": 0.32,
-    "sf": 0.143,
-    "final": 0.065
+    "top8": 0.331,
+    "playoff": 0.669,
+    "r16": 0.713,
+    "qf": 0.344,
+    "sf": 0.154,
+    "final": 0.066
+   }
+  },
+  {
+   "id": 50124,
+   "short": "ATM",
+   "name": "Atleti",
+   "pot": 1,
+   "eliminated": false,
+   "elo": 1598,
+   "pAlive": {
+    "top8": 0.026,
+    "playoff": 0.732,
+    "r16": 0.426,
+    "qf": 0.178,
+    "sf": 0.09,
+    "final": 0.042
    }
   },
   {
@@ -234,12 +218,12 @@
    "eliminated": false,
    "elo": 1592,
    "pAlive": {
-    "top8": 0.242,
-    "playoff": 0.757,
-    "r16": 0.688,
-    "qf": 0.311,
-    "sf": 0.143,
-    "final": 0.057
+    "top8": 0.27,
+    "playoff": 0.73,
+    "r16": 0.675,
+    "qf": 0.301,
+    "sf": 0.136,
+    "final": 0.063
    }
   },
   {
@@ -251,27 +235,43 @@
    "elo": 1589,
    "pAlive": {
     "top8": 0.0,
-    "playoff": 0.585,
-    "r16": 0.317,
-    "qf": 0.138,
-    "sf": 0.065,
-    "final": 0.03
+    "playoff": 0.546,
+    "r16": 0.269,
+    "qf": 0.116,
+    "sf": 0.059,
+    "final": 0.028
    }
   },
   {
-   "id": 52692,
-   "short": "FEN",
-   "name": "Fenerbah\u00e7e",
-   "pot": 3,
+   "id": 50138,
+   "short": "INT",
+   "name": "Inter",
+   "pot": 1,
    "eliminated": false,
-   "elo": 1558,
+   "elo": 1588,
    "pAlive": {
-    "top8": 0.098,
-    "playoff": 0.768,
-    "r16": 0.491,
-    "qf": 0.2,
-    "sf": 0.071,
-    "final": 0.024
+    "top8": 0.185,
+    "playoff": 0.766,
+    "r16": 0.612,
+    "qf": 0.274,
+    "sf": 0.119,
+    "final": 0.053
+   }
+  },
+  {
+   "id": 50064,
+   "short": "POR",
+   "name": "Porto",
+   "pot": 2,
+   "eliminated": false,
+   "elo": 1563,
+   "pAlive": {
+    "top8": 0.16,
+    "playoff": 0.767,
+    "r16": 0.54,
+    "qf": 0.229,
+    "sf": 0.093,
+    "final": 0.035
    }
   },
   {
@@ -282,28 +282,28 @@
    "eliminated": false,
    "elo": 1556,
    "pAlive": {
-    "top8": 0.09,
-    "playoff": 0.886,
-    "r16": 0.551,
-    "qf": 0.217,
-    "sf": 0.092,
-    "final": 0.036
+    "top8": 0.11,
+    "playoff": 0.87,
+    "r16": 0.562,
+    "qf": 0.223,
+    "sf": 0.097,
+    "final": 0.04
    }
   },
   {
-   "id": 59333,
-   "short": "BOD",
-   "name": "Bod\u00f8/Glimt",
+   "id": 52692,
+   "short": "FEN",
+   "name": "Fenerbah\u00e7e",
    "pot": 3,
    "eliminated": false,
    "elo": 1556,
    "pAlive": {
-    "top8": 0.051,
-    "playoff": 0.699,
-    "r16": 0.406,
-    "qf": 0.162,
-    "sf": 0.07,
-    "final": 0.027
+    "top8": 0.083,
+    "playoff": 0.74,
+    "r16": 0.455,
+    "qf": 0.187,
+    "sf": 0.079,
+    "final": 0.032
    }
   },
   {
@@ -312,30 +312,14 @@
    "name": "Como",
    "pot": 4,
    "eliminated": false,
-   "elo": 1542,
+   "elo": 1548,
    "pAlive": {
-    "top8": 0.596,
-    "playoff": 0.404,
-    "r16": 0.803,
-    "qf": 0.366,
-    "sf": 0.152,
-    "final": 0.058
-   }
-  },
-  {
-   "id": 50064,
-   "short": "POR",
-   "name": "Porto",
-   "pot": 2,
-   "eliminated": false,
-   "elo": 1533,
-   "pAlive": {
-    "top8": 0.032,
-    "playoff": 0.636,
-    "r16": 0.316,
-    "qf": 0.111,
-    "sf": 0.044,
-    "final": 0.014
+    "top8": 0.668,
+    "playoff": 0.332,
+    "r16": 0.851,
+    "qf": 0.398,
+    "sf": 0.176,
+    "final": 0.061
    }
   },
   {
@@ -344,14 +328,14 @@
    "name": "Lille",
    "pot": 3,
    "eliminated": false,
-   "elo": 1524,
+   "elo": 1545,
    "pAlive": {
     "top8": 0.0,
-    "playoff": 0.338,
-    "r16": 0.159,
-    "qf": 0.064,
-    "sf": 0.026,
-    "final": 0.007
+    "playoff": 0.65,
+    "r16": 0.297,
+    "qf": 0.12,
+    "sf": 0.05,
+    "final": 0.02
    }
   },
   {
@@ -362,12 +346,28 @@
    "eliminated": false,
    "elo": 1519,
    "pAlive": {
-    "top8": 0.066,
-    "playoff": 0.82,
-    "r16": 0.427,
-    "qf": 0.152,
-    "sf": 0.064,
-    "final": 0.019
+    "top8": 0.106,
+    "playoff": 0.773,
+    "r16": 0.48,
+    "qf": 0.171,
+    "sf": 0.057,
+    "final": 0.015
+   }
+  },
+  {
+   "id": 59333,
+   "short": "BOD",
+   "name": "Bod\u00f8/Glimt",
+   "pot": 3,
+   "eliminated": false,
+   "elo": 1516,
+   "pAlive": {
+    "top8": 0.0,
+    "playoff": 0.456,
+    "r16": 0.189,
+    "qf": 0.066,
+    "sf": 0.027,
+    "final": 0.011
    }
   },
   {
@@ -378,11 +378,11 @@
    "eliminated": false,
    "elo": 1507,
    "pAlive": {
-    "top8": 0.009,
-    "playoff": 0.678,
-    "r16": 0.301,
-    "qf": 0.093,
-    "sf": 0.029,
+    "top8": 0.018,
+    "playoff": 0.639,
+    "r16": 0.304,
+    "qf": 0.102,
+    "sf": 0.038,
     "final": 0.014
    }
   },
@@ -392,14 +392,14 @@
    "name": "PSV",
    "pot": 2,
    "eliminated": false,
-   "elo": 1496,
+   "elo": 1498,
    "pAlive": {
     "top8": 0.0,
-    "playoff": 0.281,
-    "r16": 0.114,
-    "qf": 0.038,
-    "sf": 0.011,
-    "final": 0.004
+    "playoff": 0.193,
+    "r16": 0.088,
+    "qf": 0.031,
+    "sf": 0.012,
+    "final": 0.003
    }
   },
   {
@@ -411,27 +411,27 @@
    "elo": 1493,
    "pAlive": {
     "top8": 0.0,
-    "playoff": 0.611,
-    "r16": 0.24,
-    "qf": 0.081,
-    "sf": 0.026,
-    "final": 0.013
+    "playoff": 0.629,
+    "r16": 0.275,
+    "qf": 0.097,
+    "sf": 0.034,
+    "final": 0.012
    }
   },
   {
-   "id": 50107,
-   "short": "STU",
-   "name": "Stuttgart",
-   "pot": 4,
+   "id": 52707,
+   "short": "SHK",
+   "name": "Shakhtar",
+   "pot": 3,
    "eliminated": false,
-   "elo": 1479,
+   "elo": 1477,
    "pAlive": {
-    "top8": 0.051,
-    "playoff": 0.729,
-    "r16": 0.349,
-    "qf": 0.113,
-    "sf": 0.033,
-    "final": 0.011
+    "top8": 0.001,
+    "playoff": 0.517,
+    "r16": 0.198,
+    "qf": 0.063,
+    "sf": 0.02,
+    "final": 0.005
    }
   },
   {
@@ -443,10 +443,10 @@
    "elo": 1476,
    "pAlive": {
     "top8": 0.0,
-    "playoff": 0.603,
-    "r16": 0.241,
+    "playoff": 0.549,
+    "r16": 0.219,
     "qf": 0.07,
-    "sf": 0.023,
+    "sf": 0.021,
     "final": 0.008
    }
   },
@@ -458,12 +458,28 @@
    "eliminated": false,
    "elo": 1463,
    "pAlive": {
-    "top8": 0.03,
-    "playoff": 0.76,
-    "r16": 0.338,
-    "qf": 0.105,
-    "sf": 0.037,
+    "top8": 0.057,
+    "playoff": 0.751,
+    "r16": 0.362,
+    "qf": 0.101,
+    "sf": 0.034,
     "final": 0.011
+   }
+  },
+  {
+   "id": 50107,
+   "short": "STU",
+   "name": "Stuttgart",
+   "pot": 4,
+   "eliminated": false,
+   "elo": 1459,
+   "pAlive": {
+    "top8": 0.0,
+    "playoff": 0.566,
+    "r16": 0.226,
+    "qf": 0.065,
+    "sf": 0.024,
+    "final": 0.006
    }
   },
   {
@@ -474,11 +490,11 @@
    "eliminated": false,
    "elo": 1458,
    "pAlive": {
-    "top8": 0.0,
-    "playoff": 0.585,
-    "r16": 0.224,
-    "qf": 0.061,
-    "sf": 0.02,
+    "top8": 0.001,
+    "playoff": 0.58,
+    "r16": 0.23,
+    "qf": 0.08,
+    "sf": 0.026,
     "final": 0.005
    }
   },
@@ -488,29 +504,29 @@
    "name": "LASK",
    "pot": 4,
    "eliminated": false,
-   "elo": 1454,
+   "elo": 1456,
    "pAlive": {
-    "top8": 0.011,
-    "playoff": 0.495,
-    "r16": 0.197,
-    "qf": 0.052,
-    "sf": 0.018,
-    "final": 0.006
+    "top8": 0.0,
+    "playoff": 0.452,
+    "r16": 0.173,
+    "qf": 0.053,
+    "sf": 0.017,
+    "final": 0.004
    }
   },
   {
-   "id": 52707,
-   "short": "SHK",
-   "name": "Shakhtar",
-   "pot": 3,
+   "id": 52277,
+   "short": "LEN",
+   "name": "Lens",
+   "pot": 4,
    "eliminated": false,
-   "elo": 1454,
+   "elo": 1446,
    "pAlive": {
     "top8": 0.0,
-    "playoff": 0.256,
-    "r16": 0.105,
-    "qf": 0.03,
-    "sf": 0.011,
+    "playoff": 0.135,
+    "r16": 0.047,
+    "qf": 0.013,
+    "sf": 0.005,
     "final": 0.002
    }
   },
@@ -523,8 +539,8 @@
    "elo": 1434,
    "pAlive": {
     "top8": 0.0,
-    "playoff": 0.006,
-    "r16": 0.003,
+    "playoff": 0.005,
+    "r16": 0.001,
     "qf": 0.0,
     "sf": 0.0,
     "final": 0.0
@@ -539,27 +555,11 @@
    "elo": 1413,
    "pAlive": {
     "top8": 0.0,
-    "playoff": 0.048,
-    "r16": 0.015,
+    "playoff": 0.042,
+    "r16": 0.013,
     "qf": 0.004,
-    "sf": 0.003,
-    "final": 0.001
-   }
-  },
-  {
-   "id": 52277,
-   "short": "LEN",
-   "name": "Lens",
-   "pot": 4,
-   "eliminated": false,
-   "elo": 1406,
-   "pAlive": {
-    "top8": 0.0,
-    "playoff": 0.038,
-    "r16": 0.014,
-    "qf": 0.004,
-    "sf": 0.002,
-    "final": 0.001
+    "sf": 0.0,
+    "final": 0.0
    }
   },
   {
@@ -572,10 +572,10 @@
    "pAlive": {
     "top8": 0.0,
     "playoff": 0.061,
-    "r16": 0.021,
-    "qf": 0.005,
+    "r16": 0.019,
+    "qf": 0.004,
     "sf": 0.001,
-    "final": 0.001
+    "final": 0.0
    }
   },
   {
@@ -587,7 +587,7 @@
    "elo": 1375,
    "pAlive": {
     "top8": 0.0,
-    "playoff": 0.001,
+    "playoff": 0.002,
     "r16": 0.0,
     "qf": 0.0,
     "sf": 0.0,
@@ -600,12 +600,12 @@
    "name": "S. Bratislava",
    "pot": 4,
    "eliminated": false,
-   "elo": 1330,
+   "elo": 1307,
    "pAlive": {
     "top8": 0.0,
-    "playoff": 0.002,
-    "r16": 0.001,
-    "qf": 0.001,
+    "playoff": 0.0,
+    "r16": 0.0,
+    "qf": 0.0,
     "sf": 0.0,
     "final": 0.0
    }
