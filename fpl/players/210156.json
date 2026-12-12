@@ -1,0 +1,95 @@
+{
+  "code": 210156,
+  "name": "Awoniyi",
+  "position": "FWD",
+  "team": "COV",
+  "price": 5.4,
+  "ev_points": 0.01,
+  "horizon_ev": 2.97,
+  "q10_points": 0.0,
+  "q90_points": 0.0,
+  "ev_minutes": 0.2,
+  "p_appearance": 0.005,
+  "p_60_plus": 0.001,
+  "p_clean_sheet": 0.145,
+  "model_version": "20261212T065532Z",
+  "flag": {
+    "status": "i",
+    "news": "Ankle injury - Unknown return date",
+    "chance": 0
+  },
+  "recent": [
+    {
+      "gw": 14,
+      "opp": "MUN",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 13,
+      "opp": "IPS",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 12,
+      "opp": "LEE",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 11,
+      "opp": "CRY",
+      "home": true,
+      "minutes": 45,
+      "points": 5,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.96
+    },
+    {
+      "gw": 10,
+      "opp": "EVE",
+      "home": false,
+      "minutes": 86,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.19
+    },
+    {
+      "gw": 9,
+      "opp": "SUN",
+      "home": true,
+      "minutes": 71,
+      "points": 9,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 3,
+      "xgi": 0.18
+    }
+  ]
+}

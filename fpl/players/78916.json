@@ -1,0 +1,90 @@
+{
+  "code": 78916,
+  "name": "Burn",
+  "position": "DEF",
+  "team": "NEW",
+  "price": 4.8,
+  "ev_points": 4.65,
+  "horizon_ev": 16.78,
+  "q10_points": 1.0,
+  "q90_points": 7.75,
+  "ev_minutes": 83.4,
+  "p_appearance": 0.973,
+  "p_60_plus": 0.903,
+  "p_clean_sheet": 0.29,
+  "model_version": "20261212T065532Z",
+  "recent": [
+    {
+      "gw": 14,
+      "opp": "SUN",
+      "home": true,
+      "minutes": 90,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.1
+    },
+    {
+      "gw": 13,
+      "opp": "MUN",
+      "home": true,
+      "minutes": 90,
+      "points": 4,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.22
+    },
+    {
+      "gw": 12,
+      "opp": "BHA",
+      "home": false,
+      "minutes": 90,
+      "points": 6,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.02
+    },
+    {
+      "gw": 11,
+      "opp": "ARS",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.09
+    },
+    {
+      "gw": 10,
+      "opp": "FUL",
+      "home": false,
+      "minutes": 90,
+      "points": 4,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 9,
+      "opp": "EVE",
+      "home": true,
+      "minutes": 90,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.12
+    }
+  ]
+}

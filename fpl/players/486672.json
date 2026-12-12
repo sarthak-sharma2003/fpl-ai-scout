@@ -1,0 +1,90 @@
+{
+  "code": 486672,
+  "name": "Caicedo",
+  "position": "MID",
+  "team": "CHE",
+  "price": 5.3,
+  "ev_points": 3.19,
+  "horizon_ev": 16.64,
+  "q10_points": 1.0,
+  "q90_points": 4.42,
+  "ev_minutes": 83.4,
+  "p_appearance": 0.985,
+  "p_60_plus": 0.898,
+  "p_clean_sheet": 0.105,
+  "model_version": "20261212T065532Z",
+  "recent": [
+    {
+      "gw": 14,
+      "opp": "LIV",
+      "home": true,
+      "minutes": 90,
+      "points": 16,
+      "goals": 1,
+      "assists": 1,
+      "cs": 1,
+      "bonus": 3,
+      "xgi": 0.29
+    },
+    {
+      "gw": 13,
+      "opp": "CRY",
+      "home": true,
+      "minutes": 90,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.38
+    },
+    {
+      "gw": 12,
+      "opp": "NFO",
+      "home": false,
+      "minutes": 90,
+      "points": 4,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 11,
+      "opp": "LEE",
+      "home": true,
+      "minutes": 21,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 10,
+      "opp": "SUN",
+      "home": false,
+      "minutes": 90,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.03
+    },
+    {
+      "gw": 9,
+      "opp": "MUN",
+      "home": true,
+      "minutes": 86,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.03
+    }
+  ]
+}

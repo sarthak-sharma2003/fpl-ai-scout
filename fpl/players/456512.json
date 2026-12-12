@@ -1,0 +1,90 @@
+{
+  "code": 456512,
+  "name": "Ndoye",
+  "position": "MID",
+  "team": "NFO",
+  "price": 5.4,
+  "ev_points": 1.67,
+  "horizon_ev": 8.69,
+  "q10_points": 0.0,
+  "q90_points": 3.35,
+  "ev_minutes": 36.0,
+  "p_appearance": 0.776,
+  "p_60_plus": 0.212,
+  "p_clean_sheet": 0.358,
+  "model_version": "20261212T065532Z",
+  "recent": [
+    {
+      "gw": 14,
+      "opp": "BHA",
+      "home": true,
+      "minutes": 56,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.34
+    },
+    {
+      "gw": 13,
+      "opp": "HUL",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 12,
+      "opp": "CHE",
+      "home": true,
+      "minutes": 18,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 11,
+      "opp": "BOU",
+      "home": false,
+      "minutes": 45,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.03
+    },
+    {
+      "gw": 10,
+      "opp": "MCI",
+      "home": true,
+      "minutes": 25,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.02
+    },
+    {
+      "gw": 9,
+      "opp": "BRE",
+      "home": false,
+      "minutes": 64,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.04
+    }
+  ]
+}

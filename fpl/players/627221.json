@@ -1,0 +1,90 @@
+{
+  "code": 627221,
+  "name": "Cherif",
+  "position": "FWD",
+  "team": "COV",
+  "price": 5.0,
+  "ev_points": 1.3,
+  "horizon_ev": 7.33,
+  "q10_points": 0.0,
+  "q90_points": 2.56,
+  "ev_minutes": 27.3,
+  "p_appearance": 0.718,
+  "p_60_plus": 0.096,
+  "p_clean_sheet": 0.145,
+  "model_version": "20261212T065532Z",
+  "recent": [
+    {
+      "gw": 14,
+      "opp": "MUN",
+      "home": false,
+      "minutes": 11,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 13,
+      "opp": "IPS",
+      "home": true,
+      "minutes": 1,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 12,
+      "opp": "LEE",
+      "home": false,
+      "minutes": 62,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.18
+    },
+    {
+      "gw": 11,
+      "opp": "CRY",
+      "home": true,
+      "minutes": 45,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 10,
+      "opp": "EVE",
+      "home": false,
+      "minutes": 3,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 9,
+      "opp": "SUN",
+      "home": true,
+      "minutes": 18,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.02
+    }
+  ]
+}

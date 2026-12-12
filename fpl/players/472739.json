@@ -1,0 +1,90 @@
+{
+  "code": 472739,
+  "name": "Rushworth",
+  "position": "GKP",
+  "team": "COV",
+  "price": 4.5,
+  "ev_points": 4.15,
+  "horizon_ev": 18.74,
+  "q10_points": 0.0,
+  "q90_points": 5.83,
+  "ev_minutes": 86.6,
+  "p_appearance": 0.979,
+  "p_60_plus": 0.955,
+  "p_clean_sheet": 0.145,
+  "model_version": "20261212T065532Z",
+  "recent": [
+    {
+      "gw": 14,
+      "opp": "MUN",
+      "home": false,
+      "minutes": 90,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 13,
+      "opp": "IPS",
+      "home": true,
+      "minutes": 90,
+      "points": 6,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 12,
+      "opp": "LEE",
+      "home": false,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 11,
+      "opp": "CRY",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 10,
+      "opp": "EVE",
+      "home": false,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 9,
+      "opp": "SUN",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

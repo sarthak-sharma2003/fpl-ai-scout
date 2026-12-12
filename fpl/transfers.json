@@ -1,0 +1,211 @@
+{
+  "gw": 15,
+  "confidence": 37.1,
+  "bank": 0,
+  "free_transfers": 2,
+  "chip_advice": null,
+  "moves": [
+    {
+      "out": {
+        "code": 219168,
+        "name": "Isak",
+        "team": "LIV",
+        "position": "FWD",
+        "price": 9.4,
+        "ev": 3.81,
+        "european_fatigue": {
+          "competition": "UCL",
+          "opponent": "FC Porto",
+          "days_ago": 2.5
+        }
+      },
+      "in": {
+        "code": 444102,
+        "name": "Evanilson",
+        "team": "BOU",
+        "position": "FWD",
+        "price": 6.8,
+        "ev": 4.98,
+        "european_fatigue": {
+          "competition": "UEL",
+          "opponent": "Viktoria Plzen",
+          "days_ago": 1.5
+        }
+      },
+      "compare": {
+        "position": "FWD",
+        "out_ev": 3.81,
+        "in_ev": 4.98
+      },
+      "net_ev": 1.18
+    },
+    {
+      "out": {
+        "code": 215379,
+        "name": "Anderson",
+        "team": "MCI",
+        "position": "MID",
+        "price": 6.2,
+        "ev": 3.53,
+        "european_fatigue": {
+          "competition": "UCL",
+          "opponent": "Barcelona",
+          "days_ago": 3.5
+        }
+      },
+      "in": {
+        "code": 494595,
+        "name": "Wirtz",
+        "team": "LIV",
+        "position": "MID",
+        "price": 8.0,
+        "ev": 4.55,
+        "european_fatigue": {
+          "competition": "UCL",
+          "opponent": "FC Porto",
+          "days_ago": 2.5
+        }
+      },
+      "compare": {
+        "position": "MID",
+        "out_ev": 3.53,
+        "in_ev": 4.55
+      },
+      "net_ev": 1.01
+    }
+  ],
+  "alternatives": [
+    {
+      "out": {
+        "code": 522047,
+        "name": "Muharemovi\u0107",
+        "team": "LEE",
+        "position": "DEF",
+        "price": 5.3,
+        "ev": 3.69
+      },
+      "in": {
+        "code": 487838,
+        "name": "Hall",
+        "team": "NEW",
+        "position": "DEF",
+        "price": 5.2,
+        "ev": 5.22
+      },
+      "compare": {
+        "position": "DEF",
+        "out_ev": 3.69,
+        "in_ev": 5.22
+      },
+      "net_ev": 1.53
+    },
+    {
+      "out": {
+        "code": 173774,
+        "name": "Elvedi",
+        "team": "LEE",
+        "position": "DEF",
+        "price": 4.5,
+        "ev": 2.93
+      },
+      "in": {
+        "code": 146426,
+        "name": "Ajayi",
+        "team": "HUL",
+        "position": "DEF",
+        "price": 4.2,
+        "ev": 4.44
+      },
+      "compare": {
+        "position": "DEF",
+        "out_ev": 2.93,
+        "in_ev": 4.44
+      },
+      "net_ev": 1.51
+    },
+    {
+      "out": {
+        "code": 173774,
+        "name": "Elvedi",
+        "team": "LEE",
+        "position": "DEF",
+        "price": 4.5,
+        "ev": 2.93
+      },
+      "in": {
+        "code": 442299,
+        "name": "Affengruber",
+        "team": "FUL",
+        "position": "DEF",
+        "price": 4.4,
+        "ev": 4.21
+      },
+      "compare": {
+        "position": "DEF",
+        "out_ev": 2.93,
+        "in_ev": 4.21
+      },
+      "net_ev": 1.28
+    },
+    {
+      "out": {
+        "code": 219168,
+        "name": "Isak",
+        "team": "LIV",
+        "position": "FWD",
+        "price": 9.4,
+        "ev": 3.81,
+        "european_fatigue": {
+          "competition": "UCL",
+          "opponent": "FC Porto",
+          "days_ago": 2.5
+        }
+      },
+      "in": {
+        "code": 444102,
+        "name": "Evanilson",
+        "team": "BOU",
+        "position": "FWD",
+        "price": 6.8,
+        "ev": 4.98,
+        "european_fatigue": {
+          "competition": "UEL",
+          "opponent": "Viktoria Plzen",
+          "days_ago": 1.5
+        }
+      },
+      "compare": {
+        "position": "FWD",
+        "out_ev": 3.81,
+        "in_ev": 4.98
+      },
+      "net_ev": 1.18
+    },
+    {
+      "out": {
+        "code": 173774,
+        "name": "Elvedi",
+        "team": "LEE",
+        "position": "DEF",
+        "price": 4.5,
+        "ev": 2.93
+      },
+      "in": {
+        "code": 231065,
+        "name": "Pinnock",
+        "team": "COV",
+        "position": "DEF",
+        "price": 4.5,
+        "ev": 4.09
+      },
+      "compare": {
+        "position": "DEF",
+        "out_ev": 2.93,
+        "in_ev": 4.09
+      },
+      "net_ev": 1.16
+    }
+  ],
+  "squad_source": "synced",
+  "rotations": []
+}

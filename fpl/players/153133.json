@@ -1,0 +1,90 @@
+{
+  "code": 153133,
+  "name": "Iwobi",
+  "position": "MID",
+  "team": "FUL",
+  "price": 5.4,
+  "ev_points": 3.08,
+  "horizon_ev": 13.21,
+  "q10_points": 1.0,
+  "q90_points": 7.15,
+  "ev_minutes": 72.6,
+  "p_appearance": 0.958,
+  "p_60_plus": 0.732,
+  "p_clean_sheet": 0.248,
+  "model_version": "20261212T065532Z",
+  "recent": [
+    {
+      "gw": 14,
+      "opp": "EVE",
+      "home": false,
+      "minutes": 31,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.35
+    },
+    {
+      "gw": 13,
+      "opp": "TOT",
+      "home": false,
+      "minutes": 63,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.17
+    },
+    {
+      "gw": 12,
+      "opp": "BOU",
+      "home": true,
+      "minutes": 74,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.02
+    },
+    {
+      "gw": 11,
+      "opp": "MCI",
+      "home": false,
+      "minutes": 69,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.03
+    },
+    {
+      "gw": 10,
+      "opp": "NEW",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.18
+    },
+    {
+      "gw": 9,
+      "opp": "AVL",
+      "home": false,
+      "minutes": 74,
+      "points": 6,
+      "goals": 0,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 1,
+      "xgi": 0.79
+    }
+  ]
+}

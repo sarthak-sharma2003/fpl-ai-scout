@@ -1,0 +1,90 @@
+{
+  "code": 460842,
+  "name": "Kudus",
+  "position": "MID",
+  "team": "TOT",
+  "price": 6.5,
+  "ev_points": 3.89,
+  "horizon_ev": 17.34,
+  "q10_points": 1.0,
+  "q90_points": 9.13,
+  "ev_minutes": 80.8,
+  "p_appearance": 0.977,
+  "p_60_plus": 0.858,
+  "p_clean_sheet": 0.22,
+  "model_version": "20261212T065532Z",
+  "recent": [
+    {
+      "gw": 14,
+      "opp": "ARS",
+      "home": true,
+      "minutes": 88,
+      "points": 10,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 3,
+      "xgi": 0.17
+    },
+    {
+      "gw": 13,
+      "opp": "FUL",
+      "home": true,
+      "minutes": 45,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 12,
+      "opp": "SUN",
+      "home": false,
+      "minutes": 75,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.11
+    },
+    {
+      "gw": 11,
+      "opp": "IPS",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.36
+    },
+    {
+      "gw": 10,
+      "opp": "LEE",
+      "home": false,
+      "minutes": 82,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.08
+    },
+    {
+      "gw": 9,
+      "opp": "CRY",
+      "home": true,
+      "minutes": 90,
+      "points": 7,
+      "goals": 0,
+      "assists": 1,
+      "cs": 1,
+      "bonus": 1,
+      "xgi": 1.03
+    }
+  ]
+}

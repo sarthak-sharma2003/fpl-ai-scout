@@ -1,0 +1,95 @@
+{
+  "code": 95658,
+  "name": "Maguire",
+  "position": "DEF",
+  "team": "MUN",
+  "price": 4.5,
+  "ev_points": 2.85,
+  "horizon_ev": 9.06,
+  "q10_points": 0.0,
+  "q90_points": 6.45,
+  "ev_minutes": 72.0,
+  "p_appearance": 0.905,
+  "p_60_plus": 0.748,
+  "p_clean_sheet": 0.223,
+  "model_version": "20261212T065532Z",
+  "european_fatigue": {
+    "competition": "UCL",
+    "opponent": "RB Leipzig",
+    "days_ago": 3.5
+  },
+  "recent": [
+    {
+      "gw": 14,
+      "opp": "COV",
+      "home": true,
+      "minutes": 76,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.12
+    },
+    {
+      "gw": 13,
+      "opp": "NEW",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 12,
+      "opp": "BRE",
+      "home": true,
+      "minutes": 90,
+      "points": -1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.47
+    },
+    {
+      "gw": 11,
+      "opp": "LIV",
+      "home": false,
+      "minutes": 68,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.03
+    },
+    {
+      "gw": 10,
+      "opp": "AVL",
+      "home": true,
+      "minutes": 45,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 9,
+      "opp": "CHE",
+      "home": false,
+      "minutes": 90,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

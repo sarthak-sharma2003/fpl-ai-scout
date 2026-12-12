@@ -1,0 +1,95 @@
+{
+  "code": 611922,
+  "name": "Ngumoha",
+  "position": "MID",
+  "team": "LIV",
+  "price": 5.7,
+  "ev_points": 3.24,
+  "horizon_ev": 12.54,
+  "q10_points": 1.0,
+  "q90_points": 7.99,
+  "ev_minutes": 63.0,
+  "p_appearance": 0.945,
+  "p_60_plus": 0.577,
+  "p_clean_sheet": 0.359,
+  "model_version": "20261212T065532Z",
+  "european_fatigue": {
+    "competition": "UCL",
+    "opponent": "FC Porto",
+    "days_ago": 2.5
+  },
+  "recent": [
+    {
+      "gw": 14,
+      "opp": "CHE",
+      "home": false,
+      "minutes": 7,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 13,
+      "opp": "SUN",
+      "home": true,
+      "minutes": 62,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.57
+    },
+    {
+      "gw": 12,
+      "opp": "EVE",
+      "home": false,
+      "minutes": 58,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.12
+    },
+    {
+      "gw": 11,
+      "opp": "MUN",
+      "home": true,
+      "minutes": 77,
+      "points": 13,
+      "goals": 1,
+      "assists": 1,
+      "cs": 1,
+      "bonus": 2,
+      "xgi": 1.76
+    },
+    {
+      "gw": 10,
+      "opp": "CRY",
+      "home": false,
+      "minutes": 14,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.03
+    },
+    {
+      "gw": 9,
+      "opp": "ARS",
+      "home": true,
+      "minutes": 23,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.17
+    }
+  ]
+}

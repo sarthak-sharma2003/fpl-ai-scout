@@ -1,0 +1,95 @@
+{
+  "code": 517052,
+  "name": "N.Jackson",
+  "position": "FWD",
+  "team": "AVL",
+  "price": 7.1,
+  "ev_points": 4.66,
+  "horizon_ev": 17.73,
+  "q10_points": 1.0,
+  "q90_points": 8.57,
+  "ev_minutes": 76.2,
+  "p_appearance": 0.963,
+  "p_60_plus": 0.789,
+  "p_clean_sheet": 0.264,
+  "model_version": "20261212T065532Z",
+  "european_fatigue": {
+    "competition": "UCL",
+    "opponent": "Paris Saint-Germain",
+    "days_ago": 3.5
+  },
+  "recent": [
+    {
+      "gw": 14,
+      "opp": "CRY",
+      "home": true,
+      "minutes": 59,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.2
+    },
+    {
+      "gw": 13,
+      "opp": "EVE",
+      "home": true,
+      "minutes": 73,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.19
+    },
+    {
+      "gw": 12,
+      "opp": "IPS",
+      "home": false,
+      "minutes": 82,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.33
+    },
+    {
+      "gw": 11,
+      "opp": "SUN",
+      "home": true,
+      "minutes": 72,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.33
+    },
+    {
+      "gw": 10,
+      "opp": "MUN",
+      "home": false,
+      "minutes": 85,
+      "points": 11,
+      "goals": 1,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 2,
+      "xgi": 1.32
+    },
+    {
+      "gw": 9,
+      "opp": "FUL",
+      "home": true,
+      "minutes": 90,
+      "points": 9,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 3,
+      "xgi": 0.34
+    }
+  ]
+}

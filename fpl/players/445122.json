@@ -1,0 +1,95 @@
+{
+  "code": 445122,
+  "name": "J.Timber",
+  "position": "DEF",
+  "team": "ARS",
+  "price": 6.5,
+  "ev_points": 2.73,
+  "horizon_ev": 17.3,
+  "q10_points": 0.0,
+  "q90_points": 5.39,
+  "ev_minutes": 54.2,
+  "p_appearance": 0.889,
+  "p_60_plus": 0.46,
+  "p_clean_sheet": 0.47,
+  "model_version": "20261212T065532Z",
+  "european_fatigue": {
+    "competition": "UCL",
+    "opponent": "Real Madrid",
+    "days_ago": 2.5
+  },
+  "recent": [
+    {
+      "gw": 14,
+      "opp": "TOT",
+      "home": false,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.22
+    },
+    {
+      "gw": 13,
+      "opp": "BRE",
+      "home": false,
+      "minutes": 29,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 12,
+      "opp": "MCI",
+      "home": true,
+      "minutes": 90,
+      "points": 6,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.55
+    },
+    {
+      "gw": 11,
+      "opp": "NEW",
+      "home": false,
+      "minutes": 90,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.03
+    },
+    {
+      "gw": 10,
+      "opp": "HUL",
+      "home": true,
+      "minutes": 90,
+      "points": 6,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.4
+    },
+    {
+      "gw": 9,
+      "opp": "LIV",
+      "home": false,
+      "minutes": 90,
+      "points": 5,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.04
+    }
+  ]
+}

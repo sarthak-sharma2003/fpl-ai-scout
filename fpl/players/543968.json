@@ -1,0 +1,90 @@
+{
+  "code": 543968,
+  "name": "Emersonn",
+  "position": "FWD",
+  "team": "IPS",
+  "price": 5.3,
+  "ev_points": 2.43,
+  "horizon_ev": 9.67,
+  "q10_points": 1.0,
+  "q90_points": 6.84,
+  "ev_minutes": 70.5,
+  "p_appearance": 0.956,
+  "p_60_plus": 0.698,
+  "p_clean_sheet": 0.126,
+  "model_version": "20261212T065532Z",
+  "recent": [
+    {
+      "gw": 14,
+      "opp": "LEE",
+      "home": false,
+      "minutes": 74,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.03
+    },
+    {
+      "gw": 13,
+      "opp": "COV",
+      "home": false,
+      "minutes": 70,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.53
+    },
+    {
+      "gw": 12,
+      "opp": "AVL",
+      "home": true,
+      "minutes": 73,
+      "points": 5,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.27
+    },
+    {
+      "gw": 11,
+      "opp": "TOT",
+      "home": false,
+      "minutes": 16,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 10,
+      "opp": "BOU",
+      "home": true,
+      "minutes": 53,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.04
+    },
+    {
+      "gw": 9,
+      "opp": "HUL",
+      "home": false,
+      "minutes": 76,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.2
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "code": 248857,
+  "name": "Madueke",
+  "position": "MID",
+  "team": "ARS",
+  "price": 6.2,
+  "ev_points": 3.58,
+  "horizon_ev": 16.06,
+  "q10_points": 1.0,
+  "q90_points": 9.25,
+  "ev_minutes": 77.7,
+  "p_appearance": 0.975,
+  "p_60_plus": 0.807,
+  "p_clean_sheet": 0.47,
+  "model_version": "20261212T065532Z",
+  "european_fatigue": {
+    "competition": "UCL",
+    "opponent": "Real Madrid",
+    "days_ago": 2.5
+  },
+  "recent": [
+    {
+      "gw": 14,
+      "opp": "TOT",
+      "home": false,
+      "minutes": 69,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.11
+    },
+    {
+      "gw": 13,
+      "opp": "BRE",
+      "home": false,
+      "minutes": 78,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.2
+    },
+    {
+      "gw": 12,
+      "opp": "MCI",
+      "home": true,
+      "minutes": 79,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.36
+    },
+    {
+      "gw": 11,
+      "opp": "NEW",
+      "home": false,
+      "minutes": 90,
+      "points": 8,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 2,
+      "xgi": 0.46
+    },
+    {
+      "gw": 10,
+      "opp": "HUL",
+      "home": true,
+      "minutes": 90,
+      "points": 8,
+      "goals": 0,
+      "assists": 1,
+      "cs": 1,
+      "bonus": 2,
+      "xgi": 0.76
+    },
+    {
+      "gw": 9,
+      "opp": "LIV",
+      "home": false,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.57
+    }
+  ]
+}

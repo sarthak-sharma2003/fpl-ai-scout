@@ -1,0 +1,95 @@
+{
+  "code": 152551,
+  "name": "Lerma",
+  "position": "MID",
+  "team": "CRY",
+  "price": 4.8,
+  "ev_points": 1.2,
+  "horizon_ev": 7.25,
+  "q10_points": 0.0,
+  "q90_points": 2.88,
+  "ev_minutes": 32.1,
+  "p_appearance": 0.703,
+  "p_60_plus": 0.184,
+  "p_clean_sheet": 0.209,
+  "model_version": "20261212T065532Z",
+  "european_fatigue": {
+    "competition": "UEL",
+    "opponent": "Jagiellonia Bialystok",
+    "days_ago": 1.5
+  },
+  "recent": [
+    {
+      "gw": 14,
+      "opp": "AVL",
+      "home": false,
+      "minutes": 2,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 13,
+      "opp": "CHE",
+      "home": false,
+      "minutes": 90,
+      "points": 4,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 12,
+      "opp": "HUL",
+      "home": true,
+      "minutes": 45,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.02
+    },
+    {
+      "gw": 11,
+      "opp": "COV",
+      "home": false,
+      "minutes": 17,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.02
+    },
+    {
+      "gw": 10,
+      "opp": "LIV",
+      "home": true,
+      "minutes": 90,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.09
+    },
+    {
+      "gw": 9,
+      "opp": "TOT",
+      "home": false,
+      "minutes": 2,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

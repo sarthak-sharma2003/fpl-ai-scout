@@ -1,0 +1,95 @@
+{
+  "code": 450063,
+  "name": "Timber",
+  "position": "MID",
+  "team": "CRY",
+  "price": 4.9,
+  "ev_points": 1.08,
+  "horizon_ev": 5.5,
+  "q10_points": 0.0,
+  "q90_points": 1.9,
+  "ev_minutes": 32.6,
+  "p_appearance": 0.757,
+  "p_60_plus": 0.165,
+  "p_clean_sheet": 0.209,
+  "model_version": "20261212T065532Z",
+  "european_fatigue": {
+    "competition": "UEL",
+    "opponent": "Jagiellonia Bialystok",
+    "days_ago": 1.5
+  },
+  "recent": [
+    {
+      "gw": 14,
+      "opp": "AVL",
+      "home": false,
+      "minutes": 13,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 13,
+      "opp": "CHE",
+      "home": false,
+      "minutes": 21,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 12,
+      "opp": "HUL",
+      "home": true,
+      "minutes": 45,
+      "points": 4,
+      "goals": 0,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.21
+    },
+    {
+      "gw": 11,
+      "opp": "COV",
+      "home": false,
+      "minutes": 72,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.02
+    },
+    {
+      "gw": 10,
+      "opp": "LIV",
+      "home": true,
+      "minutes": 59,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.13
+    },
+    {
+      "gw": 9,
+      "opp": "TOT",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

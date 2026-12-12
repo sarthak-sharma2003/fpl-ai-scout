@@ -1,0 +1,95 @@
+{
+  "code": 498016,
+  "name": "Roefs",
+  "position": "GKP",
+  "team": "SUN",
+  "price": 4.8,
+  "ev_points": 3.16,
+  "horizon_ev": 14.59,
+  "q10_points": 1.0,
+  "q90_points": 5.37,
+  "ev_minutes": 87.4,
+  "p_appearance": 0.986,
+  "p_60_plus": 0.964,
+  "p_clean_sheet": 0.355,
+  "model_version": "20261212T065532Z",
+  "european_fatigue": {
+    "competition": "UEL",
+    "opponent": "AC Milan",
+    "days_ago": 1.5
+  },
+  "recent": [
+    {
+      "gw": 14,
+      "opp": "NEW",
+      "home": false,
+      "minutes": 90,
+      "points": 9,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 2,
+      "xgi": 0.0
+    },
+    {
+      "gw": 13,
+      "opp": "LIV",
+      "home": false,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 12,
+      "opp": "TOT",
+      "home": true,
+      "minutes": 90,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 11,
+      "opp": "AVL",
+      "home": false,
+      "minutes": 90,
+      "points": 11,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 3,
+      "xgi": 0.01
+    },
+    {
+      "gw": 10,
+      "opp": "CHE",
+      "home": true,
+      "minutes": 90,
+      "points": 9,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 2,
+      "xgi": 0.0
+    },
+    {
+      "gw": 9,
+      "opp": "COV",
+      "home": false,
+      "minutes": 90,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "code": 651426,
+  "name": "Canvot",
+  "position": "DEF",
+  "team": "CRY",
+  "price": 4.7,
+  "ev_points": 2.58,
+  "horizon_ev": 10.86,
+  "q10_points": 0.0,
+  "q90_points": 6.16,
+  "ev_minutes": 71.9,
+  "p_appearance": 0.892,
+  "p_60_plus": 0.753,
+  "p_clean_sheet": 0.209,
+  "model_version": "20261212T065532Z",
+  "european_fatigue": {
+    "competition": "UEL",
+    "opponent": "Jagiellonia Bialystok",
+    "days_ago": 1.5
+  },
+  "recent": [
+    {
+      "gw": 14,
+      "opp": "AVL",
+      "home": false,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 13,
+      "opp": "CHE",
+      "home": false,
+      "minutes": 90,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 12,
+      "opp": "HUL",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 11,
+      "opp": "COV",
+      "home": false,
+      "minutes": 17,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 10,
+      "opp": "LIV",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 9,
+      "opp": "TOT",
+      "home": false,
+      "minutes": 90,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    }
+  ]
+}

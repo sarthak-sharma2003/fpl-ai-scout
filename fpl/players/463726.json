@@ -1,0 +1,95 @@
+{
+  "code": 463726,
+  "name": "Dedi\u0107",
+  "position": "DEF",
+  "team": "NEW",
+  "price": 4.3,
+  "ev_points": 0.01,
+  "horizon_ev": 5.54,
+  "q10_points": 0.0,
+  "q90_points": 0.0,
+  "ev_minutes": 0.3,
+  "p_appearance": 0.007,
+  "p_60_plus": 0.002,
+  "p_clean_sheet": 0.29,
+  "model_version": "20261212T065532Z",
+  "flag": {
+    "status": "s",
+    "news": "Suspended until 19 Dec",
+    "chance": 0
+  },
+  "recent": [
+    {
+      "gw": 14,
+      "opp": "SUN",
+      "home": true,
+      "minutes": 29,
+      "points": -2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 13,
+      "opp": "MUN",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 12,
+      "opp": "BHA",
+      "home": false,
+      "minutes": 6,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 11,
+      "opp": "ARS",
+      "home": true,
+      "minutes": 45,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 10,
+      "opp": "FUL",
+      "home": false,
+      "minutes": 90,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.06
+    },
+    {
+      "gw": 9,
+      "opp": "EVE",
+      "home": true,
+      "minutes": 86,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.15
+    }
+  ]
+}

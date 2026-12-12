@@ -1,0 +1,90 @@
+{
+  "code": 244860,
+  "name": "Hackney",
+  "position": "MID",
+  "team": "EVE",
+  "price": 5.2,
+  "ev_points": 2.84,
+  "horizon_ev": 12.27,
+  "q10_points": 1.0,
+  "q90_points": 4.4,
+  "ev_minutes": 74.3,
+  "p_appearance": 0.96,
+  "p_60_plus": 0.758,
+  "p_clean_sheet": 0.206,
+  "model_version": "20261212T065532Z",
+  "recent": [
+    {
+      "gw": 14,
+      "opp": "FUL",
+      "home": true,
+      "minutes": 85,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.24
+    },
+    {
+      "gw": 13,
+      "opp": "AVL",
+      "home": false,
+      "minutes": 66,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.03
+    },
+    {
+      "gw": 12,
+      "opp": "LIV",
+      "home": true,
+      "minutes": 72,
+      "points": 4,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.1
+    },
+    {
+      "gw": 11,
+      "opp": "BRE",
+      "home": false,
+      "minutes": 21,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 10,
+      "opp": "COV",
+      "home": true,
+      "minutes": 17,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.05
+    },
+    {
+      "gw": 9,
+      "opp": "NEW",
+      "home": false,
+      "minutes": 1,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

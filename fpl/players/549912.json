@@ -1,0 +1,95 @@
+{
+  "code": 549912,
+  "name": "Talbi",
+  "position": "MID",
+  "team": "SUN",
+  "price": 5.2,
+  "ev_points": 3.02,
+  "horizon_ev": 11.78,
+  "q10_points": 1.0,
+  "q90_points": 6.66,
+  "ev_minutes": 68.1,
+  "p_appearance": 0.96,
+  "p_60_plus": 0.655,
+  "p_clean_sheet": 0.355,
+  "model_version": "20261212T065532Z",
+  "european_fatigue": {
+    "competition": "UEL",
+    "opponent": "AC Milan",
+    "days_ago": 1.5
+  },
+  "recent": [
+    {
+      "gw": 14,
+      "opp": "NEW",
+      "home": false,
+      "minutes": 62,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.13
+    },
+    {
+      "gw": 13,
+      "opp": "LIV",
+      "home": false,
+      "minutes": 73,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.09
+    },
+    {
+      "gw": 12,
+      "opp": "TOT",
+      "home": true,
+      "minutes": 75,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.08
+    },
+    {
+      "gw": 11,
+      "opp": "AVL",
+      "home": false,
+      "minutes": 90,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.12
+    },
+    {
+      "gw": 10,
+      "opp": "CHE",
+      "home": true,
+      "minutes": 87,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.39
+    },
+    {
+      "gw": 9,
+      "opp": "COV",
+      "home": false,
+      "minutes": 33,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.12
+    }
+  ]
+}

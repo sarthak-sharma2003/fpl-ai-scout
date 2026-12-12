@@ -1,0 +1,95 @@
+{
+  "code": 512123,
+  "name": "Hadjam",
+  "position": "DEF",
+  "team": "BHA",
+  "price": 4.5,
+  "ev_points": 1.15,
+  "horizon_ev": 5.99,
+  "q10_points": 0.0,
+  "q90_points": 2.71,
+  "ev_minutes": 27.1,
+  "p_appearance": 0.54,
+  "p_60_plus": 0.182,
+  "p_clean_sheet": 0.416,
+  "model_version": "20261212T065532Z",
+  "european_fatigue": {
+    "competition": "UECL",
+    "opponent": "AS Monaco",
+    "days_ago": 1.5
+  },
+  "recent": [
+    {
+      "gw": 14,
+      "opp": "NFO",
+      "home": false,
+      "minutes": 22,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 13,
+      "opp": "BOU",
+      "home": false,
+      "minutes": 20,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.05
+    },
+    {
+      "gw": 12,
+      "opp": "NEW",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 11,
+      "opp": "HUL",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 10,
+      "opp": "BRE",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 9,
+      "opp": "MCI",
+      "home": false,
+      "minutes": 26,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

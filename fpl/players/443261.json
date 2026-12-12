@@ -1,0 +1,91 @@
+{
+  "code": 443261,
+  "name": "Clarke",
+  "position": "MID",
+  "team": "IPS",
+  "price": 5.2,
+  "ev_points": 1.71,
+  "horizon_ev": 9.22,
+  "q10_points": 0.0,
+  "q90_points": 2.78,
+  "ev_minutes": 38.9,
+  "p_appearance": 0.847,
+  "p_60_plus": 0.224,
+  "p_clean_sheet": 0.126,
+  "model_version": "20261212T065532Z",
+  "pk": true,
+  "recent": [
+    {
+      "gw": 14,
+      "opp": "LEE",
+      "home": false,
+      "minutes": 26,
+      "points": 4,
+      "goals": 0,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.04
+    },
+    {
+      "gw": 13,
+      "opp": "COV",
+      "home": false,
+      "minutes": 32,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.07
+    },
+    {
+      "gw": 12,
+      "opp": "AVL",
+      "home": true,
+      "minutes": 73,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.07
+    },
+    {
+      "gw": 11,
+      "opp": "TOT",
+      "home": false,
+      "minutes": 34,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.11
+    },
+    {
+      "gw": 10,
+      "opp": "BOU",
+      "home": true,
+      "minutes": 37,
+      "points": 8,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 2,
+      "xgi": 0.8
+    },
+    {
+      "gw": 9,
+      "opp": "HUL",
+      "home": false,
+      "minutes": 21,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.05
+    }
+  ]
+}

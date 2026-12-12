@@ -1,0 +1,95 @@
+{
+  "code": 610799,
+  "name": "Vuskovic",
+  "position": "DEF",
+  "team": "BHA",
+  "price": 5.5,
+  "ev_points": 4.34,
+  "horizon_ev": 19.34,
+  "q10_points": 1.0,
+  "q90_points": 8.36,
+  "ev_minutes": 82.2,
+  "p_appearance": 0.974,
+  "p_60_plus": 0.883,
+  "p_clean_sheet": 0.416,
+  "model_version": "20261212T065532Z",
+  "european_fatigue": {
+    "competition": "UECL",
+    "opponent": "AS Monaco",
+    "days_ago": 1.5
+  },
+  "recent": [
+    {
+      "gw": 14,
+      "opp": "NFO",
+      "home": false,
+      "minutes": 90,
+      "points": 9,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 3,
+      "xgi": 0.07
+    },
+    {
+      "gw": 13,
+      "opp": "BOU",
+      "home": false,
+      "minutes": 90,
+      "points": 5,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.37
+    },
+    {
+      "gw": 12,
+      "opp": "NEW",
+      "home": true,
+      "minutes": 43,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.08
+    },
+    {
+      "gw": 11,
+      "opp": "HUL",
+      "home": false,
+      "minutes": 90,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 10,
+      "opp": "BRE",
+      "home": true,
+      "minutes": 90,
+      "points": 12,
+      "goals": 0,
+      "assists": 1,
+      "cs": 1,
+      "bonus": 3,
+      "xgi": 0.05
+    },
+    {
+      "gw": 9,
+      "opp": "MCI",
+      "home": false,
+      "minutes": 90,
+      "points": 6,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

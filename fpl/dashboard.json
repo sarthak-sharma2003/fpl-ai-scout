@@ -1,0 +1,201 @@
+{
+  "gw": 15,
+  "season": "2026-27",
+  "is_live": true,
+  "state": "live",
+  "deadline": "2026-12-12T13:30:00Z",
+  "generated_at": "2026-12-12T06:56:14.777185Z",
+  "avg_points": 735,
+  "our_points": 57.3,
+  "overall_rank": null,
+  "mini_league": null,
+  "insight": {
+    "text": "Live recommendation for the upcoming gameweek.",
+    "transfer_summary": "No hits taken",
+    "captain": "Barnes"
+  },
+  "captain_code": 201666,
+  "vice_captain_code": 223094,
+  "bench_order": [
+    {
+      "code": 463210,
+      "name": "Charles",
+      "team": "FUL",
+      "position": "MID",
+      "price": 4.9,
+      "ev": 3.62
+    },
+    {
+      "code": 201658,
+      "name": "Tavernier",
+      "team": "BOU",
+      "position": "MID",
+      "price": 7.0,
+      "ev": 3.8,
+      "xi_ev": 3.42,
+      "european_fatigue": {
+        "competition": "UEL",
+        "opponent": "Viktoria Plzen",
+        "days_ago": 1.5
+      }
+    },
+    {
+      "code": 173774,
+      "name": "Elvedi",
+      "team": "LEE",
+      "position": "DEF",
+      "price": 4.5,
+      "ev": 2.93
+    },
+    {
+      "code": 465247,
+      "name": "Lammens",
+      "team": "MUN",
+      "position": "GKP",
+      "price": 4.7,
+      "ev": 3.28,
+      "european_fatigue": {
+        "competition": "UCL",
+        "opponent": "RB Leipzig",
+        "days_ago": 3.5
+      }
+    }
+  ],
+  "pitch": {
+    "gk": [
+      {
+        "code": 80201,
+        "name": "Leno",
+        "team": "FUL",
+        "position": "GKP",
+        "price": 4.5,
+        "ev": 3.9
+      }
+    ],
+    "def": [
+      {
+        "code": 226597,
+        "name": "Gabriel",
+        "team": "ARS",
+        "position": "DEF",
+        "price": 8.2,
+        "ev": 5.51,
+        "european_fatigue": {
+          "competition": "UCL",
+          "opponent": "Real Madrid",
+          "days_ago": 2.5
+        }
+      },
+      {
+        "code": 465730,
+        "name": "De Cuyper",
+        "team": "BHA",
+        "position": "DEF",
+        "price": 5.7,
+        "ev": 4.46,
+        "european_fatigue": {
+          "competition": "UECL",
+          "opponent": "AS Monaco",
+          "days_ago": 1.5
+        }
+      },
+      {
+        "code": 606702,
+        "name": "Jacquet",
+        "team": "LIV",
+        "position": "DEF",
+        "price": 5.2,
+        "ev": 5.5,
+        "european_fatigue": {
+          "competition": "UCL",
+          "opponent": "FC Porto",
+          "days_ago": 2.5
+        }
+      },
+      {
+        "code": 522047,
+        "name": "Muharemovi\u0107",
+        "team": "LEE",
+        "position": "DEF",
+        "price": 5.3,
+        "ev": 3.69
+      }
+    ],
+    "mid": [
+      {
+        "code": 494595,
+        "name": "Wirtz",
+        "team": "LIV",
+        "position": "MID",
+        "price": 8.0,
+        "ev": 4.55,
+        "european_fatigue": {
+          "competition": "UCL",
+          "opponent": "FC Porto",
+          "days_ago": 2.5
+        }
+      },
+      {
+        "code": 60307,
+        "name": "Gro\u00df",
+        "team": "BHA",
+        "position": "MID",
+        "price": 6.3,
+        "ev": 4.16,
+        "pk": true,
+        "european_fatigue": {
+          "competition": "UECL",
+          "opponent": "AS Monaco",
+          "days_ago": 1.5
+        }
+      },
+      {
+        "code": 201666,
+        "name": "Barnes",
+        "team": "NEW",
+        "position": "MID",
+        "price": 6.4,
+        "ev": 5.37,
+        "pk": true
+      }
+    ],
+    "fwd": [
+      {
+        "code": 223094,
+        "name": "Haaland",
+        "team": "MCI",
+        "position": "FWD",
+        "price": 15.8,
+        "ev": 5.5,
+        "pk": true,
+        "european_fatigue": {
+          "competition": "UCL",
+          "opponent": "Barcelona",
+          "days_ago": 3.5
+        }
+      },
+      {
+        "code": 444102,
+        "name": "Evanilson",
+        "team": "BOU",
+        "position": "FWD",
+        "price": 6.8,
+        "ev": 4.98,
+        "european_fatigue": {
+          "competition": "UEL",
+          "opponent": "Viktoria Plzen",
+          "days_ago": 1.5
+        }
+      },
+      {
+        "code": 586309,
+        "name": "Barry",
+        "team": "EVE",
+        "position": "FWD",
+        "price": 5.7,
+        "ev": 4.32,
+        "pk": true
+      }
+    ]
+  }
+}
