@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-17T03:01:35.045339+00:00",
+ "generatedAt": "2026-12-17T12:11:38.599954+00:00",
  "season": "2026-27",
  "tour": 90,
  "matchday": 7,
@@ -867,7 +867,7 @@
    "pStart": 0.86,
    "canCaptain": true,
    "opponentAdj": 0.973,
-   "owned": 8.0,
+   "owned": 9.0,
    "recoveriesPer90": 0.75,
    "status": "",
    "day": "2027-01-19",
