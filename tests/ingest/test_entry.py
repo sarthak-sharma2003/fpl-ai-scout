@@ -117,8 +117,9 @@ class _History:
         ([_Row(i, 0) for i in range(1, 9)], [], 5),
         # a -4 hit (2 transfers on 1 FT) floors at 0 spent, then banks 1
         ([_Row(1, 0), _Row(2, 2)], [], 1),
-        # wildcard week spends no FT and still banks one
-        ([_Row(1, 0), _Row(2, 0), _Row(3, 12)], [_Chip(3, "wildcard")], 3),
+        # a wildcard or free hit week carries the count over, banking nothing
+        ([_Row(1, 0), _Row(2, 0), _Row(3, 12)], [_Chip(3, "wildcard")], 2),
+        ([_Row(1, 0), _Row(2, 0), _Row(3, 9)], [_Chip(3, "freehit")], 2),
     ],
 )
 def test_derive_free_transfers(current, chips, expected):

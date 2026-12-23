@@ -393,9 +393,7 @@ def simulate_season(
 
         if is_initial_draft:
             free_transfers = 1
-        elif chip_mode in ("wildcard",):
-            free_transfers = min(5, free_transfers + 1)
-        else:
+        elif chip_mode != "wildcard":  # a wildcard week carries the count over
             n_buys = len(buys)
             free_transfers = min(5, max(0, free_transfers - n_buys) + 1)
 

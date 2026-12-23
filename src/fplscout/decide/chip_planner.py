@@ -378,10 +378,10 @@ def _step(projections_by_gw, gws, k, state: _PathState, base_input: OptimizerInp
     cost = sum(int(price[c]) for c in res.transfers_in)
     pp = {c: v for c, v in state.purchase_prices.items() if c not in res.transfers_out}
     pp.update({c: int(price[c]) for c in res.transfers_in})
-    ft = (state.free_transfers if chip_mode in ("wildcard", "free_hit")
-          else max(0, state.free_transfers - len(res.transfers_in)))
-    return pts, _PathState(set(res.squad), pp, int(state.bank + sale - cost),
-                           min(MAX_BANKED_FT, ft + 1))
+    # a wildcard week carries the count over: none spent, none banked
+    ft = (state.free_transfers if chip_mode == "wildcard" else
+          min(MAX_BANKED_FT, max(0, state.free_transfers - len(res.transfers_in)) + 1))
+    return pts, _PathState(set(res.squad), pp, int(state.bank + sale - cost), ft)
 
 
 def simulate_wildcard_gains(

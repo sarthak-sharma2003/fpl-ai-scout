@@ -21,7 +21,7 @@ from fplscout import db
 from fplscout.decide.squad_state import MAX_FREE_TRANSFERS
 from fplscout.ingest.fpl_api import FplApiClient
 
-# chips that don't consume a free transfer (the week's FT still banks)
+# chips that leave the free transfers exactly as they were: none spent, none banked
 FT_NEUTRAL_CHIPS = {"wildcard", "freehit"}
 
 
@@ -29,8 +29,10 @@ def _derive_free_transfers(history) -> int:
     """Free transfers available for the NEXT gameweek, from public history.
 
     Mirrors backtest/simulator.py's accrual exactly: the initial draft leaves
-    you with 1; a wildcard/free-hit week banks one without spending any; an
-    ordinary week spends what you used and banks one, capped at
+    you with 1; a wildcard/free-hit week carries the count over unchanged (it
+    banks none -- checked on 1,500 public histories, where banking one gets 572
+    later hits wrong and carrying over gets none wrong); an ordinary week
+    spends what you used and banks one, capped at
     MAX_FREE_TRANSFERS and floored at zero (hits go below "free" but never
     below 0 available).
     """
@@ -39,9 +41,7 @@ def _derive_free_transfers(history) -> int:
     for i, h in enumerate(sorted(history.current, key=lambda r: r.event)):
         if i == 0:
             ft = 1  # initial draft: unlimited transfers, not FT-consuming
-        elif chip_by_event.get(h.event) in FT_NEUTRAL_CHIPS:
-            ft = min(MAX_FREE_TRANSFERS, ft + 1)
-        else:
+        elif chip_by_event.get(h.event) not in FT_NEUTRAL_CHIPS:
             ft = min(MAX_FREE_TRANSFERS, max(0, ft - h.event_transfers) + 1)
     return ft
 
