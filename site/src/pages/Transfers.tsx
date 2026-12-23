@@ -190,7 +190,9 @@ export default function Transfers() {
               <Eyebrow>Single-swap upgrades</Eyebrow>
               {t.moves.length === 0 && (
                 <p className="-mt-1 mb-3 text-xs text-ink-500">
-                  {t.squad_source === 'synced'
+                  {t.chip_advice?.chip === 'freehit'
+                    ? 'Make no transfers if you play the Free Hit. Its team is on the Dashboard.'
+                    : t.squad_source === 'synced'
                     ? 'No transfer beats holding this week — banking the free transfer wins. These are the best swaps if you want one anyway.'
                     : "No owned squad to transfer from yet — these are upgrades on the recommended draft itself."}
                 </p>

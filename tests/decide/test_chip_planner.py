@@ -4,6 +4,7 @@ import pandas as pd
 import pytest
 
 from fplscout.decide.chip_planner import (
+    FREE_HIT_REALISED,
     ChipRecommendation,
     ChipWindow,
     bench_boost_ev,
@@ -12,7 +13,6 @@ from fplscout.decide.chip_planner import (
     chip_windows_from_bootstrap_chips,
     dgw_bgw_counts,
     evaluate_chip_windows,
-    free_hit_ev,
     plan_chips,
     triple_captain_ev,
     wildcard_ev,
@@ -101,10 +101,59 @@ def test_triple_captain_ev_zero_when_no_captain():
     assert triple_captain_ev(result, {}) == 0.0
 
 
-def test_free_hit_ev_is_the_delta():
-    fh = OptimizationResult(status="Optimal", objective_value=80.0)
-    normal = OptimizationResult(status="Optimal", objective_value=65.0)
-    assert free_hit_ev(fh, normal) == pytest.approx(15.0)
+def _two_squads(held_ev: float, other_ev: float) -> tuple[pd.DataFrame, set[int]]:
+    """A held squad and an equally priced one, every player at the given EV."""
+    rows = []
+    for offset, ev in ((0, held_ev), (100, other_ev)):
+        code = offset
+        for pos, n in (("GKP", 2), ("DEF", 5), ("MID", 5), ("FWD", 3)):
+            for _ in range(n):
+                code += 1
+                rows.append({"code": code, "position": pos, "team_id": code,
+                             "price": 50, "total_ev": ev})
+    return pd.DataFrame(rows), set(range(1, 16))
+
+
+def test_free_hit_is_worth_the_share_of_its_forecast_gain_that_comes_true():
+    frame, held = _two_squads(3.0, 4.0)
+    base = OptimizerInput(projections=frame, current_squad=held,
+                          purchase_prices=dict.fromkeys(held, 50), bank=0,
+                          free_transfers=0, max_hits=0, transfer_penalty=1.5)
+    ev = evaluate_chip_windows([ChipWindow("freehit", 2, 2)], {2: frame}, base)
+    # 11 starters and the armband at +1 each. Charging 1.5 a swap, as the
+    # weekly transfers do, called this squad-wide upgrade worthless.
+    assert ev[("freehit", 2)] == pytest.approx(12.0 * FREE_HIT_REALISED)
+
+
+def test_free_hit_is_worthless_on_the_best_squad():
+    frame, held = _two_squads(4.0, 3.0)
+    base = OptimizerInput(projections=frame, current_squad=held,
+                          purchase_prices=dict.fromkeys(held, 50), bank=0,
+                          free_transfers=0, max_hits=0)
+    ev = evaluate_chip_windows([ChipWindow("freehit", 2, 2)], {2: frame}, base)
+    assert ev[("freehit", 2)] == pytest.approx(0.0)
+
+
+def test_an_expiring_free_hit_is_played_in_its_best_week_not_its_last():
+    from fplscout.decide.chip_planner import chip_verdicts
+
+    # GW17 2026-27: the window shuts at GW19 and GW19 is the weakest week.
+    windows = [ChipWindow("freehit", 2, 19)]
+    ev = {("freehit", 17): 3.3, ("freehit", 18): 3.6, ("freehit", 19): 1.5}
+    v = chip_verdicts(17, windows, ev, plan_chips(windows, ev))[("freehit", 2, 19)]
+    assert (v["advice"], v["planned_gw"]) == ("planned", 18)
+    left = {k: x for k, x in ev.items() if k[1] >= 18}
+    v = chip_verdicts(18, windows, left, plan_chips(windows, left))[("freehit", 2, 19)]
+    assert v["advice"] == "play"
+
+
+def test_free_hit_waits_for_a_blank_while_its_window_runs_past_the_forecast():
+    from fplscout.decide.chip_planner import chip_verdicts
+
+    windows = [ChipWindow("freehit", 20, 38)]
+    ev = {("freehit", gw): 4.0 for gw in range(20, 28)} | {("freehit", 20): 4.5}
+    v = chip_verdicts(20, windows, ev, plan_chips(windows, ev))[("freehit", 20, 38)]
+    assert v["advice"] == "hold"
 
 
 def test_wildcard_ev_is_the_delta():

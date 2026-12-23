@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from datetime import UTC, datetime, timedelta
 
 import pandas as pd
@@ -18,6 +19,7 @@ from fplscout.publish import (
     build_rules,
     build_transfers,
 )
+from fplscout.report.weekly import render_weekly
 
 
 def test_confidence_decays_smoothly_not_floored_at_zero():
@@ -380,6 +382,57 @@ def test_build_chips_plans_real_timing_for_an_unused_chip():
     assert bboost["planned_ev"] > 0
     assert bboost["gws_remaining"] == 3
     assert bboost["urgent"] is True
+
+
+def test_a_free_hit_to_play_now_replaces_the_squad_and_its_transfers():
+    """The verdict used to say "play it" beside the weekly transfers, which a
+    free hit undoes, and named no team to play."""
+    con = db.connect(":memory:")
+    db.init_schema(con)
+    season, gw, entry_id = SEASON, 3, 300
+    shape = ["GKP"] * 2 + ["DEF"] * 5 + ["MID"] * 5 + ["FWD"] * 3
+    # codes 1-15 are owned at 3.0 each; 101-115 cost the same and score 5.0
+    ev = {c: 3.0 for c in range(1, 16)} | {c: 5.0 for c in range(101, 116)}
+    for code in ev:
+        pos = shape[code % 100 - 1]
+        con.execute("INSERT INTO players (code, web_name) VALUES (?, ?)", [code, f"P{code}"])
+        con.execute(
+            "INSERT INTO features (season, gw, fixture_id, code, team_id, position, value) "
+            "VALUES (?, ?, ?, ?, ?, ?, 40)", [season, gw, code, code, code, pos])
+        con.execute(
+            "INSERT INTO projections (code, season, gw, generated_at, model_version, "
+            "ev_points) VALUES (?, ?, ?, now(), 'm', ?)", [code, season, gw, ev[code]])
+        if code <= 15:
+            con.execute(
+                "INSERT INTO our_picks (gw, code, position, multiplier, is_captain, "
+                "is_vice_captain) VALUES (?, ?, ?, 1, false, false)", [gw - 1, code, code])
+    con.execute(
+        "INSERT INTO our_entry (entry_id, name, bank, free_transfers, last_synced_gw) "
+        "VALUES (?, 'Us', 0, 1, ?)", [entry_id, gw - 1])
+    con.execute(
+        "INSERT INTO recommendations (season, gw, generated_at, squad, starting_xi, "
+        "captain_code, vice_captain_code, transfers, hits, chip) "
+        "VALUES (?, ?, now(), ?, ?, 101, 2, '[\"P1 -> P101\"]', 0, NULL)",
+        [season, gw, json.dumps([101, *range(2, 16)]),
+         json.dumps([101, 3, 4, 5, 8, 9, 10, 11, 13, 14, 15])])
+    con.execute(
+        "INSERT INTO chip_windows (season, chip_id, chip, number, start_event, "
+        "stop_event, chip_type) VALUES (?, 11, 'freehit', 1, 2, ?, 'team')", [season, gw])
+    ev_by_gw = pd.DataFrame({gw: ev})
+    ev_by_gw.index.name = "code"
+
+    chips = build_chips(con, season, gw, our_entry_id=entry_id, ev_by_gw=ev_by_gw)
+    dash = build_dashboard(con, season, gw, chips=chips)
+    transfers = build_transfers(con, season, gw, chips=chips)
+    sheet = render_weekly(con, season, gw, chips=chips)
+    con.close()
+
+    shown = [p["code"] for row in dash["pitch"].values() for p in row]
+    assert len(shown) == 11 and min(shown) > 100
+    assert dash["captain_code"] > 100
+    assert transfers["chip_advice"]["chip"] == "freehit" and transfers["moves"] == []
+    assert "chip: **freehit**" in sheet and "P1 -> P101" not in sheet
+    assert "**Captain:** P1" in sheet and "- P3 [DEF]" not in sheet
 
 
 # --- build_dashboard: real synced squad takes priority over the recommendation

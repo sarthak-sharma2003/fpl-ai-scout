@@ -162,10 +162,13 @@ function GamePlan({ d, t }: { d: DashboardData; t: TransfersData }) {
   const viceName = findByCode(d, d.vice_captain_code)?.name;
   const moves = t.moves ?? [];
   const chip = t.chip_advice;
+  // a Free Hit replaces the week's transfers, and the pitch already shows its team
+  const freeHit = chip?.chip === 'freehit';
   const forCaptain = captainName ? `, captain ${captainName}` : '';
 
-  const headline =
-    moves.length > 0
+  const headline = freeHit
+    ? `Play your Free Hit${forCaptain}`
+    : moves.length > 0
       ? `Make ${moves.length} transfer${moves.length > 1 ? 's' : ''}${forCaptain}`
       : chip
         ? `${CHIP_NAME[chip.chip] ?? chip.chip} suggested${
@@ -208,7 +211,11 @@ function GamePlan({ d, t }: { d: DashboardData; t: TransfersData }) {
             ))}
           </div>
         ) : (
-          <p className="text-sm text-ink-500">No transfer beats holding — bank the free transfer this week.</p>
+          <p className="text-sm text-ink-500">
+            {freeHit
+              ? 'Make no transfers. Pick the team below with the Free Hit on. Your own squad and free transfers come back after this gameweek.'
+              : 'No transfer beats holding — bank the free transfer this week.'}
+          </p>
         )}
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-4 sm:grid-cols-4">
@@ -228,18 +235,20 @@ function GamePlan({ d, t }: { d: DashboardData; t: TransfersData }) {
             <span className="mr-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-armband">
               Chip advice
             </span>
-            {CHIP_NAME[chip.chip] ?? chip.chip} would gain {chip.ev != null ? `+${chip.ev.toFixed(1)} EV` : 'value'}.
-            Not applied —{' '}
-            {t.squad_source === 'synced'
-              ? 'the squad below is your own team plus the moves above'
-              : 'the squad below is a recommended draft, not applied to any real team'}
-            .
+            {CHIP_NAME[chip.chip] ?? chip.chip} would gain {chip.ev != null ? `+${chip.ev.toFixed(1)} EV` : 'value'}.{' '}
+            {freeHit
+              ? 'It expires if you leave it unused.'
+              : t.squad_source === 'synced'
+                ? 'Not applied — the squad below is your own team plus the moves above.'
+                : 'Not applied — the squad below is a recommended draft, not applied to any real team.'}
           </p>
         )}
 
         {t.squad_source && (
           <p className="border-t border-line pt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-500">
-            {t.squad_source === 'synced'
+            {freeHit
+              ? 'Pitch below · your Free Hit team, for this gameweek only'
+              : t.squad_source === 'synced'
               ? 'Pitch below · your real squad with the recommended moves applied'
               : 'Pitch below · a suggested draft, not your synced squad'}
           </p>

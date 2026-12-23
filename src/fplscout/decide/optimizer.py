@@ -55,7 +55,7 @@ class OptimizerInput:
     # has option value next week, so even a "free" move isn't free. 0 = old
     # behavior. Ignored under wildcard/free_hit (those don't consume FTs)...
     transfer_penalty: float = 0.0
-    # ...unless this is set: when VALUING a wildcard or free hit (chip_planner),
+    # ...unless this is set: when VALUING a wildcard (chip_planner),
     # every move must still clear the penalty as a noise threshold. Otherwise a
     # rebuild of 13 players on ~1-point edges each -- all inside model noise --
     # reads as a +18 "gain" on a squad that is not broken.

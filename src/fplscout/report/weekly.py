@@ -8,6 +8,8 @@ import json
 
 import duckdb
 
+from fplscout.publish import free_hit_team
+
 POSITION_ORDER = {"GKP": 0, "DEF": 1, "MID": 2, "FWD": 3}
 
 
@@ -77,6 +79,13 @@ def render_weekly(con: duckdb.DuckDBPyConnection, season: str, gw: int,
         raise ValueError(f"no recommendation for {season} GW{gw} — run `fplscout optimize`")
     squad, xi, captain, vice, transfers, hits, chip, generated_at = rec
     squad, xi, transfers = json.loads(squad), set(json.loads(xi)), json.loads(transfers)
+    if not (chips and chips.get("season") == season and chips.get("reference_gw") == gw):
+        chips = None
+    team = free_hit_team(chips)
+    if team:
+        squad, xi = team["squad"], set(team["starting_xi"])
+        captain, vice = team["captain_code"], team["vice_captain_code"]
+        transfers, hits, chip = [], 0, "freehit"
 
     placeholders = ", ".join(["?"] * len(squad))
     players = {
@@ -140,8 +149,11 @@ def render_weekly(con: duckdb.DuckDBPyConnection, season: str, gw: int,
         "## Bench (in this order — autosubs go top to bottom)",
         *[f"{k}. {line(c)}" for k, c in enumerate(bench_order(set(squad) - xi), 1)],
     ]
-    if transfers:
+    if team:
+        out += ["", "## Transfers", "- None. Pick this team with the Free Hit on. "
+                "Your own squad and free transfers come back after the gameweek."]
+    elif transfers:
         out += ["", "## Transfers", *[f"- {t}" for t in transfers]]
-    if chips and chips.get("season") == season and chips.get("reference_gw") == gw:
+    if chips:
         out += render_chips(chips, gw)
     return "\n".join(out) + "\n"

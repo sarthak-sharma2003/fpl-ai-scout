@@ -46,6 +46,13 @@ WILDCARD_LOOKAHEAD = 4
 MAX_BANKED_FT = 5
 REAL_HIT_COST = 4.0
 
+# The share of a free hit's forecast gain that comes true. A squad picked as the
+# best of ~600 noisy forecasts is flattered by them. Replayed 2023-24 to 2025-26,
+# a free hit every week over the squad then held (111 weeks): forecast +7.8, real
+# +4.2 +- 1.3, so the share is 0.55 with a 90% range of 0.27 to 0.82. Charging each
+# swap the weekly transfer penalty instead read +1.6.
+FREE_HIT_REALISED = 0.55
+
 # What a chip has to be worth before the weekly check says "play it now".
 # Judgement calls, NOT swept constants (the replay has no chip decisions to tune
 # them on): each sits at what a good-but-not-exceptional week for that chip is
@@ -64,7 +71,8 @@ REAL_HIT_COST = 4.0
 # every gain the squad ever offers meant waiting it out to ~0. Now it is one
 # hit's cost, the noise floor plan_chips already applies to it: play in the
 # plan's week once the gain beats a -4.
-PLAY_BARS = {"wildcard": REAL_HIT_COST, "freehit": 12.0, "bboost": 15.0, "3xc": 7.0}
+PLAY_BARS = {"wildcard": REAL_HIT_COST, "freehit": 12.0 * FREE_HIT_REALISED,
+             "bboost": 15.0, "3xc": 7.0}
 
 
 def dgw_bgw_counts(fixtures: pd.DataFrame) -> pd.DataFrame:
@@ -127,10 +135,14 @@ def triple_captain_ev(result: OptimizationResult, ev_by_code: dict[int, float]) 
     return ev_by_code.get(result.captain, 0.0)
 
 
-def free_hit_ev(free_hit_result: OptimizationResult, normal_result: OptimizationResult) -> float:
-    """EV = unconstrained best XI that GW minus our actual (transfer-constrained)
-    XI that GW — best in blank gameweeks, per plan §5."""
-    return free_hit_result.objective_value - normal_result.objective_value
+def free_hit_ev(free_hit_result: OptimizationResult, normal_result: OptimizationResult,
+                gw_projections: pd.DataFrame) -> float:
+    """EV = what the best one-week XI scores over our own XI that GW, hits
+    included, scaled to what such gains have really paid (FREE_HIT_REALISED)."""
+    gain = (week_points(gw_projections, free_hit_result.squad)
+            - week_points(gw_projections, normal_result.squad)
+            + REAL_HIT_COST * normal_result.hits)
+    return FREE_HIT_REALISED * gain
 
 
 def wildcard_ev(wildcard_result: OptimizationResult, normal_result: OptimizationResult) -> float:
@@ -146,12 +158,13 @@ class ChipRecommendation:
     ev: float
 
 
-# Wildcard and Free Hit are insurance: they are worth what an injury crisis or
-# a blank makes them worth, which no plan can see coming. So a gain under one
-# hit's cost is model noise, not a reason to take a week from a chip with a
-# real edge (live 2026-11-10: wildcard +1.76 took GW11 from Triple Captain's
-# best week), and they keep their play bar until the window is nearly shut.
-INSURANCE = ("wildcard", "freehit")
+# The wildcard is insurance: it is worth what an injury crisis makes it worth,
+# which no plan can see coming. So a gain under one hit's cost is model noise,
+# not a reason to take a week from a chip with a real edge (live 2026-11-10:
+# wildcard +1.76 took GW11 from Triple Captain's best week), and it keeps its
+# play bar until the window is nearly shut. The free hit was here too until
+# 2026-12-23, which held it for GW19, the weakest of its last three weeks.
+INSURANCE = ("wildcard",)
 INSURANCE_NOISE = REAL_HIT_COST
 
 
@@ -251,10 +264,10 @@ def evaluate_chip_windows(
             elif window.chip == "3xc":
                 ev = triple_captain_ev(normal_result, ev_by_code)
             elif window.chip == "freehit":
-                fh_input = replace(normal_input, chip_mode="free_hit",
-                                   penalize_chip_transfers=True)
-                fh_result = optimize(fh_input)
-                ev = free_hit_ev(fh_result, normal_result)
+                fh_result = optimize(replace(normal_input, chip_mode="free_hit"))
+                if fh_result.status != "Optimal":
+                    continue
+                ev = free_hit_ev(fh_result, normal_result, gw_projections)
             elif window.chip == "wildcard":
                 # Same like-for-like comparison as cli.optimize: the rebuild vs
                 # the weekly free transfers you'd get anyway over the same span,
