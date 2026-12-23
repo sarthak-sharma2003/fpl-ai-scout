@@ -54,6 +54,7 @@ interface FplEntry {
 interface FplPicksResponse {
   picks?: { element: number }[];
   entry_history?: { bank?: number };
+  active_chip?: string | null;
 }
 
 function ImportForm({
@@ -92,10 +93,10 @@ function ImportForm({
       // Current-GW picks only go public once the deadline passes, so a 404
       // before the deadline is normal — the team as it stands IS last GW's
       // squad, so fall back one gameweek before giving up.
-      let picksRes = await fetch(`${PROXY_URL}/fpl/entry/${id}/event/${gw}/picks/`);
-      if (picksRes.status === 404 && gw > 1) {
-        picksRes = await fetch(`${PROXY_URL}/fpl/entry/${id}/event/${gw - 1}/picks/`);
-      }
+      const fetchPicks = (g: number) => fetch(`${PROXY_URL}/fpl/entry/${id}/event/${g}/picks/`);
+      let from = gw;
+      let picksRes = await fetchPicks(from);
+      if (picksRes.status === 404 && gw > 1) picksRes = await fetchPicks(--from);
       if (!picksRes.ok) {
         throw new Error(
           picksRes.status === 404
@@ -103,7 +104,11 @@ function ImportForm({
             : `FPL API error (${picksRes.status})`,
         );
       }
-      const picksData = (await picksRes.json()) as FplPicksResponse;
+      let picksData = (await picksRes.json()) as FplPicksResponse;
+      // a Free Hit squad is borrowed: the team you own is the week before's
+      if (picksData.active_chip === 'freehit') {
+        picksData = (await (await fetchPicks(from - 1)).json()) as FplPicksResponse;
+      }
       const picks = picksData.picks ?? [];
       // elements can be missing on a cached pre-upgrade projections.json
       const codes = picks

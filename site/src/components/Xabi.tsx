@@ -102,6 +102,7 @@ ${dash.bench_order.map((p) => line(p)).join('\n')}
 TRANSFER PLAN
 ${moves || 'No transfer recommended this week.'}
 ${transfers.chip_advice ? `Chip advice: ${transfers.chip_advice.chip} around GW${transfers.chip_advice.gw}.` : ''}
+${transfers.chip_advice?.chip === 'freehit' ? 'The squad above is the Free Hit team, for this gameweek only. It is not the squad the human owns.' : ''}
 
 CLUB COUNTS (max 3 per club). A transfer breaks this rule ONLY when the player coming IN plays for a club already at 3/3 AND the player going OUT plays for a different club. Swapping one player for another AT THE SAME CLUB never changes a count and is always legal, however full that club looks here. Do not compute these yourself — read them:
 ${clubCounts}

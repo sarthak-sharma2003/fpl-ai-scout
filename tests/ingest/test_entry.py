@@ -5,6 +5,7 @@ import pytest
 import respx
 
 from fplscout import db
+from fplscout.decide.squad_state import load_state
 from fplscout.ingest.entry import _derive_free_transfers, sync_entry
 from fplscout.ingest.fpl_api import BASE_URL, FplApiClient
 
@@ -87,6 +88,43 @@ def test_sync_returns_empty_when_picks_not_public_yet(con, client, load_fixture)
     summary = sync_entry(con, client, ENTRY_ID, element_to_code={})
     assert summary == {}
     assert con.execute("SELECT COUNT(*) FROM our_entry").fetchone()[0] == 0
+
+
+@respx.mock
+def test_after_a_free_hit_you_own_the_squad_from_the_week_before(con, client, load_fixture):
+    """What FPL really returns after a free hit week: that week's picks are the
+    borrowed team, its buys stay in the transfers list, and the next week starts
+    from the squad before it (same on six real managers' histories)."""
+    base = load_fixture("entry_history.json")["current"][0]
+    history = {"current": [{**base, "event": gw} for gw in (1, 2)], "past": [],
+               "chips": [{"name": "freehit", "time": "2026-12-26T10:00:00Z", "event": 2}]}
+    _mock_entry(load_fixture, current_event=2, history=history)
+    own = load_fixture("entry_picks.json")
+    kept = [p["element"] for p in own["picks"]]
+    borrowed = {**own, "active_chip": "freehit",
+                "picks": [{**p, "element": p["element"] + 5000} for p in own["picks"]]}
+    for gw, body in ((1, own), (2, borrowed)):
+        respx.get(f"{BASE_URL}/entry/{ENTRY_ID}/event/{gw}/picks/").mock(
+            return_value=httpx.Response(200, json=body))
+    move = {"entry": ENTRY_ID, "element_in_cost": 50, "element_out_cost": 50}
+    transfers = [
+        {**move, "event": 3, "element_in": 9999, "element_out": kept[1],
+         "time": "2026-12-28T10:00:00Z"},
+        {**move, "event": 2, "element_in": kept[0] + 5000, "element_out": kept[0],
+         "time": "2026-12-26T10:00:00Z"},
+    ]
+    respx.get(f"{BASE_URL}/entry/{ENTRY_ID}/transfers/").mock(
+        return_value=httpx.Response(200, json=transfers))
+    codes = {e: e for e in [*kept, *(e + 5000 for e in kept), 9999]}
+
+    sync_entry(con, client, ENTRY_ID, element_to_code=codes)
+    state = load_state(con, ENTRY_ID)
+
+    assert state.squad == set(kept) - {kept[1]} | {9999}
+    assert state.free_transfers == 0  # 1 carried through the free hit, 1 spent since
+    # the locked week still shows the team that really played it
+    played = {c for (c,) in con.execute("SELECT code FROM our_picks WHERE gw = 2").fetchall()}
+    assert played == {e + 5000 for e in kept}
 
 
 class _Row:

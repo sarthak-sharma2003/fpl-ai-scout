@@ -68,6 +68,15 @@ def sync_entry(
 
     history = client.entry_history(entry_id, force_refresh=True)
     free_transfers = _derive_free_transfers(history)
+    chip_by_event = {c.event: c.name for c in history.chips}
+
+    # A free hit squad is borrowed. What you own is the week before's squad (the
+    # bank FPL reports is already that one), so ownership syncs from there and
+    # the borrowed players' transfers are dropped below.
+    owned_gw, picks_by_gw = gw, {gw: picks_resp.picks}
+    if chip_by_event.get(gw) == "freehit":
+        owned_gw = gw - 1
+        picks_by_gw[owned_gw] = client.entry_picks(entry_id, owned_gw, force_refresh=True).picks
 
     h = picks_resp.entry_history
     con.execute(
@@ -78,18 +87,19 @@ def sync_entry(
         "free_transfers = excluded.free_transfers, "
         "last_synced_gw = excluded.last_synced_gw, "
         "event_transfers_cost = excluded.event_transfers_cost",
-        [entry_id, entry.name, h.bank, h.value, free_transfers, gw, h.event_transfers_cost],
+        [entry_id, entry.name, h.bank, h.value, free_transfers, owned_gw,
+         h.event_transfers_cost],
     )
 
-    con.execute("DELETE FROM our_picks WHERE gw = ?", [gw])
+    con.execute("DELETE FROM our_picks WHERE gw IN (?, ?)", [gw, owned_gw])
     n_picks = db.executemany(
         con,
         "INSERT INTO our_picks (gw, code, position, multiplier, is_captain, "
         "is_vice_captain) VALUES (?, ?, ?, ?, ?, ?)",
         [
-            (gw, element_to_code.get(p.element), p.position, p.multiplier,
+            (pick_gw, element_to_code.get(p.element), p.position, p.multiplier,
              p.is_captain, p.is_vice_captain)
-            for p in picks_resp.picks
+            for pick_gw, picks in picks_by_gw.items() for p in picks
         ],
     )
 
@@ -106,7 +116,8 @@ def sync_entry(
             (t.event, element_to_code.get(t.element_in), element_to_code.get(t.element_out),
              t.element_in_cost, t.element_out_cost, t.time)
             for t in transfers
-            if element_to_code.get(t.element_in) and element_to_code.get(t.element_out)
+            if chip_by_event.get(t.event) != "freehit"
+            and element_to_code.get(t.element_in) and element_to_code.get(t.element_out)
         ],
     )
 
@@ -114,7 +125,6 @@ def sync_entry(
     # fills for rivals — publish.build_chips reads chip usage from here, and it
     # must work whether or not a mini_league_id is configured.
     if season is not None:
-        chip_by_event = {c.event: c.name for c in history.chips}
         db.executemany(
             con,
             "INSERT INTO rival_gw (season, gw, entry_id, points, total_points, bank, "
