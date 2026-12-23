@@ -166,14 +166,16 @@ jobs:
           mkdir -p "$RUNNER_TEMP/logs"
           python -m uclscout.cli publish --squad config/squad.txt --time-limit 240 2>&1 | tee "$RUNNER_TEMP/logs/ucl_publish.log"
 
-      # Committed so /ucl's fallback is the latest good data, not September's,
-      # and so the next run's `advance` sees the advice that was actually live.
-      - name: Commit UCL squad + data
+      # UCL: committed so /ucl's fallback is the latest good data, not
+      # September's, and so the next run's `advance` sees the advice that was
+      # actually live. FPL: data/record/ keeps each deadline's advice for good.
+      - name: Commit UCL squad + data, FPL advice record
         continue-on-error: true
         run: |
-          git add ucl/config/squad.txt ucl/site/public/data
+          mkdir -p data/record
+          git add ucl/config/squad.txt ucl/site/public/data data/record
           if ! git diff --staged --quiet; then
-            git commit -m "UCL data refresh [skip ci]"
+            git commit -m "UCL data and FPL advice record [skip ci]"
             git pull --rebase origin main
             git push origin HEAD:main
           fi

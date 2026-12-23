@@ -872,6 +872,7 @@ def publish(
         rules_path=REPO_ROOT / "config" / "rules.yaml",
         our_entry_id=settings.get("team_id"),
         models_dir=REPO_ROOT / "data" / "models",
+        record_dir=REPO_ROOT / "data" / "record",
     )
     con.close()
 

@@ -35,6 +35,7 @@ from fplscout.decide.optimizer import (
 )
 from fplscout.decide.rotation import rotation_pairs
 from fplscout.decide.squad_state import load_state
+from fplscout.record import record_advice
 
 # A midweek European tie this close to "now" is still fatigue-relevant for the
 # next PL match — covers both the Tue/Wed UCL -> weekend gap and the Thu
@@ -351,6 +352,7 @@ def _dashboard_payload(
             "transfer_summary": f"{hits} hit(s) taken" if hits else "No hits taken",
             "captain": captain_row["web_name"] if captain_row is not None else None,
         },
+        "hits": int(hits),
         "captain_code": int(captain_code) if pd.notna(captain_code) else None,
         "vice_captain_code": int(vice_code) if pd.notna(vice_code) else None,
         "bench_order": bench_order,
@@ -1299,6 +1301,7 @@ def publish_all(
     rules_path: Path,
     our_entry_id: int | None = None,
     models_dir: Path | None = None,
+    record_dir: Path | None = None,
 ) -> dict[str, int]:
     """Writes every §8-shaped JSON file to site_data_dir. Returns a summary
     dict of {filename: bytes_written} for the CLI to echo.
@@ -1375,5 +1378,11 @@ def publish_all(
     )
     (site_data_dir / "projections.json").write_text(text)
     written["projections.json"] = len(text)
+
+    if record_dir is not None:
+        saved = record_advice(record_dir, files["dashboard.json"], files["transfers.json"],
+                              chips, ref, horizon_ev)
+        if saved:
+            written[saved.name] = saved.stat().st_size
 
     return written
