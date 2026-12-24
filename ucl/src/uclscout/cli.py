@@ -7,7 +7,7 @@ from pathlib import Path
 
 import typer
 
-from . import feeds, pipeline, plan, publish, squadfile
+from . import feeds, history, pipeline, plan, publish, squadfile
 
 app = typer.Typer(add_completion=False, help="UEFA Champions League Fantasy scout.")
 
@@ -118,6 +118,11 @@ def publish_cmd(
     files = publish.build(ctx, out, held=held, time_limit=time_limit)
     for name, path in files.items():
         typer.echo(f"  {name:16} {path.stat().st_size:>8,} bytes")
+    shown = json.loads(files["players.json"].read_text(encoding="utf-8"))["players"]
+    squad = json.loads(files["squad.json"].read_text(encoding="utf-8"))["squad"]
+    read, asked = history.write(
+        [p["id"] for p in shown + (squad["picks"] if squad else [])], out / "history.json")
+    typer.echo(f"  history.json     match history read for {read} of {asked} players")
     rep = ctx.lineup_report
     if rep is not None:
         typer.echo(f"  {rep.summary()} [{rep.note}]")

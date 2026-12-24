@@ -158,7 +158,7 @@ export function NowView({ data }: { data: AllData }) {
 
       {squad.squad ? (
         <section>
-          <Pitch picks={squad.squad.picks} opponents={opponents} />
+          <Pitch picks={squad.squad.picks} opponents={opponents} clubs={short} />
           {squad.checklist.length > 0 && (
             <>
               <h2>During the matchday</h2>

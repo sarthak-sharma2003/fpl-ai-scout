@@ -456,6 +456,91 @@ h2 {
   font: 700 11px/20px var(--font);
 }
 
+/* over the whole card, so any part of it opens the matches */
+.card__tap {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.card:hover {
+  filter: brightness(1.2);
+}
+
+/* ——— A player's matches ——— */
+
+.dialog {
+  width: min(94vw, 460px);
+  max-height: 90vh;
+  margin: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+}
+.dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+.dialog__body {
+  padding: 16px 20px;
+}
+.dialog header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+}
+.dialog h2 {
+  margin: 0;
+  font-size: 30px;
+}
+.dialog header button {
+  margin: -6px -10px 0 0;
+  padding: 8px 10px;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 600;
+}
+.history__note {
+  margin: 6px 0;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.history__note b {
+  color: var(--ink);
+}
+.history {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.history th,
+.history td {
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+.history th {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+.history :is(th, td):nth-child(-n + 2) {
+  text-align: left;
+}
+.history .history__points {
+  color: var(--ink);
+  font-weight: 700;
+}
+.history .history__good {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+.facts__history {
+  max-width: 460px;
+  padding: 0 16px 14px;
+}
+
 /* ——— Plan ——— */
 
 .plan__item {

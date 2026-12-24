@@ -121,6 +121,19 @@ export interface FixturesData extends Meta {
   matchdays: FixtureMatchday[];
 }
 
+/** One club match of a player this season; 0 minutes when they missed it. */
+export interface HistoryMatch {
+  md: number;
+  opp: number;
+  home: boolean;
+  min: number;
+  pts: number;
+  g: number;
+  a: number;
+  cs: boolean;
+  rec: number;
+}
+
 export interface AllData {
   meta: Meta;
   squad: SquadData;

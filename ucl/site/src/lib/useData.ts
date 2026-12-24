@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { AllData } from "../types";
+import type { AllData, HistoryMatch } from "../types";
 
 const FILES = ["meta", "squad", "plan", "players", "fixtures", "teams"] as const;
 
@@ -14,7 +14,22 @@ async function load(name: string): Promise<unknown> {
   return res.json();
 }
 
-/** Every JSON file the site reads, fetched once. */
+type History = Record<number, HistoryMatch[]>;
+let history: Promise<History> | undefined;
+
+/** Every player's matches, by player id: fetched on the first tap, then kept. */
+export function loadHistory(): Promise<History> {
+  history ??= load("history").then(
+    (all) => all as History,
+    (e: unknown) => {
+      history = undefined; // so the next tap tries again
+      throw e;
+    },
+  );
+  return history;
+}
+
+/** The JSON files every page needs, fetched once. */
 export function useAllData(): DataState {
   const [state, setState] = useState<DataState>({ status: "loading" });
   useEffect(() => {

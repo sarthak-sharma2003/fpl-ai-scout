@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { History } from "../components/History";
 import { formatDay, formatMoney } from "../lib/format";
 import type { AllData, Player, Position } from "../types";
 
@@ -14,7 +15,7 @@ const POSITIONS: (Position | "ALL")[] = ["ALL", "GK", "DEF", "MID", "FWD"];
 /** 3 recoveries are a point, so this many are 2 points before anything else */
 const MANY_RECOVERIES = 6;
 
-function Details({ p }: { p: Player }) {
+function Details({ p, clubs }: { p: Player; clubs: Map<number, string> }) {
   const facts: [string, string][] = [
     ["Plays", formatDay(p.day, "long") || "No match"],
     ["Minutes expected", String(p.minutes)],
@@ -38,12 +39,16 @@ function Details({ p }: { p: Player }) {
           yet. Not picked as captain.
         </p>
       )}
+      <div className="facts__history">
+        <History id={p.id} clubs={clubs} />
+      </div>
     </>
   );
 }
 
 export function PlayersView({ data }: { data: AllData }) {
   const all = data.players.players;
+  const clubs = new Map(data.teams.teams.map((t) => [t.id, t.short]));
   const [query, setQuery] = useState("");
   const [pos, setPos] = useState<Position | "ALL">("ALL");
   const [sort, setSort] = useState<SortKey>("points");
@@ -131,7 +136,7 @@ export function PlayersView({ data }: { data: AllData }) {
                 {p.points.toFixed(1)}
               </span>
             </button>
-            {open === p.id && <Details p={p} />}
+            {open === p.id && <Details p={p} clubs={clubs} />}
           </li>
         ))}
       </ul>

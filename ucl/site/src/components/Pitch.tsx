@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { formatDay } from "../lib/format";
 import type { SquadPick } from "../types";
+import { PlayerDialog } from "./History";
 
 const ROWS = ["GK", "DEF", "MID", "FWD"] as const;
 
@@ -11,7 +12,15 @@ const PHOTO_YEARS = [2027, 2026];
 const photoOf = (id: number, year: number) =>
   `https://img.uefa.com/imgml/TP/players/1/${year}/cutoff/${id}.webp`;
 
-function PitchCard({ p, opponent }: { p: SquadPick; opponent?: string }) {
+function PitchCard({
+  p,
+  opponent,
+  onOpen,
+}: {
+  p: SquadPick;
+  opponent?: string;
+  onOpen: () => void;
+}) {
   const [failed, setFailed] = useState(0);
   const year = PHOTO_YEARS[failed];
   return (
@@ -30,15 +39,32 @@ function PitchCard({ p, opponent }: { p: SquadPick; opponent?: string }) {
         <b className={p.minutesTrusted ? undefined : "guess"}>{p.points.toFixed(1)}</b>{" "}
         {formatDay(p.day)}
       </span>
+      <button
+        type="button"
+        className="card__tap"
+        aria-label={`${p.name}: recent matches`}
+        onClick={onOpen}
+      />
     </li>
   );
 }
 
 /** The team on the pitch, goal at the top, with the bench below the touchline
  * in substitution order. Its colours are fixed: the turf is dark in both themes. */
-export function Pitch({ picks, opponents }: { picks: SquadPick[]; opponents: Map<number, string> }) {
+export function Pitch({
+  picks,
+  opponents,
+  clubs,
+}: {
+  picks: SquadPick[];
+  opponents: Map<number, string>;
+  clubs: Map<number, string>;
+}) {
+  const [open, setOpen] = useState<SquadPick | null>(null);
   const cards = (list: SquadPick[]) =>
-    list.map((p) => <PitchCard key={p.id} p={p} opponent={opponents.get(p.teamId)} />);
+    list.map((p) => (
+      <PitchCard key={p.id} p={p} opponent={opponents.get(p.teamId)} onOpen={() => setOpen(p)} />
+    ));
   const bench = picks.filter((p) => !p.starting).sort((a, b) => b.points - a.points);
   return (
     <div>
@@ -57,8 +83,10 @@ export function Pitch({ picks, opponents }: { picks: SquadPick[]; opponents: Map
       </div>
       <p className="pitch__key">
         The number is the points we expect this matchday.
-        {picks.some((p) => !p.minutesTrusted) && " Amber means the minutes are a guess."}
+        {picks.some((p) => !p.minutesTrusted) && " Amber means the minutes are a guess."} Tap a
+        player for recent matches.
       </p>
+      {open && <PlayerDialog p={open} clubs={clubs} onClose={() => setOpen(null)} />}
     </div>
   );
 }
