@@ -1,6 +1,6 @@
 """Open a GitHub issue before each FPL / UCL deadline with the moves to make.
 
-Runs at the end of every deploy (3x daily). Within ALERT_HOURS of a deadline it
+Runs at the end of every deploy. Within ALERT_HOURS of a deadline it
 opens one issue per deadline, @mentioning the owner so GitHub pushes it to
 their phone/email. If a later run (team news, price moves) changes the advice,
 it comments the new version instead of opening a second issue -- comments

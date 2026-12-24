@@ -257,8 +257,12 @@ def parse_matchdays(payload: dict) -> list[Matchday]:
 
 
 def players(tour: int = CURRENT_TOUR, matchday: int = 1) -> list[Player]:
+    return parse_players(fetch(f"players/players_{tour}_en_{matchday}.json"),
+                         matchday)
+
+
+def parse_players(payload: dict, matchday: int) -> list[Player]:
     ctx = "players"
-    payload = fetch(f"players/players_{tour}_en_{matchday}.json")
     rows = _req(_value(payload, ctx), "playerList", ctx)
     out = []
     for p in rows:

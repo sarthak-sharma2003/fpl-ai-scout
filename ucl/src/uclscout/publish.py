@@ -9,16 +9,20 @@ from __future__ import annotations
 
 import json
 from dataclasses import asdict
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from . import captaincy, knockout, pipeline
+from . import captaincy, knockout, lineups, pipeline
 from . import plan as planning
 from .optimize import Squad
 from .project import Projection
 from .squadfile import HeldSquad
 
 SCHEMA = 1
+EARLY_WARNING = (
+    f"WARNING: wait for the last {lineups.SETTLED_HOURS:.0f} hours before the "
+    "deadline to make your moves. The predicted line-ups are only reliable by "
+    "then, and this advice changes with them.")
 
 
 def _player(p: Projection) -> dict:
@@ -161,6 +165,10 @@ def build(ctx: pipeline.Context, out_dir: Path, *,
         "lineups": (ctx.lineup_report.as_json()
                     if ctx.lineup_report is not None else None),
     }
+
+    if this_md and (this_md.transfer_deadline - datetime.now(UTC)
+                    > timedelta(hours=lineups.SETTLED_HOURS)):
+        meta["checklist"].insert(0, EARLY_WARNING)
 
     the_plan = pipeline.build_plan(
         ctx, current_squad=current_squad,

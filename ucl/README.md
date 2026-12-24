@@ -26,4 +26,10 @@ The historical archive (`uclscout.archive`) gives real per-matchday POINTS,
 price, and ownership. Season component stats (goals, assists, minutes,
 clean sheets, etc.) are only available as season-final totals, not broken out
 per matchday -- UEFA generates each season's player files in a single
-retrospective batch after the season ends.
+retrospective batch after the season ends. Minutes per matchday are in
+`data/minutes.csv`, rebuilt from ESPN match line-ups (`scripts/minutes.py`).
+
+```bash
+uclscout archive                     # once, ~1 minute
+uclscout backtest --season 2025-26   # the live forecast, replayed
+```

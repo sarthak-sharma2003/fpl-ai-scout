@@ -13,6 +13,8 @@ dist/
 .DS_Store
 
 data/*.csv
+!data/minutes.csv
+data/archive/
 !data/.gitkeep
 
 # impeccable skill install (binaries + per-tool copies, reinstall with `npx impeccable install`)

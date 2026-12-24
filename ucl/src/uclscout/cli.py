@@ -83,38 +83,27 @@ def plan_cmd(
 
 @app.command()
 def backtest(
-    csv: Path = typer.Option(Path("data/archive_players.csv")),
-    season: str = typer.Option("2024-25"),
-    policies: str = typer.Option(
-        "hold,planner,random",
-        help="comma-separated: hold, planner, random, rules, playing, alive, "
-             "rotation (the last four need --raw)"),
-    raw: Path = typer.Option(
-        None, help="directory of fixtures_{tour}.json dumps (this season's "
-                   "and earlier ones, for Elo); enables the knockout policies"),
+    season: str = typer.Option("2025-26"),
+    raw: Path = typer.Option(Path("data/archive"), help="files saved by `archive`"),
 ) -> None:
-    """Replay a completed season."""
-    from .backtest import compare, load_fixtures
-    fixtures = None
-    if raw is not None:
-        tour = next(t for t, s in feeds.SEASONS.items() if s == season)
-        fixtures = load_fixtures(raw, tour)
-    names = [p.strip() for p in policies.split(",") if p.strip()]
-    for r in compare(csv, season, names, fixtures=fixtures):
-        typer.echo(str(r))
+    """Replay a finished season through the live forecast (no line-ups)."""
+    from .backtest import load_season, replay
+    tour = next(t for t, s in feeds.SEASONS.items() if s == season)
+    got = replay(load_season(raw, tour))
+    for md, points in got.items():
+        typer.echo(f"MD{md:<3} {points}")
+    typer.echo(f"{season}: {sum(got.values()) / len(got):.1f} a matchday")
 
 
 @app.command()
 def archive(
-    out: Path = typer.Option(Path("data/archive_players.csv")),
+    out: Path = typer.Option(Path("data/archive")),
     tours: str = typer.Option("70,80", help="comma-separated tour ids"),
 ) -> None:
-    """Download historical per-matchday data."""
-    from .archive import download, verify
-    ids = [int(t) for t in tours.split(",") if t.strip()]
-    n = download(out, ids)
-    typer.echo(f"{n} rows -> {out}")
-    typer.echo(str(verify(out)))
+    """Download finished seasons for `backtest`."""
+    from .archive import download
+    n = download(out, [int(t) for t in tours.split(",") if t.strip()])
+    typer.echo(f"{n} files -> {out}")
 
 
 @app.command("publish")

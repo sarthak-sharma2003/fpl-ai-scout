@@ -13,6 +13,11 @@ on:
   # the data/raw cache below makes non-match-day refreshes near-instant.
   schedule:
     - cron: "0 6,14,23 * * *"
+    # Champions League deadlines are Tuesday or Wednesday evening, and the
+    # predicted line-ups settle that morning. GitHub starts jobs hours late:
+    # on 2026-11-24 and 2026-12-08 only one run came before the deadline, and
+    # missed both later line-up updates. Several tries, off the busy full hour.
+    - cron: "23 8,10,12 * * 2,3"
   # Manual trigger — this is the target the planned v1.1 "Refresh Stats" button
   # fires via workflow_dispatch (client-side GitHub API call, no backend).
   workflow_dispatch:

@@ -141,21 +141,9 @@ not wired in.
    P(plays) x (points vs a generic opponent of that expected rating, neutral
    venue). Published to `teams.json` as `pAlive` per round.
 
-Archive replay (`backtest.Policy`, form-only policy, net points):
-
-| | 2024-25 | 2025-26 | |
-|---|---|---|---|
-| planner (as before) | 709 | 704 | |
-| + per-round rules in the simulator | 774 | 723 | +65 / +19 |
-| + **zero a club with no fixture** | **902** | **879** | **+128 / +156** |
-| + P(alive)-weighted transfers | 895 | 922 | -7 / +43 |
-| + second-leg rotation (#8) | 891 | 908 | -4 / -14 |
-
-The elimination signal replicates (+92 in the old sweep, +128/+156 here) and
-is the only step clearly above the ~50-point noise of two seasons. The
-P(alive) lookahead is noise-level (+36 over both); it is what makes the
-horizon past MD8 meaningful at all, so it stays, but it is not a measured
-win. Nothing was tuned on these totals.
+An early replay on a form-only formula put step 1 at +128 / +156 points a
+season (2024-25 / 2025-26). The other steps were inside its noise. That formula
+is gone; `backtest` now replays the live forecast.
 
 ### 6. The horizon stops at MD8
 
@@ -258,11 +246,11 @@ and the function to support it exists and is unreachable.
 
 ### 11. Ownership is published but never used
 
-The backtest's clearest result: ownership alone scores **924** where the
-form-based model scored **735**. It is written to the site and never enters a
-projection. (Caveat honoured: in the backtest it stands in for availability data
-the live pipeline has directly, so it must not be ported at that weight — but
-zero is also wrong.)
+**Tested 2026-12-24, not added.** A weight on the logarithm of ownership gained
++0.6 +/- 0.7 points a matchday over two seasons without line-ups and lost 0.8
++/- 1.2 with them. Other forms are untested. A team of the most-owned likely
+starters still ties the live forecast and is scored against it from MD7. See
+`data/reports/ucl_forecast_2026-12-24.md`.
 
 ### 12. No world-rank objective
 

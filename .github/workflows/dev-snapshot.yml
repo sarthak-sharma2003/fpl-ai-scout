@@ -39,7 +39,7 @@ jobs:
           python scripts/export_live.py data/fpl.duckdb "$snap/db" --all
           mkdir -p "$snap/ucl/raw"
           cd ucl
-          python -m uclscout.cli archive --out "$snap/ucl/archive_players.csv" --tours 30,40,50,60,70,80 || true
+          python -m uclscout.cli archive --out "$snap/ucl/raw" --tours 70,80 || true
           python - "$snap/ucl/raw" <<'PY'
           import json, sys
           from pathlib import Path
@@ -52,19 +52,13 @@ jobs:
               ("fixtures", f"fixtures/fixtures_{feeds.CURRENT_TOUR}_en.json"),
           ]:
               (out / f"{name}.json").write_text(json.dumps(feeds.fetch(path)))
-          for tour in (30, 40, 50, 60, 70, 80):
-              try:
-                  f = feeds.fetch(f"fixtures/fixtures_{tour}_en.json")
-                  (out / f"fixtures_{tour}.json").write_text(json.dumps(f))
-              except Exception as e:
-                  print("skip fixtures", tour, e)
           md = int(c["data"]["value"]["matchdayId"])
-          for tour, mdx in [(feeds.CURRENT_TOUR, m) for m in range(1, md + 1)] + [(80, 1)]:
+          for mdx in range(1, md + 1):
               try:
-                  p = feeds.fetch(f"players/players_{tour}_en_{mdx}.json")
-                  (out / f"players_{tour}_{mdx}.json").write_text(json.dumps(p))
+                  p = feeds.fetch(f"players/players_{feeds.CURRENT_TOUR}_en_{mdx}.json")
+                  (out / f"players_{feeds.CURRENT_TOUR}_{mdx}.json").write_text(json.dumps(p))
               except Exception as e:
-                  print("skip", tour, mdx, e)
+                  print("skip", mdx, e)
           PY
           cd "$snap"
           git init -q -b dev-db
