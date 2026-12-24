@@ -31,6 +31,7 @@ data/reports/*
 !data/reports/euro_and_form_2026-11-10.md
 !data/reports/captain_and_transfer_rules_2026-12-24.md
 !data/reports/second_half_chips_2026-12-24.md
+!data/reports/extra_data_2026-12-24.md
 *.csv
 !tests/fixtures/**/*.csv
 # the one CSV that must live in git: pre-deadline ep_next snapshots accumulated
