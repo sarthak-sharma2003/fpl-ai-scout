@@ -8,6 +8,7 @@ import json
 
 import duckdb
 
+from fplscout import pipeline
 from fplscout.publish import chip_team
 
 POSITION_ORDER = {"GKP": 0, "DEF": 1, "MID": 2, "FWD": 3}
@@ -67,6 +68,11 @@ def render_weekly(con: duckdb.DuckDBPyConnection, season: str, gw: int,
             [season, season, gw, *squad],
         ).fetchall()
     }
+    # the number the lineup is picked on, as on the site
+    for code, share in pipeline.starts_multiplier(con, season, gw).items():
+        if code in players and players[code][2] is not None:
+            name, position, ev, *rest = players[code]
+            players[code] = (name, position, ev * share, *rest)
     UNKNOWN = ("?", "?", None, None, None, None)
 
     def line(code: int) -> str:

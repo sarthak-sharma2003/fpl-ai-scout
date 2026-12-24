@@ -44,6 +44,23 @@ def test_render_weekly_names_captain_and_sections():
     con.close()
 
 
+def test_the_bench_is_ordered_on_the_marked_down_points_the_site_shows():
+    con = db.connect(":memory:")
+    for code, starts, ev in [(1, 1, 5.0), (2, 0, 4.0), (3, 1, 3.9)]:
+        con.execute("INSERT INTO players (code, web_name) VALUES (?, ?)", [code, f"P{code}"])
+        con.execute("INSERT INTO player_gw_history (season, gw, code, element_id, fixture_id, "
+                    "starts, source) VALUES ('2026-27', 1, ?, ?, 1, ?, 't')",
+                    [code, code, starts])
+        con.execute("INSERT INTO projections (season, gw, code, model_version, ev_points, "
+                    "generated_at) VALUES ('2026-27', 2, ?, 'v1', ?, now())", [code, ev])
+    con.execute("INSERT INTO recommendations (season, gw, generated_at, squad, starting_xi, "
+                "captain_code, transfers, hits) VALUES "
+                "('2026-27', 2, now(), '[1, 2, 3]', '[1]', 1, '[]', 0)")
+    sheet = render_weekly(con, "2026-27", 2)
+    assert "1. P3 [None] 3.9" in sheet and "2. P2 [None] 2.0" in sheet, sheet
+    con.close()
+
+
 def test_weekly_sheet_says_what_to_do_with_every_chip_in_hand():
     from fplscout.publish import chip_line
     from fplscout.report.weekly import render_chips
