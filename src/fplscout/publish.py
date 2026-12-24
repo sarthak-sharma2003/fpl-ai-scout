@@ -13,9 +13,8 @@ import pandas as pd
 from fplscout import pipeline
 from fplscout.decide import chip_planner
 from fplscout.decide.optimizer import (
-    DEFAULT_HIT_COST,
+    CAPTAIN_Q90_WEIGHT,
     OptimizerInput,
-    top_alternative_moves,
 )
 from fplscout.decide.squad_state import load_state
 from fplscout.record import record_advice
@@ -115,11 +114,12 @@ def _deadline_iso(deadline_row) -> str | None:
     return value.astimezone(UTC).isoformat().replace("+00:00", "Z")
 
 
-def free_hit_team(chips: dict | None) -> dict | None:
-    """The one-week team to field, when the verdict is to play the Free Hit now.
-    It replaces the weekly squad and its transfers: a free hit undoes both."""
-    return next((c["this_week"] for c in (chips or {}).get("chips", [])
-                 if c["chip"] == "freehit" and c.get("advice") == "play"), None)
+def chip_team(chips: dict | None) -> dict | None:
+    """The team to pick when the verdict is to play the Free Hit or the Wildcard
+    now, with its "chip". It replaces the weekly squad and its transfers."""
+    return next(({"chip": c["chip"], **c["this_week"]} for c in (chips or {}).get("chips", [])
+                 if c["chip"] in ("freehit", "wildcard") and c.get("advice") == "play"
+                 and c.get("this_week")), None)
 
 
 def build_dashboard(
@@ -166,14 +166,17 @@ def build_dashboard(
         [season, gw],
     ).df()
 
-    team = free_hit_team(chips)
+    team = chip_team(chips)
     if team:
         return _dashboard_payload(
             season, gw, state, deadline_row, ref,
             squad=set(team["squad"]), xi=set(team["starting_xi"]),
             captain_code=team["captain_code"], vice_code=team["vice_captain_code"], hits=0,
-            insight_text=f"Free Hit team for GW{gw} only. Your own squad comes back "
-            "after it, with the free transfers you have now.",
+            insight_text=(
+                f"Free Hit team for GW{gw} only. Your own squad comes back "
+                "after it, with the free transfers you have now."
+                if team["chip"] == "freehit" else
+                "Your Wildcard team. These 15 are your squad from now on."),
         )
 
     if len(rec) == 0:
@@ -239,7 +242,7 @@ def _dashboard_payload(
         "generated_at": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
         "our_points": round(float(our_points), 1) if pd.notna(our_points) else None,
         "insight": {
-            "text": insight_text or "Your own team, with the moves below made.",
+            "text": insight_text or "Your own team, with this week's transfers made.",
             "transfer_summary": f"{hits} hit(s) taken" if hits else "No hits taken",
             "captain": captain_row["web_name"] if captain_row is not None else None,
         },
@@ -282,7 +285,7 @@ def build_transfers(
     if _season_state(con, season, gw) == "over":
         return {
             "gw": gw, "bank": state and state.bank, "free_transfers": None,
-            "chip_advice": None, "moves": [], "alternatives": [],
+            "chip_advice": None, "moves": [],
             "squad_source": "synced" if state else "recommended",
         }
     real_picks = (
@@ -308,7 +311,7 @@ def build_transfers(
         if len(rec) == 0:
             return {
                 "gw": gw, "bank": None, "free_transfers": None,
-                "chip_advice": None, "moves": [], "alternatives": [],
+                "chip_advice": None, "moves": [],
                 "squad_source": squad_source,
             }
         squad = set(json.loads(rec["squad"][0]))
@@ -320,8 +323,9 @@ def build_transfers(
     # the recommendation IS the current squad — i.e. "no transfer beats
     # holding this week".
     moves = []
-    if squad_source == "synced" and len(rec) and not free_hit_team(chips):
-        rec_squad = set(json.loads(rec["squad"][0]))
+    team = chip_team(chips)
+    if squad_source == "synced" and len(rec) and not (team and team["chip"] == "freehit"):
+        rec_squad = set(team["squad"] if team else json.loads(rec["squad"][0]))
         ref_by_code_all = ref.set_index("code", drop=False)
         outs, ins = squad - rec_squad, rec_squad - squad
         by_pos_out: dict[str, list] = {}
@@ -332,55 +336,7 @@ def build_transfers(
         for pos, out_codes in by_pos_out.items():
             for out_code, in_code in zip(out_codes, by_pos_in.get(pos, []), strict=False):
                 out_row, in_row = ref_by_code_all.loc[out_code], ref_by_code_all.loc[in_code]
-                moves.append({
-                    "out": _player_card(out_row),
-                    "in": _player_card(in_row),
-                    "compare": {
-                        "position": pos,
-                        "out_ev": _round_or_none(out_row["ev_points"], 2),
-                        "in_ev": _round_or_none(in_row["ev_points"], 2),
-                    },
-                    "net_ev": _round_or_none(
-                        (in_row["ev_points"] or 0) - (out_row["ev_points"] or 0), 2
-                    ),
-                })
-
-    proj_for_optimizer = ref[["code", "position", "team_id", "price"]].copy()
-    proj_for_optimizer["total_ev"] = ref["ev_points"]
-    proj_for_optimizer = proj_for_optimizer.dropna(subset=["total_ev"])
-
-    # "Alternatives" = the runner-up single swaps, ranked, shown alongside the
-    # recommendation above so the call is inspectable rather than a black box.
-    # Purchase prices for players from the initial draft aren't known (only
-    # transferred-in players carry a recorded cost), so current price stands in
-    # — it understates the selling-price haircut on a risen player.
-    purchase_prices = {
-        int(c): int(p)
-        for c, p in zip(ref["code"], ref["price"], strict=True)
-        if c in squad
-    }
-    alt_moves = top_alternative_moves(
-        proj_for_optimizer, current_squad=squad, purchase_prices=purchase_prices,
-        bank=bank if bank is not None else 0,
-        # never `or 1`: zero free transfers is a real state, and it is the one
-        # that decides whether these swaps cost 4 points each
-        free_transfers=free_transfers if free_transfers is not None else 1,
-        hit_cost=DEFAULT_HIT_COST, n=5,
-    )
-    ref_by_code = ref.set_index("code", drop=False)
-    alternatives = []
-    for m in alt_moves:
-        out_row, in_row = ref_by_code.loc[m.out_code], ref_by_code.loc[m.in_code]
-        alternatives.append({
-            "out": _player_card(out_row),
-            "in": _player_card(in_row),
-            "compare": {
-                "position": m.position,
-                "out_ev": _round_or_none(out_row["ev_points"], 2),
-                "in_ev": _round_or_none(in_row["ev_points"], 2),
-            },
-            "net_ev": round(m.net_ev, 2),
-        })
+                moves.append({"out": _player_card(out_row), "in": _player_card(in_row)})
 
     # A chip the recommendation plays wins; otherwise a wildcard `optimize`
     # priced but did not play (it never swaps out the owned squad) is advice.
@@ -404,7 +360,6 @@ def build_transfers(
         "free_transfers": free_transfers,
         "chip_advice": chip_advice,
         "moves": moves,
-        "alternatives": alternatives,
         "squad_source": squad_source,
     }
 
@@ -544,21 +499,24 @@ CHIP_URGENCY_GWS = 3
 
 def _chip_plan_by_id(
     con: duckdb.DuckDBPyConnection,
+    season: str,
     windows: pd.DataFrame,
     used_by_window: dict[int, int],
     our_entry_id: int | None,
     ref: pd.DataFrame,
     ev_by_gw: pd.DataFrame | None,
-) -> tuple[dict[int, chip_planner.ChipRecommendation], dict[int, dict], dict | None]:
+    horizon_ev: pd.Series | None = None,
+) -> tuple[dict[int, chip_planner.ChipRecommendation], dict[int, dict], dict[str, dict]]:
     """Real EV-driven timing for every not-yet-used chip window, reusing
     chip_planner.evaluate_chip_windows/plan_chips (previously only exercised by
     the backtest) — this is what actually answers "when should I fire it",
     instead of the static CHIP_GUIDANCE text alone — plus each window's weekly
     verdict (chip_planner.chip_verdicts: play / planned / hold, against its
-    bar), plus the free hit's team when the verdict is to play it. Needs a synced
+    bar), plus the team to pick when it is to play the free hit or the wildcard
+    (the wildcard's on `horizon_ev`, what weekly transfers are picked on). Needs a synced
     squad (skipped otherwise, same gate as the wildcard this-week numbers)."""
     if ev_by_gw is None or our_entry_id is None:
-        return {}, {}, None
+        return {}, {}, {}
     window_by_id = {
         int(w["chip_id"]): chip_planner.ChipWindow(
             chip=w["chip"], start_gw=int(w["start_event"]), stop_gw=int(w["stop_event"])
@@ -568,10 +526,10 @@ def _chip_plan_by_id(
         and pd.notna(w["start_event"]) and pd.notna(w["stop_event"])
     }
     if not window_by_id:
-        return {}, {}, None
+        return {}, {}, {}
     state = load_state(con, our_entry_id)
     if not state or not state.squad:
-        return {}, {}, None
+        return {}, {}, {}
     from fplscout.backtest.simulator import (
         DECISION_HIT_COST,
         MAX_HITS_PER_GW,
@@ -607,17 +565,30 @@ def _chip_plan_by_id(
         if v is not None:
             verdict_by_id[chip_id] = v
 
-    team = None
-    if any(chip == "freehit" and v["advice"] == "play"
-           for (chip, *_), v in verdicts.items()):
+    playing = next((chip for (chip, *_), v in verdicts.items() if v["advice"] == "play"), None)
+    lineup = ref.set_index("code")
+    share = (lineup["xi_ev"] / lineup["ev_points"]).fillna(1.0)
+    if playing == "freehit":
         # picked on the lineup score, like the weekly XI
         week = projections_by_gw[min(projections_by_gw)]
-        share = week["code"].map(ref.set_index("code").eval("xi_ev / ev_points")).fillna(1.0)
-        week = week.assign(total_ev=week["total_ev"] * share)
-        fh = chip_planner.free_hit_team(week, base_input, static)
-        team = {"squad": sorted(fh.squad), "starting_xi": sorted(fh.starting_xi),
-                "captain_code": fh.captain, "vice_captain_code": fh.vice_captain}
-    return plan_by_id, verdict_by_id, team
+        week = week.assign(total_ev=week["total_ev"] * week["code"].map(share).fillna(1.0))
+        best = chip_planner.free_hit_team(week, base_input, static)
+    elif playing == "wildcard" and horizon_ev is not None:
+        # the weekly decision's own scores (cli.optimize), with every transfer free
+        pool = pipeline.roster_snapshot(con, season, min(projections_by_gw))
+        frame = pool[["code", "position", "team_id", "price"]].assign(
+            total_ev=pool["code"].map(horizon_ev * share),
+            xi_ev=pool["code"].map(lineup["xi_ev"]),
+            cap_ev=pool["code"].map(share * (
+                (1 - CAPTAIN_Q90_WEIGHT) * lineup["ev_points"]
+                + CAPTAIN_Q90_WEIGHT * lineup["q90_points"])),
+        ).dropna(subset=["total_ev"])
+        best = chip_planner.wildcard_team(frame, base_input, static)
+    else:
+        return plan_by_id, verdict_by_id, {}
+    return plan_by_id, verdict_by_id, {playing: {
+        "squad": sorted(best.squad), "starting_xi": sorted(best.starting_xi),
+        "captain_code": best.captain, "vice_captain_code": best.vice_captain}}
 
 
 def build_chips(
@@ -627,6 +598,7 @@ def build_chips(
     our_entry_id: int | None = None,
     horizon: int = 12,
     ev_by_gw: pd.DataFrame | None = None,
+    horizon_ev: pd.Series | None = None,
 ) -> dict:
     """Chip windows (live from the API, never hardcoded), our usage state, the
     honest this-week observables per chip, and the DGW/BGW radar the timing
@@ -685,12 +657,12 @@ def build_chips(
     this_week = {
         "bboost": {"bench_ev": bench_ev},
         "3xc": captain_card,
-        "wildcard": None,  # needs an in-season prior squad to price a delta
     }
 
-    chip_plan_by_id, verdict_by_id, this_week["freehit"] = _chip_plan_by_id(
-        con, windows, used_by_window, our_entry_id, ref, ev_by_gw
+    chip_plan_by_id, verdict_by_id, teams = _chip_plan_by_id(
+        con, season, windows, used_by_window, our_entry_id, ref, ev_by_gw, horizon_ev
     )
+    this_week |= teams
 
     chips_out = []
     for _, w in windows.iterrows():
@@ -1130,7 +1102,8 @@ def publish_all(
         # to reimplement in a second place and get subtly wrong.
         horizon_ev = pipeline.total_ev_for_optimizer(con, models, season, gw, ref)
 
-    chips = build_chips(con, season, gw, our_entry_id=our_entry_id, ev_by_gw=ev_by_gw)
+    chips = build_chips(con, season, gw, our_entry_id=our_entry_id, ev_by_gw=ev_by_gw,
+                        horizon_ev=horizon_ev)
     files: dict[str, object] = {
         "dashboard.json": build_dashboard(con, season, gw, chips=chips),
         "transfers.json": build_transfers(con, season, gw, chips=chips),

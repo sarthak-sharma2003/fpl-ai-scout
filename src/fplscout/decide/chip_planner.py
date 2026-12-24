@@ -525,6 +525,15 @@ def decide_chips(
     return plan, chip_verdicts(min(projections_by_gw), windows, ev, plan)
 
 
+def wildcard_team(frame: pd.DataFrame, base_input: OptimizerInput,
+                  static: pd.DataFrame) -> OptimizationResult:
+    """The squad to rebuild to; `frame` scores players as the weekly decision does."""
+    return optimize(replace(
+        base_input, chip_mode="wildcard",
+        projections=with_owned(frame, base_input.current_squad, static).fillna(
+            {"xi_ev": 0.0, "cap_ev": 0.0})))
+
+
 def free_hit_team(week: pd.DataFrame, base_input: OptimizerInput,
                   static: pd.DataFrame) -> OptimizationResult:
     """The free hit's one-week team; `week`'s total_ev is the lineup score."""

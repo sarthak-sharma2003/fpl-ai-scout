@@ -24,6 +24,8 @@ def test_a_round_not_drawn_yet_has_no_deadline_and_is_not_applied(tmp_path):
     held, plan = _published(tmp_path, ctx)
     assert (plan["matchday"], plan["deadline"], plan["maxPerClub"]) == (9, None, 4)
     assert plan["actions"][0]["unlimited"]
+    assert plan["checklist"] == [] and plan["wait"] == ""
+    assert plan["chips"]["wildcard"]["say"] == "Wildcard. Already used."
     assert squadfile.advance(held, plan, now=FUTURE + timedelta(days=99),
                              next_matchday=10) is None
 

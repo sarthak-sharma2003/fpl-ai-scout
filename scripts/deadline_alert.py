@@ -20,7 +20,7 @@ import re
 import subprocess
 import sys
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -28,6 +28,7 @@ ALERT_HOURS = 40.0
 LABEL = "deadline-alert"
 OWNER = "sarthak-sharma2003"
 SITE = "https://sarthak-sharma2003.github.io/fpl-ai-scout/"
+SQUAD_FILE = f"https://github.com/{OWNER}/fpl-ai-scout/edit/main/ucl/config/squad.txt"
 
 
 @dataclass
@@ -99,6 +100,11 @@ def fpl_alert(now: datetime) -> Alert | None:
 # UCL
 
 
+def _weekday(pick: dict) -> str:
+    day = pick.get("day")
+    return f"{date.fromisoformat(day):%A}" if day else "no match"
+
+
 def _ucl_body(squad: dict, plan: dict) -> str:
     s = squad.get("squad") or {}
     moves = s.get("moves") or {}
@@ -107,41 +113,38 @@ def _ucl_body(squad: dict, plan: dict) -> str:
     xi = [p for p in picks if p.get("starting")]
     bench = sorted((p for p in picks if not p.get("starting")),
                    key=lambda p: -p.get("points", 0))
-    out = [f"# DO THIS — UCL MD{squad['matchday']}", ""]
+    out = [f"# DO THIS: Champions League matchday {squad['matchday']}", ""]
+    if squad.get("wait"):
+        out.append(f"{squad['wait']}\n")
     if moves.get("chip"):
-        out.append(f"**Play {moves['chip'].upper()}.**")
+        out.append(f"**Play the {moves['chip'].capitalize()}.**")
     if moves.get("buys") or moves.get("sells"):
         out.append("## Transfers")
         for o, i in zip(moves.get("sells", []), moves.get("buys", []), strict=False):
-            out.append(f"- OUT {o['name']} ({o['team']}) → IN **{i['name']}** "
+            out.append(f"- {o['name']} ({o['team']}) -> **{i['name']}** "
                        f"({i['team']}, €{i['value']}m)")
         if moves.get("hits"):
-            out.append(f"- ⚠ {moves['hits']} hit(s) = -{4 * moves['hits']}")
+            out.append(f"- This costs {4 * moves['hits']} points, already counted.")
+        elif moves.get("chip") or (plan.get("actions") or [{}])[0].get("unlimited"):
+            out.append("\nEvery move is free this time.")
     elif moves.get("chip") == "limitless":
         out.append("**No transfers.** Pick the 15 below for this matchday only, with "
                    "no budget limit. Your own squad comes back afterwards.")
     elif s.get("held"):
-        out.append(f"**No transfers — bank** ({moves.get('freeAvailable', '?')} free "
-                   "available).")
+        out.append(f"**No transfers.** You have {moves.get('freeAvailable', '?')} free.")
     if s.get("bankAfter") is not None:
-        out.append(f"\nBank after moves: €{s['bankAfter']}m")
+        out.append(f"\nIn the bank after that: €{s['bankAfter']}m")
     if cap:
-        out.append(f"\n**Captain:** {cap['name']} ({cap['team']}, plays {cap.get('day')}) — "
-                   f"{cap['points']:.1f} projected")
-    sw = s.get("captainSwitch")
-    if sw and sw.get("switchTo"):
-        name = {p["id"]: p["name"] for p in picks}
-        out.append(f"**Captain switch:** if {name.get(sw.get('captainId'), '?')} scores "
-                   f"under {sw.get('switchIfBelow')} points, move the armband to "
-                   f"{name.get(sw['switchTo'], '?')} before the next day's kick-offs.")
-    out.append("\n## Starting XI")
-    out += [f"- {p['pos']} {p['name']} ({p['team']}) {p['points']:.1f} — {p.get('day')}"
+        out.append(f"\n**Captain:** {cap['name']} ({cap['team']}, {_weekday(cap)}) "
+                   f"{cap['points']:.1f}")
+    out.append("\n## Starting XI, with projected points")
+    out += [f"- {p['pos']} {p['name']} ({p['team']}, {_weekday(p)}) {p['points']:.1f}"
             for p in xi]
-    out.append("\n## Bench (sub order)")
+    out.append("\n## Bench, in substitution order")
     out += [f"{k}. {p['pos']} {p['name']} ({p['team']}) {p['points']:.1f}"
             for k, p in enumerate(bench, 1)]
     if squad.get("checklist"):
-        out.append("\n## Matchday checklist")
+        out.append("\n## During the matchday")
         out += [f"- {c}" for c in squad["checklist"]]
     out += _ucl_chips(plan)
     nxt = plan.get("actions", [])[1:4]
@@ -149,38 +152,14 @@ def _ucl_body(squad: dict, plan: dict) -> str:
         out.append("\n## Coming up")
         out += [f"- {a['summary']}" for a in nxt]
     if s.get("held"):
-        out.append("\n_Planned off your tracked squad (`ucl/config/squad.txt`). If you "
-                   "did something different, edit that file — it advances automatically "
-                   "after each deadline assuming you made the moves above._")
+        out.append("\n_This assumes you made every move it advised before. If you did "
+                   f"something else, [change the squad file]({SQUAD_FILE})._")
     return "\n".join(out)
 
 
-_UCL_CHIP_NAMES = {"wildcard": "Wildcard", "limitless": "Limitless"}
-
-
 def _ucl_chips(plan: dict) -> list[str]:
-    """Every chip's verdict for this run, "hold" included -- the planner
-    checks them on every run, and the alert says so (pipeline.build_plan)."""
-    chips = plan.get("chips") or {}
-    if not chips:
-        return []
-    out = ["\n## Chips (checked this run)"]
-    for key in ("wildcard", "limitless"):
-        c = chips.get(key)
-        if not c:
-            continue
-        name, advice = _UCL_CHIP_NAMES[key], c.get("advice")
-        gain = f" (+{c['gain']} points)" if c.get("gain") else ", before it goes to waste"
-        if advice == "used":
-            out.append(f"- {name}: already used.")
-        elif advice == "play":
-            out.append(f"- **{name}: PLAY IT THIS MATCHDAY**{gain}.")
-        elif advice == "planned":
-            out.append(f"- {name}: play it at MD{c.get('matchday')}{gain}.")
-        else:
-            out.append(f"- {name}: hold"
-                       + (f", {c['reason']}." if c.get("reason") else "."))
-    return out
+    says = [c["say"] for c in (plan.get("chips") or {}).values() if c.get("say")]
+    return ["\n## Chips", *(f"- {s}" for s in says)] if says else []
 
 
 def ucl_alert(now: datetime) -> Alert | None:

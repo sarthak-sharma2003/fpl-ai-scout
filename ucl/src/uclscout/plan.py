@@ -103,18 +103,15 @@ class MatchdayAction:
 
     def describe(self) -> str:
         if self.chip:
-            return f"MD{self.matchday}: PLAY {self.chip.upper()}"
-        tag = " (bracket not drawn)" if self.generic else ""
+            return f"MD{self.matchday}: play the {self.chip.capitalize()}"
+        tag = " (not drawn yet, so a guess)" if self.generic else ""
         if self.banking:
-            free = ("unlimited" if self.unlimited
-                    else f"{self.free_available} free available")
-            return f"MD{self.matchday}: bank ({free}){tag}"
+            return f"MD{self.matchday}: no transfers{tag}"
         if self.unlimited:
-            return (f"MD{self.matchday}: rebuild with unlimited transfers, "
-                    f"{len(self.buys)} changes{tag}")
+            return f"MD{self.matchday}: {len(self.buys)} transfers, all free{tag}"
         moves = ", ".join(f"{s.player.name} -> {b.player.name}"
                           for s, b in zip(self.sells, self.buys))
-        tail = f"  [-{self.hits * HIT_COST:.0f} hit]" if self.hits else ""
+        tail = f", costs {self.hits * HIT_COST:.0f} points" if self.hits else ""
         return f"MD{self.matchday}: {moves}{tail}{tag}"
 
 
@@ -528,25 +525,20 @@ def matchday_checklist(matchday: int, gamedays: list[str],
     "after day 1" -- no manual subs and no captain switch. The bench order and
     the armband set at the deadline are final.
     """
+    if not gamedays:        # not drawn yet
+        return []
     if matchday in SIMULTANEOUS_MATCHDAYS or len(gamedays) == 1:
         return [
-            (f"MD{matchday}: every match kicks off at the same time — no "
-             "manual subs and no captain switch once it starts."),
-            ("Set the armband and the bench ORDER before the deadline: "
-             "auto-subs are the only substitutions this matchday."),
+            "Every match kicks off at the same time, so you can change nothing "
+            "once it starts. Set the captain and the bench order before the "
+            "deadline.",
         ]
-    out = [
-        (f"MD{matchday} spans {len(gamedays)} days ({', '.join(gamedays)}) "
-        f"— up to {subs_allowed} manual subs allowed."),
-        ("After day 1, reassess: move the armband to an unstarted player if your "
-        "captain blanked. Top-5000 do this 44.6% of the time; average 6.1%."),
-        "Sub out anyone who did not play, before the next day kicks off.",
+    return [
+        "If one of your eleven does not play, bring on a substitute before the "
+        f"next day's first match. You can make up to {subs_allowed}.",
+        "Any change by hand, even to the bench order, turns automatic "
+        "substitutions off for the whole matchday. You cannot turn them back on.",
     ]
-    if len(gamedays) > 1:
-        out.append("WARNING: any manual change — a sub, a captain switch, even "
-                   "reordering the bench — disables auto-subs for this whole "
-                   "matchday, and reverting does not restore them.")
-    return out
 
 
 def demo():
@@ -598,7 +590,7 @@ def demo():
     assert pairs and all(v >= 0 for *_, v in pairs)
 
     cl = matchday_checklist(1, ["2026-09-08", "2026-09-09", "2026-09-10"], 2)
-    assert any("auto-subs" in c for c in cl)
+    assert any("automatic substitutions" in c for c in cl)
     assert any("same time" in c for c in matchday_checklist(8, ["2027-01-27"], 2))
 
     # Knockouts: clubs 3 and 4 go out after MD12 (no fixture at MD13) and the

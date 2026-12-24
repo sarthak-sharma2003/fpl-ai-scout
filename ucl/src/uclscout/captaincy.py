@@ -93,7 +93,7 @@ def plan_captaincy(xi: list[Projection]) -> CaptainSwitch | None:
 
 def _day(iso: str | None) -> str:
     try:
-        return date.fromisoformat(iso or "").strftime("%a")
+        return date.fromisoformat(iso or "").strftime("%A")
     except ValueError:
         return iso or "?"
 
@@ -103,10 +103,10 @@ def checklist_line(cs: CaptainSwitch | None) -> str | None:
     if cs is None or cs.switch_to is None or cs.switch_if_below is None:
         return None
     floor = max(0, math.ceil(cs.switch_if_below) - 1)
-    return (f"Captain {cs.captain.player.name} ({_day(cs.captain.kickoff_day)}). "
-            f"If he scores {floor} or fewer, switch the armband to "
-            f"{cs.switch_to.player.name} before {_day(cs.switch_to.kickoff_day)}"
-            "'s kick-offs — the switch is one-way.")
+    return (f"{cs.captain.player.name} is captain on {_day(cs.captain.kickoff_day)}. "
+            f"On {floor} points or fewer, give the armband to "
+            f"{cs.switch_to.player.name} before {_day(cs.switch_to.kickoff_day)}'s "
+            "first match. You cannot switch back.")
 
 
 def demo():
@@ -140,7 +140,7 @@ def demo():
     assert guarded.captain is early and guarded.switch_to is None
 
     line = checklist_line(cs)
-    assert line and "7 or fewer" in line and "P2" in line, line
+    assert line and "7 points or fewer" in line and "P2" in line, line
     assert abs(expected_max(5.0, 1e-9, 3.0) - 5.0) < 1e-6
     print(f"captaincy.py self-check OK — captain P1 (Tue, mean 7.0) worth "
           f"{cs.value:.1f} with the switch vs 7.5 for the Wednesday striker")

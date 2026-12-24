@@ -19,10 +19,21 @@ from .project import Projection
 from .squadfile import HeldSquad
 
 SCHEMA = 1
-EARLY_WARNING = (
-    f"WARNING: wait for the last {lineups.SETTLED_HOURS:.0f} hours before the "
-    "deadline to make your moves. The predicted line-ups are only reliable by "
-    "then, and this advice changes with them.")
+WAIT = (f"Make your moves in the last {lineups.SETTLED_HOURS:.0f} hours. The predicted "
+        "line-ups are only reliable by then, and this advice changes with them.")
+_CHIPS = {"wildcard": "Wildcard", "limitless": "Limitless"}
+
+
+def _say(chip: str, c: dict) -> str:
+    """One chip's verdict as a sentence, for the site and the email."""
+    gain = (f"It adds {c['gain']:.1f} points." if c.get("gain") else
+            "It adds little, but it is worth even less later.")
+    return f"{_CHIPS[chip]}. " + {
+        "used": "Already used.",
+        "play": f"Play it this matchday. {gain}",
+        "planned": f"Play it on matchday {c.get('matchday')}. {gain}",
+        "hold": f"Keep it. {c.get('reason', '').capitalize()}.",
+    }[c["advice"]]
 
 
 def _player(p: Projection) -> dict:
@@ -172,9 +183,9 @@ def build(ctx: pipeline.Context, out_dir: Path, *,
                     if ctx.lineup_report is not None else None),
     }
 
-    if this_md and (this_md.transfer_deadline - datetime.now(UTC)
-                    > timedelta(hours=lineups.SETTLED_HOURS)):
-        meta["checklist"].insert(0, EARLY_WARNING)
+    meta["wait"] = WAIT if this_md and (
+        this_md.transfer_deadline - datetime.now(UTC)
+        > timedelta(hours=lineups.SETTLED_HOURS)) else ""
 
     the_plan = planning.Plan([], None, 0.0) if over else pipeline.build_plan(
         ctx, current_squad=current_squad,
@@ -202,14 +213,15 @@ def build(ctx: pipeline.Context, out_dir: Path, *,
             _apply_captain(squad_payload, switch, plan_first=first)
             line = captaincy.checklist_line(switch)
             if line:
-                meta["checklist"].insert(1, line)
+                meta["checklist"].insert(0, line)
+    chips = {k: {**c, "say": _say(k, c)} for k, c in the_plan.chip_check.items()}
     plan_json = {
         **meta,
         "totalProjected": round(the_plan.total_points, 1),
         "planNote": the_plan.note,
         # every chip's verdict for this run, "hold" included (see
         # pipeline.build_plan): the page and the alert show it was checked
-        "chips": the_plan.chip_check,
+        "chips": chips,
         "actions": [
             {
                 "matchday": a.matchday,
@@ -239,7 +251,7 @@ def build(ctx: pipeline.Context, out_dir: Path, *,
         "meta.json": meta,
         "squad.json": {**meta, "squad": squad_payload,
                        "planNote": the_plan.note,
-                       "chips": the_plan.chip_check},
+                       "chips": chips},
         "players.json": {**meta,
                          "players": [_player(x) for x in projections[:400]]},
         "plan.json": plan_json,

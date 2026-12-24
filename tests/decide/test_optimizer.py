@@ -11,10 +11,8 @@ import pytest
 
 from fplscout.decide import optimizer
 from fplscout.decide.optimizer import (
-    DEFAULT_HIT_COST,
     OptimizerInput,
     optimize,
-    top_alternative_moves,
 )
 
 
@@ -468,48 +466,6 @@ def test_max_per_club_enforced(draft_universe):
     team_of = stacked.set_index("code")["team_id"]
     club_counts = team_of.loc[list(result.squad)].value_counts()
     assert club_counts.max() <= 3
-
-
-def test_top_alternative_moves_ranked_by_net_ev_and_same_position():
-    squad15 = _hit_test_squad()
-    weak_candidate = _player(97, "FWD", 16, 40, 26)  # gain of 1
-    strong_candidate = _player(98, "FWD", 17, 40, 40)  # gain of 15
-    universe = pd.DataFrame(squad15 + [weak_candidate, strong_candidate])
-    current_squad = {p["code"] for p in squad15}
-    purchase_prices = {p["code"]: p["price"] for p in squad15}
-
-    moves = top_alternative_moves(
-        projections=universe,
-        current_squad=current_squad,
-        purchase_prices=purchase_prices,
-        bank=0,
-        free_transfers=1,
-        n=5,
-    )
-    assert len(moves) <= 5
-    assert all(m.position == m.position for m in moves)  # every move is same-position
-    assert moves[0].in_code == 98  # best swap ranked first
-    assert moves[0].net_ev == pytest.approx(15.0)
-    assert moves[0].would_need_hit is False  # 1 free transfer available
-
-
-def test_top_alternative_moves_flags_hit_when_no_free_transfers():
-    squad15 = _hit_test_squad()
-    candidate = _player(98, "FWD", 17, 40, 40)
-    universe = pd.DataFrame(squad15 + [candidate])
-    current_squad = {p["code"] for p in squad15}
-    purchase_prices = {p["code"]: p["price"] for p in squad15}
-
-    moves = top_alternative_moves(
-        projections=universe,
-        current_squad=current_squad,
-        purchase_prices=purchase_prices,
-        bank=0,
-        free_transfers=0,
-        n=5,
-    )
-    assert moves[0].would_need_hit is True
-    assert moves[0].net_ev == pytest.approx(15.0 - DEFAULT_HIT_COST)
 
 
 def test_xi_excluded_bars_starting_but_not_buying(draft_universe):

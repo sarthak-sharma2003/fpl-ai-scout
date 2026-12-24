@@ -16,7 +16,7 @@ from fplscout.publish import (
     build_player_projections,
     build_transfers,
 )
-from fplscout.report.weekly import render_weekly
+from fplscout.report.weekly import CHIP_NAMES, render_weekly
 
 
 def test_player_card_rounds_price_to_tenths_of_a_million():
@@ -308,12 +308,13 @@ def test_build_chips_plans_real_timing_for_an_unused_chip():
     assert bboost["urgent"] is True
 
 
-def test_a_free_hit_to_play_now_replaces_the_squad_and_its_transfers():
-    """The verdict used to say "play it" beside the weekly transfers, which a
-    free hit undoes, and named no team to play."""
+@pytest.mark.parametrize("chip", ["freehit", "wildcard"])
+def test_a_chip_that_changes_the_squad_names_the_team_to_pick(chip):
+    """The verdict used to say "play it" beside the weekly transfers and named
+    no team to play."""
     con = db.connect(":memory:")
     db.init_schema(con)
-    season, gw, entry_id = SEASON, 3, 300
+    season, gw, entry_id = SEASON, 9, 300
     shape = ["GKP"] * 2 + ["DEF"] * 5 + ["MID"] * 5 + ["FWD"] * 3
     # codes 1-15 are owned at 3.0 each; 101-115 cost the same and score 5.0
     ev = {c: 3.0 for c in range(1, 16)} | {c: 5.0 for c in range(101, 116)}
@@ -325,7 +326,8 @@ def test_a_free_hit_to_play_now_replaces_the_squad_and_its_transfers():
             "VALUES (?, ?, ?, ?, ?, ?, 40)", [season, gw, code, code, code, pos])
         con.execute(
             "INSERT INTO projections (code, season, gw, generated_at, model_version, "
-            "ev_points) VALUES (?, ?, ?, now(), 'm', ?)", [code, season, gw, ev[code]])
+            "ev_points, q90_points) VALUES (?, ?, ?, now(), 'm', ?, ?)",
+            [code, season, gw, ev[code], 2 * ev[code]])
         if code <= 15:
             con.execute(
                 "INSERT INTO our_picks (gw, code, position, multiplier, is_captain, "
@@ -341,11 +343,12 @@ def test_a_free_hit_to_play_now_replaces_the_squad_and_its_transfers():
          json.dumps([101, 3, 4, 5, 8, 9, 10, 11, 13, 14, 15])])
     con.execute(
         "INSERT INTO chip_windows (season, chip_id, chip, number, start_event, "
-        "stop_event, chip_type) VALUES (?, 11, 'freehit', 1, 2, ?, 'team')", [season, gw])
+        "stop_event, chip_type) VALUES (?, 11, ?, 1, 2, ?, 'team')", [season, chip, gw])
     ev_by_gw = pd.DataFrame({gw: ev})
     ev_by_gw.index.name = "code"
 
-    chips = build_chips(con, season, gw, our_entry_id=entry_id, ev_by_gw=ev_by_gw)
+    chips = build_chips(con, season, gw, our_entry_id=entry_id, ev_by_gw=ev_by_gw,
+                        horizon_ev=ev_by_gw[gw])
     dash = build_dashboard(con, season, gw, chips=chips)
     transfers = build_transfers(con, season, gw, chips=chips)
     sheet = render_weekly(con, season, gw, chips=chips)
@@ -354,8 +357,10 @@ def test_a_free_hit_to_play_now_replaces_the_squad_and_its_transfers():
     shown = [p["code"] for row in dash["pitch"].values() for p in row]
     assert len(shown) == 11 and min(shown) > 100
     assert dash["captain_code"] > 100
-    assert transfers["chip_advice"]["chip"] == "freehit" and transfers["moves"] == []
-    assert "play the Free Hit" in sheet and "P1 -> P101" not in sheet
+    assert transfers["chip_advice"]["chip"] == chip
+    # the free hit undoes transfers; the wildcard is fifteen of them
+    assert len(transfers["moves"]) == (15 if chip == "wildcard" else 0)
+    assert f"play the {CHIP_NAMES[chip]}" in sheet and "P1 -> P101" not in sheet
     assert "**Captain:** P1" in sheet and "- P3 [DEF]" not in sheet
 
 
@@ -426,72 +431,9 @@ def test_build_dashboard_prefers_synced_picks_over_recommendation():
     assert out["insight"]["transfer_summary"] == "1 hit(s) taken"
 
 
-def test_build_transfers_prices_alternatives_off_synced_squad_not_recommendation():
-    """Same bug class as the dashboard: a stale wildcard `recommendations` row
-    must not leak into "sell X" suggestions once a real squad is synced —
-    reported live as "asking me to switch out [a player] not even on the
-    squad"."""
-    con = db.connect(":memory:")
-    db.init_schema(con)
-    season, gw = "2026-27", 1
-    con.execute(
-        "INSERT INTO teams (season, team_id, code, name, short_name) "
-        "VALUES (?, 1, 900, 'Team', 'TTT')",
-        [season],
-    )
-    con.execute(
-        "INSERT INTO gameweeks (season, event, deadline_time, finished) "
-        "VALUES (?, ?, now() + INTERVAL 1 DAY, false)",
-        [season, gw],
-    )
-    # codes 1, 2 are the real (owned) squad; code 3 is a same-position, much
-    # better, same-priced candidate so a swap gets suggested; code 99 only
-    # exists in the stale recommendation and must never appear as an "out".
-    evs = {1: 3.0, 2: 3.0, 3: 8.0, 99: 3.0}
-    for code, ev in evs.items():
-        con.execute("INSERT INTO players (code, web_name) VALUES (?, ?)", [code, f"P{code}"])
-        con.execute(
-            "INSERT INTO features (season, gw, fixture_id, code, team_id, position, value) "
-            "VALUES (?, ?, ?, ?, 1, 'MID', 50)",
-            [season, gw, code, code],
-        )
-        con.execute(
-            "INSERT INTO projections (season, gw, code, model_version, ev_points, "
-            "generated_at) VALUES (?, ?, ?, 'v1', ?, now())",
-            [season, gw, code, ev],
-        )
-    con.execute(
-        "INSERT INTO our_entry (entry_id, name, bank, team_value, last_synced_gw, "
-        "event_transfers_cost) VALUES (1, 'Us', 0, 1000, ?, 0)",
-        [gw],
-    )
-    for code in (1, 2):
-        con.execute(
-            "INSERT INTO our_picks (gw, code, position, multiplier, is_captain, "
-            "is_vice_captain) VALUES (?, ?, ?, 1, false, false)",
-            [gw, code, code],
-        )
-    con.execute(
-        "INSERT INTO recommendations (season, gw, generated_at, squad, starting_xi, "
-        "captain_code, vice_captain_code, transfers, hits, chip) "
-        "VALUES (?, ?, now(), '[99]', '[99]', 99, 99, '[]', 0, NULL)",
-        [season, gw],
-    )
-
-    out = build_transfers(con, season, gw)
-    con.close()
-
-    assert out["bank"] == 0
-    assert len(out["alternatives"]) > 0
-    for alt in out["alternatives"]:
-        assert alt["out"]["code"] in (1, 2)
-        assert alt["out"]["code"] != 99
-
-
 def test_build_transfers_surfaces_recommended_moves_as_a_squad_diff():
     """The real recommendation is the diff between the synced squad and what
-    `optimize` decided — it must reach the Transfers page's "moves", not just
-    the ranked alternatives."""
+    `optimize` decided."""
     con = db.connect(":memory:")
     db.init_schema(con)
     season, gw = "2026-27", 2
@@ -545,7 +487,6 @@ def test_build_transfers_surfaces_recommended_moves_as_a_squad_diff():
     assert len(out["moves"]) == 1
     assert out["moves"][0]["out"]["code"] == 1
     assert out["moves"][0]["in"]["code"] == 3
-    assert out["moves"][0]["net_ev"] == 7.0
 
 
 @pytest.mark.parametrize("days, state, n_moves", [(1, "live", 1), (-1, "over", 0)])
@@ -648,9 +589,6 @@ def test_build_transfers_owns_the_last_synced_squad_before_the_deadline():
     assert out["squad_source"] == "synced"
     assert out["bank"] == 7
     assert out["free_transfers"] == 2
-    assert len(out["alternatives"]) > 0
-    for alt in out["alternatives"]:
-        assert alt["out"]["code"] in (1, 2)
 
 
 def test_wildcard_is_chip_advice_not_a_replacement_squad():
@@ -734,52 +672,3 @@ def test_dashboard_publishes_when_it_was_built():
     assert out["generated_at"].endswith("Z")
     built = datetime.fromisoformat(out["generated_at"].replace("Z", "+00:00"))
     assert abs((datetime.now(UTC) - built).total_seconds()) < 60
-
-
-def test_zero_free_transfers_is_not_silently_read_as_one():
-    """`free_transfers or 1` read a legitimate 0 as one free transfer, so the
-    week after you spend both of yours every swap was priced as free when it
-    actually costs -4. Same squad, 1 FT vs 0 FT: the 0-FT swaps must be worth
-    strictly less, because each one now carries a hit."""
-    def build(free_transfers: int):
-        con = db.connect(":memory:")
-        db.init_schema(con)
-        season, synced_gw, gw = "2026-27", 3, 4
-        con.execute(
-            "INSERT INTO teams (season, team_id, code, name, short_name) "
-            "VALUES (?, 1, 900, 'Team', 'TTT')",
-            [season],
-        )
-        for code, ev in {1: 2.0, 2: 2.0, 3: 9.0}.items():
-            con.execute("INSERT INTO players (code, web_name) VALUES (?, ?)", [code, f"P{code}"])
-            con.execute(
-                "INSERT INTO features (season, gw, fixture_id, code, team_id, position, value) "
-                "VALUES (?, ?, ?, ?, 1, 'MID', 50)",
-                [season, gw, code, code],
-            )
-            con.execute(
-                "INSERT INTO projections (season, gw, code, model_version, ev_points, "
-                "generated_at) VALUES (?, ?, ?, 'v1', ?, now())",
-                [season, gw, code, ev],
-            )
-        con.execute(
-            "INSERT INTO our_entry (entry_id, name, bank, team_value, free_transfers, "
-            "last_synced_gw, event_transfers_cost) VALUES (1, 'Us', 50, 1000, ?, ?, 0)",
-            [free_transfers, synced_gw],
-        )
-        for code in (1, 2):
-            con.execute(
-                "INSERT INTO our_picks (gw, code, position, multiplier, is_captain, "
-                "is_vice_captain) VALUES (?, ?, ?, 1, false, false)",
-                [synced_gw, code, code],
-            )
-        out = build_transfers(con, season, gw)
-        con.close()
-        return out
-
-    one, zero = build(1), build(0)
-    assert one["free_transfers"] == 1 and zero["free_transfers"] == 0
-    assert one["alternatives"] and zero["alternatives"]
-    assert zero["alternatives"][0]["net_ev"] < one["alternatives"][0]["net_ev"], (
-        "a swap with no free transfer left must be priced with its hit"
-    )

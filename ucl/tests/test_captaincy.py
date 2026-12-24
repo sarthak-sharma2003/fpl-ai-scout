@@ -59,7 +59,7 @@ def test_imputed_minutes_are_neither_captain_nor_switch_target():
 def test_checklist_line_states_the_integer_threshold():
     cs = plan_captaincy([_x(1, 7.0, TUE), _x(2, 6.0, WED)])
     line = checklist_line(cs)
-    assert "P1 (Tue)" in line and "5 or fewer" in line and "P2" in line
+    assert "P1 is captain on Tuesday" in line and "5 points or fewer" in line and "P2" in line
 
 
 def test_published_squad_shows_one_captain():

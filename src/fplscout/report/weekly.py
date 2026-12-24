@@ -8,7 +8,7 @@ import json
 
 import duckdb
 
-from fplscout.publish import free_hit_team
+from fplscout.publish import chip_team
 
 POSITION_ORDER = {"GKP": 0, "DEF": 1, "MID": 2, "FWD": 3}
 
@@ -42,11 +42,11 @@ def render_weekly(con: duckdb.DuckDBPyConnection, season: str, gw: int,
     squad, xi, transfers = json.loads(squad), set(json.loads(xi)), json.loads(transfers)
     if not (chips and chips.get("season") == season and chips.get("reference_gw") == gw):
         chips = None
-    team = free_hit_team(chips)
+    team = chip_team(chips)
     if team:
         squad, xi = team["squad"], set(team["starting_xi"])
         captain, vice = team["captain_code"], team["vice_captain_code"]
-        transfers, hits, chip = [], 0, "freehit"
+        transfers, hits, chip = [], 0, team["chip"]
 
     placeholders = ", ".join(["?"] * len(squad))
     players = {
@@ -96,7 +96,9 @@ def render_weekly(con: duckdb.DuckDBPyConnection, season: str, gw: int,
             return (pos == "GKP", -(ev if ev is not None else -99.0))
         return sorted(codes, key=key)
 
-    if team:
+    if team and chip == "wildcard":
+        moves = ["- Rebuild to the 15 below with the Wildcard on. Every move is free."]
+    elif team:
         moves = ["- None. Pick this team with the Free Hit on. "
                  "Your own squad and free transfers come back after the gameweek."]
     elif transfers:
