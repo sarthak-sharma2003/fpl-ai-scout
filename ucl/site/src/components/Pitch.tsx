@@ -1,22 +1,39 @@
+import { useState } from "react";
 import { kitFor } from "../lib/clubColours";
 import { formatDay } from "../lib/format";
 import type { SquadPick } from "../types";
 
 const ROWS = ["GK", "DEF", "MID", "FWD"] as const;
 
+/** UEFA's own headshot, by the same id we use; 2027 is the year the season ends.
+ * It is linked, not copied; without one the card keeps its plain look. */
+const photoOf = (id: number) =>
+  `https://img.uefa.com/imgml/TP/players/1/2027/324x324/${id}.jpg`;
+
 function PitchCard({ p, opponent }: { p: SquadPick; opponent?: string }) {
   const kit = kitFor(p.teamId);
+  const [noPhoto, setNoPhoto] = useState(false);
+  const colours = `linear-gradient(100deg, ${kit.primary} 40%, ${kit.secondary} 60%)`;
   return (
-    <li className="card">
+    <li className={p.captain ? "card card--captain" : "card"}>
       {p.captain && (
         <span className="armband" title="Captain">
           C
         </span>
       )}
-      <span
-        className="card__kit"
-        style={{ background: `linear-gradient(90deg, ${kit.primary} 50%, ${kit.secondary} 50%)` }}
-      />
+      {noPhoto ? (
+        <span className="card__kit" style={{ background: colours }} />
+      ) : (
+        <span
+          className="card__photo"
+          style={{
+            // the photo's own background is white, so white stays behind the face
+            background: `radial-gradient(ellipse 55% 75% at 50% 55%, #fff 35%, transparent), ${colours}`,
+          }}
+        >
+          <img src={photoOf(p.id)} alt="" onError={() => setNoPhoto(true)} />
+        </span>
+      )}
       <span className="card__name">{p.name.replace(/^\S\. /, "")}</span>
       <span className="card__match">{opponent ?? p.team}</span>
       <span className="card__points">

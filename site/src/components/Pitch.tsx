@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { kitFor } from '../lib/clubColours';
 import type { FixtureTick, PlayerCard } from '../types';
 import { PlayerDialog } from './RecentForm';
 import { FlagMark, PkMark, Roundel } from './ui';
@@ -22,10 +23,17 @@ function opponent(p: PlayerCard, opps?: Opponents): string {
     : 'No match';
 }
 
+/** The Premier League's own headshot, by the same code we use. It is linked, not
+ * copied; without one the card keeps its plain look. */
+const photoOf = (code: number) =>
+  `https://resources.premierleague.com/premierleague25/photos/players/110x140/${code}.png`;
+
 /** One player on the pitch. The colours are fixed because the turf is dark in
  * both themes. */
 function PitchCard({ player, badge, opps }: { player: PlayerCard; badge?: 'C' | 'V'; opps?: Opponents }) {
   const [open, setOpen] = useState(false);
+  const [noPhoto, setNoPhoto] = useState(false);
+  const [primary, secondary] = kitFor(player.team);
   const points = player.ev != null ? (player.xi_ev ?? player.ev) : null;
   return (
     <div className="relative w-[19%] max-w-[112px]">
@@ -39,10 +47,29 @@ function PitchCard({ player, badge, opps }: { player: PlayerCard; badge?: 'C' | 
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`${player.name}: recent matches`}
-        className="block w-full overflow-hidden rounded-md bg-[rgba(7,20,16,0.85)] text-center ring-1 ring-white/10 transition-colors hover:bg-[rgba(16,38,29,0.95)]"
+        className={`flex h-full w-full flex-col overflow-hidden rounded-md bg-[rgba(7,20,16,0.85)] text-center transition-colors hover:bg-[rgba(16,38,29,0.95)] ${
+          badge === 'C'
+            ? 'shadow-[0_0_20px_rgba(255,210,74,0.45)] ring-2 ring-[#ffd24a]'
+            : 'ring-1 ring-white/10'
+        }`}
       >
         <span className={`block h-[3px] w-full ${POS_STRIPE[player.position] ?? 'bg-ink-500'}`} />
-        <span className="block px-0.5 pb-1.5 pt-1.5">
+        {!noPhoto && (
+          <span
+            className="block h-[62px] w-full overflow-hidden md:h-[92px]"
+            style={{
+              background: `radial-gradient(ellipse 55% 75% at 50% 55%, #fff 35%, transparent), linear-gradient(100deg, ${primary} 40%, ${secondary} 60%)`,
+            }}
+          >
+            <img
+              src={photoOf(player.code)}
+              alt=""
+              onError={() => setNoPhoto(true)}
+              className="h-full w-full origin-top scale-[1.15] object-cover object-top"
+            />
+          </span>
+        )}
+        <span className="my-auto block w-full px-0.5 pb-1.5 pt-1.5">
           <span className="block truncate font-display text-[13px] font-semibold leading-tight sm:text-[15px] text-[#edf5ef] md:text-[17px]">
             {player.name}
           </span>

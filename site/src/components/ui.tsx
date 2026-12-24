@@ -81,7 +81,7 @@ export function Roundel({ kind }: { kind: 'C' | 'V' }) {
     <span
       title={kind === 'C' ? 'Captain' : 'Vice captain'}
       className={`grid h-5 w-5 place-items-center rounded-full text-[11px] font-bold ${
-        kind === 'C' ? 'bg-[#f3efe5] text-[#121110]' : 'bg-[#121110] text-[#f3efe5] ring-1 ring-[#f3efe5]/70'
+        kind === 'C' ? 'bg-[#ffd24a] text-[#121110]' : 'bg-[#121110] text-[#f3efe5] ring-1 ring-[#f3efe5]/70'
       }`}
     >
       {kind}
