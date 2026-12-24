@@ -38,10 +38,11 @@ from fplscout.decide.optimizer import (
     _selling_price,
     optimize,
 )
-from fplscout.models import horizon
+from fplscout.models import horizon, simple, team_goals
 from fplscout.models.dataset import decision_rows, load_dataset
-from fplscout.models.train import fit_models, project_gw
+from fplscout.models.train import _team_goals_lookup, fit_models, project_gw
 
+FORECAST = "live"  # or "simple"
 HORIZON = pipeline.HORIZON
 DECAY = pipeline.DECAY
 INITIAL_BUDGET = 1000  # £100.0m
@@ -200,7 +201,7 @@ def schedule_as_known(fixtures: pd.DataFrame, gw: int) -> pd.DataFrame:
 def prepare_season(
     con: duckdb.DuckDBPyConnection, season: str, train_seasons: list[str]
 ) -> PreparedSeason:
-    rows = load_dataset(con, [*train_seasons, season])
+    rows = simple.with_ep_per_match(load_dataset(con, [*train_seasons, season]))
     target = rows[rows["season"] == season]
     fixtures = con.execute(
         "SELECT * FROM fixtures WHERE season IN (SELECT unnest(?)) ORDER BY season, fixture_id",
@@ -213,11 +214,20 @@ def prepare_season(
 
     forecasts = {}
     for gw in universe:
-        minutes_model, dc_model, points_models = fit_models(
-            rows[(rows["season"] != season) | (rows["gw"] < gw)],
-            fixtures[(fixtures["season"] != season) | (fixtures["event"] < gw)],
-            teams,
-        )
+        played = rows[(rows["season"] != season) | (rows["gw"] < gw)]
+        results = fixtures[(fixtures["season"] != season) | (fixtures["event"] < gw)]
+        if FORECAST == "simple":
+            dc_model = team_goals.fit(results, teams)
+            goals = _team_goals_lookup(dc_model, played, teams)
+            ahead = simple.forecast(
+                simple.train(played.merge(goals, on=["season", "fixture_id", "code"])),
+                dc_model, decision_rows(con, target, season, gw),
+                schedule_as_known(calendar, gw), own_teams, gw, HORIZON)
+            this_week = ahead.get(gw, pd.Series(dtype=float)).dropna()
+            forecasts[gw] = Forecast(
+                pd.DataFrame({"ev_points": this_week, "q90_points": this_week}), ahead)
+            continue
+        minutes_model, dc_model, points_models = fit_models(played, results, teams)
         this_week = target[target["gw"] == gw]
         now = pd.DataFrame(columns=["code", "ev_points", "q90_points"])
         if len(this_week):  # 2022-23 GW7 was called off

@@ -30,7 +30,7 @@ import duckdb
 
 from fplscout.backtest import simulator as sim
 from fplscout.backtest.averages import average_scores
-from fplscout.models import dataset, minutes, points
+from fplscout.models import dataset, minutes, points, simple
 
 SEASONS = ["2021-22", "2022-23", "2023-24", "2024-25", "2025-26", "2026-27"]
 
@@ -40,6 +40,7 @@ def _apply_prep(prep: dict) -> None:
     for k, v in prep.items():
         if k == "SEED":
             points.set_seed(int(v))
+            simple.SEED = int(v)
         elif k == "DROP_FEATURES":  # in place: the models hold these very lists
             for cols in (dataset.FEATURE_COLUMNS, points.ALL_FEATURE_COLUMNS):
                 cols[:] = [c for c in cols if c not in v]
