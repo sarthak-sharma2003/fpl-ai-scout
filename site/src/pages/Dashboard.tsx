@@ -192,7 +192,7 @@ export default function Dashboard() {
               )
             : undefined;
         return (
-          <div className="grid grid-cols-1 gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <div className="grid grid-cols-1 gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
             <section>
               <h1 className="font-display text-5xl font-bold leading-none text-ink-100 md:text-6xl">
                 {over ? 'Season over' : `Gameweek ${d.gw}`}

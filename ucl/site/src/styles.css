@@ -239,7 +239,7 @@ h2 {
 
 .now {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
   gap: 24px 40px;
 }
 .now .head h1 {
@@ -347,8 +347,8 @@ h2 {
   position: relative;
   display: flex;
   justify-content: center;
-  gap: 12px;
-  padding: 20px 24px 0;
+  gap: 8px;
+  padding: 20px 12px 0;
 }
 .pitch__bench {
   position: relative;
@@ -376,7 +376,7 @@ h2 {
   --light: #57538a, #262a3f 50%;
   position: relative;
   width: 19%;
-  max-width: 112px;
+  max-width: 124px;
   padding-bottom: 8px;
   border: 1.5px solid transparent;
   border-radius: 14px;
@@ -397,7 +397,7 @@ h2 {
   display: block;
 }
 .card__photo {
-  height: 112px;
+  aspect-ratio: 0.82;
   overflow: hidden;
   border-radius: 12px 12px 0 0;
   background: radial-gradient(circle at 50% 45%, var(--light), #0e1518 85%);
@@ -409,13 +409,13 @@ h2 {
   height: 100%;
   object-fit: cover;
   object-position: top;
-  transform: scale(1.75);
-  transform-origin: 50% 6%;
+  transform: scale(1.13);
+  transform-origin: top;
 }
 .card__photo--none {
   background:
-    radial-gradient(circle at 50% 38%, #5d5a86 19%, transparent 20%),
-    radial-gradient(ellipse 42% 40% at 50% 100%, #5d5a86 98%, transparent),
+    radial-gradient(circle at 50% 25%, #5d5a86 13%, transparent 14%),
+    radial-gradient(ellipse 36% 47% at 50% 100%, #5d5a86 98%, transparent),
     radial-gradient(circle at 50% 45%, var(--light), #0e1518 85%);
 }
 .card__name,
@@ -704,7 +704,6 @@ h2 {
     border-radius: 10px;
   }
   .card__photo {
-    height: 76px;
     border-radius: 8px 8px 0 0;
   }
   .card__name {

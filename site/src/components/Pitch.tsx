@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import posed from '../lib/posedPhotos.json';
 import type { FixtureTick, PlayerCard } from '../types';
 import { PlayerDialog } from './RecentForm';
 import { FlagMark, PkMark, Roundel } from './ui';
@@ -15,15 +16,26 @@ function opponent(p: PlayerCard, opps?: Opponents): string {
     : 'No match';
 }
 
-/** The Premier League's own headshot, by the same code we use. It is linked, not
- * copied; without one the card shows an outline. */
-const photoOf = (code: number) =>
-  `https://resources.premierleague.com/premierleague25/photos/players/110x140/${code}.png`;
+/** UEFA's posed photo where the club is in the Champions League, else the Premier
+ * League's headshot; without either the card shows an outline. Photos are linked,
+ * not copied. Each has its own zoom, so that the heads come out the same size. */
+function photosOf(p: PlayerCard) {
+  const uefa = (posed as Record<string, Record<string, number>>)[p.team ?? '']?.[p.code];
+  return [
+    ...(uefa
+      ? [{ src: `https://img.uefa.com/imgml/TP/players/1/2027/cutoff/${uefa}.webp`, zoom: 'scale(1.13)' }]
+      : []),
+    {
+      src: `https://resources.premierleague.com/premierleague25/photos/players/110x140/${p.code}.png`,
+      zoom: 'translateY(5%) scale(0.87)',
+    },
+  ];
+}
 
 const LIGHT = 'radial-gradient(circle at 50% 45%, #57538a, #262a3f 50%, #0e1518 85%)';
 const GOLD_LIGHT = 'radial-gradient(circle at 50% 45%, #8f7230, #3a2f17 50%, #0e1518 85%)';
 const OUTLINE =
-  'radial-gradient(circle at 50% 38%, #5d5a86 19%, transparent 20%), radial-gradient(ellipse 42% 40% at 50% 100%, #5d5a86 98%, transparent)';
+  'radial-gradient(circle at 50% 25%, #5d5a86 13%, transparent 14%), radial-gradient(ellipse 36% 47% at 50% 100%, #5d5a86 98%, transparent)';
 const FILL = 'linear-gradient(#0e1518, #0e1518) padding-box';
 const EDGE = 'linear-gradient(160deg, #a29bd6, #3a3a52 45%, #2c3436) border-box';
 const GOLD_EDGE = 'linear-gradient(160deg, #ffe9a3, #b8892b 45%, #ffe08a) border-box';
@@ -32,12 +44,13 @@ const GOLD_EDGE = 'linear-gradient(160deg, #ffe9a3, #b8892b 45%, #ffe08a) border
  * both themes. */
 function PitchCard({ player, badge, opps }: { player: PlayerCard; badge?: 'C' | 'V'; opps?: Opponents }) {
   const [open, setOpen] = useState(false);
-  const [noPhoto, setNoPhoto] = useState(false);
+  const [failed, setFailed] = useState(0);
+  const photo = photosOf(player)[failed];
   const captain = badge === 'C';
   const light = captain ? GOLD_LIGHT : LIGHT;
   const points = player.ev != null ? (player.xi_ev ?? player.ev) : null;
   return (
-    <div className="relative w-[19%] max-w-[112px]">
+    <div className="relative w-[19%] max-w-[124px]">
       {open && <PlayerDialog player={player} onClose={() => setOpen(false)} />}
       {badge && (
         <div className="pointer-events-none absolute -right-1.5 -top-1.5 z-10">
@@ -54,15 +67,16 @@ function PitchCard({ player, badge, opps }: { player: PlayerCard; badge?: 'C' | 
         }`}
       >
         <span
-          className="block h-[76px] w-full overflow-hidden [mask-image:linear-gradient(#000_74%,transparent_99%)] md:h-[112px]"
-          style={{ background: noPhoto ? `${OUTLINE}, ${light}` : light }}
+          className="block aspect-[0.82] w-full overflow-hidden [mask-image:linear-gradient(#000_74%,transparent_99%)]"
+          style={{ background: photo ? light : `${OUTLINE}, ${light}` }}
         >
-          {!noPhoto && (
+          {photo && (
             <img
-              src={photoOf(player.code)}
+              src={photo.src}
               alt=""
-              onError={() => setNoPhoto(true)}
-              className="h-full w-full origin-top scale-[1.15] object-cover object-top"
+              onError={() => setFailed(failed + 1)}
+              className="h-full w-full origin-top object-cover object-top"
+              style={{ transform: photo.zoom }}
             />
           )}
         </span>
@@ -120,9 +134,9 @@ export default function Pitch({
           <div className="absolute left-1/2 top-0 h-[16%] w-[56%] -translate-x-1/2 border border-t-0 border-white/25" />
           <div className="absolute left-1/2 top-0 h-[7%] w-[26%] -translate-x-1/2 border border-t-0 border-white/25" />
         </div>
-        <div className="relative flex flex-col gap-3.5 px-2 pb-5 pt-5 md:gap-5 md:px-6">
+        <div className="relative flex flex-col gap-3.5 px-2 pb-5 pt-5 md:gap-5 md:px-3">
           {rows.map((row, i) => (
-            <div key={i} className="flex justify-center gap-1 md:gap-3">
+            <div key={i} className="flex justify-center gap-1 md:gap-2">
               {row.map((p) => (
                 <PitchCard key={p.code} player={p} badge={badge(p)} opps={opps} />
               ))}
@@ -130,9 +144,9 @@ export default function Pitch({
           ))}
         </div>
         {bench.length > 0 && (
-          <div className="relative border-t border-white/20 bg-black/25 px-2 pb-4 pt-3 md:px-6">
+          <div className="relative border-t border-white/20 bg-black/25 px-2 pb-4 pt-3 md:px-3">
             <p className="mb-2 text-center text-xs text-[#93ad9d]">Bench, first substitute on the left</p>
-            <div className="flex justify-center gap-1 md:gap-3">
+            <div className="flex justify-center gap-1 md:gap-2">
               {bench.map((p) => (
                 <PitchCard key={p.code} player={p} opps={opps} />
               ))}
