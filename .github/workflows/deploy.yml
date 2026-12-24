@@ -105,7 +105,7 @@ jobs:
       # there is team news. A code push always makes new advice.
       - name: Keep the final advice
         id: lock
-        if: github.event_name == 'schedule'
+        if: github.event_name != 'push'
         continue-on-error: true
         run: |
           git clone -q --depth 1 --branch live-data \
