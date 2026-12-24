@@ -23,7 +23,6 @@ from fplscout.ingest.schemas import (
     Entry,
     EntryHistory,
     EntryPicks,
-    EventLive,
     Fixture,
     LeagueStandings,
     Transfer,
@@ -39,7 +38,6 @@ USER_AGENT = (
 TTL_BOOTSTRAP = 6 * 3600
 TTL_FIXTURES = 6 * 3600
 TTL_ELEMENT_SUMMARY = 6 * 3600
-TTL_EVENT_LIVE = 5 * 60
 TTL_ENTRY = 3600
 
 
@@ -192,17 +190,6 @@ class FplApiClient:
             force_refresh=force_refresh,
         )
         return self._parse(ElementSummary, raw, context=f"element-summary/{player_id}")
-
-    def event_live(
-        self, gw: int, ttl_seconds: float = TTL_EVENT_LIVE, force_refresh: bool = False
-    ) -> EventLive:
-        raw = self._get(
-            f"/event/{gw}/live/",
-            cache_key=f"event_live_{gw}",
-            ttl_seconds=ttl_seconds,
-            force_refresh=force_refresh,
-        )
-        return self._parse(EventLive, raw, context=f"event/{gw}/live")
 
     def entry(
         self, entry_id: int, ttl_seconds: float = TTL_ENTRY, force_refresh: bool = False

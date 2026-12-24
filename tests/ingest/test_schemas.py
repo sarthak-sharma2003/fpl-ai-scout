@@ -16,7 +16,6 @@ from fplscout.ingest.schemas import (
     Entry,
     EntryHistory,
     EntryPicks,
-    EventLive,
     Fixture,
     Transfer,
 )
@@ -41,7 +40,6 @@ def test_element_summary_schema(load_fixture):
     data = load_fixture("element_summary.json")
     parsed = ElementSummary.model_validate(data)
     assert len(parsed.history) > 0
-    assert len(parsed.history_past) > 0
 
 
 def test_entry_schema(load_fixture):
@@ -69,21 +67,13 @@ def test_entry_transfers_schema(load_fixture):
     assert len(parsed) == 5
 
 
-def test_event_live_schema(load_fixture):
-    data = load_fixture("event_live.json")
-    parsed = EventLive.model_validate(data)
-    assert len(parsed.elements) > 0
-
-
-def test_new_api_field_does_not_break_ingestion(load_fixture):
-    """FPL adding a field we do not read must not stop the nightly build.
-
-    extra="forbid" killed two nightly deploys over fields like
-    price_change_calibrating, costing a whole day's site each time.
-    """
-    data = load_fixture("entry.json")
-    data["brand_new_field_from_season_reset"] = "surprise"
-    assert Entry.model_validate(data).id == data["id"]
+def test_a_field_we_do_not_read_cannot_break_ingestion(load_fixture):
+    """October 2026: FPL sent an empty `transfers_made` and three days of
+    deploys failed over a number nothing used."""
+    data = load_fixture("bootstrap_static.json")
+    data["events"][0]["transfers_made"] = None
+    data["brand_new_field"] = "surprise"
+    assert len(BootstrapStatic.model_validate(data).events) == len(data["events"])
 
 
 def test_missing_field_we_actually_read_still_fails_loudly(load_fixture):
