@@ -60,7 +60,7 @@ def test_weekly_sheet_says_what_to_do_with_every_chip_in_hand():
     text = "\n".join(render_chips(
         {"chips": [{"start_gw": 1, **c, "say": chip_line(c, 7)} for c in chips]}))
     assert "**Triple Captain. Play it this week: +9.2 points from the armband.**" in text
-    assert ("Wildcard. Keep it. This week it adds -1.6 points over your free transfers. "
+    assert ("Wildcard. Keep it. This week it adds nothing. "
             "Your squad does not need it yet. It is lost after GW19.") in text
     assert "Bench Boost. Keep it for GW11 (+16.3 points). This week it adds +9.0" in text
     assert "Free Hit" not in text

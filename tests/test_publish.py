@@ -377,7 +377,7 @@ def test_build_dashboard_prefers_synced_picks_over_recommendation():
     )
     con.execute(
         "INSERT INTO gameweeks (season, event, deadline_time, finished) "
-        "VALUES (?, ?, now(), false)",
+        "VALUES (?, ?, now() + INTERVAL 1 DAY, false)",
         [season, gw],
     )
     # real squad: codes 1 (captain, XI), 2 (vice, XI), 3 (bench)
@@ -418,7 +418,7 @@ def test_build_dashboard_prefers_synced_picks_over_recommendation():
 
     assert out["captain_code"] == 1
     assert out["vice_captain_code"] == 2
-    assert "synced from FPL" in out["insight"]["text"]
+    assert "you played in GW" in out["insight"]["text"]
     all_codes = {c["code"] for c in out["bench_order"]} | {
         c["code"] for zone in out["pitch"].values() for c in zone
     }
@@ -441,7 +441,7 @@ def test_build_transfers_prices_alternatives_off_synced_squad_not_recommendation
     )
     con.execute(
         "INSERT INTO gameweeks (season, event, deadline_time, finished) "
-        "VALUES (?, ?, now(), false)",
+        "VALUES (?, ?, now() + INTERVAL 1 DAY, false)",
         [season, gw],
     )
     # codes 1, 2 are the real (owned) squad; code 3 is a same-position, much
@@ -502,7 +502,7 @@ def test_build_transfers_surfaces_recommended_moves_as_a_squad_diff():
     )
     con.execute(
         "INSERT INTO gameweeks (season, event, deadline_time, finished) "
-        "VALUES (?, ?, now(), false)",
+        "VALUES (?, ?, now() + INTERVAL 1 DAY, false)",
         [season, gw],
     )
     for code, ev in {1: 2.0, 2: 5.0, 3: 9.0}.items():
@@ -548,6 +548,37 @@ def test_build_transfers_surfaces_recommended_moves_as_a_squad_diff():
     assert out["moves"][0]["net_ev"] == 7.0
 
 
+@pytest.mark.parametrize("days, state, n_moves", [(1, "live", 1), (-1, "over", 0)])
+def test_no_moves_or_chips_after_the_last_deadline(days, state, n_moves):
+    con = db.connect(":memory:")
+    db.init_schema(con)
+    for code in (1, 2):
+        con.execute("INSERT INTO players (code, web_name) VALUES (?, ?)", [code, f"P{code}"])
+        con.execute("INSERT INTO features (season, gw, fixture_id, code, team_id, position, value) "
+                    "VALUES (?, 38, ?, ?, 1, 'MID', 50)", [SEASON, code, code])
+        con.execute("INSERT INTO projections (season, gw, code, model_version, ev_points, "
+                    "generated_at) VALUES (?, 38, ?, 'v1', ?, now())", [SEASON, code, 4.0 + code])
+    con.execute("INSERT INTO gameweeks (season, event, deadline_time, finished) "
+                "VALUES (?, 38, ?, false)",
+                [SEASON, datetime.now(UTC).replace(tzinfo=None) + timedelta(days=days)])
+    con.execute("INSERT INTO our_entry (entry_id, name, bank, team_value, last_synced_gw, "
+                "event_transfers_cost) VALUES (1, 'Us', 0, 1000, 37, 0)")
+    con.execute("INSERT INTO our_picks (gw, code, position, multiplier, is_captain, "
+                "is_vice_captain) VALUES (37, 1, 1, 1, true, false)")
+    con.execute("INSERT INTO recommendations (season, gw, generated_at, squad, starting_xi, "
+                "captain_code, vice_captain_code, transfers, hits, chip) "
+                "VALUES (?, 38, now(), '[2]', '[2]', 2, 2, '[]', 0, NULL)", [SEASON])
+    con.execute("INSERT INTO chip_windows (season, chip_id, chip, number, start_event, stop_event) "
+                "VALUES (?, 1, 'bboost', 1, 20, 38)", [SEASON])
+    ev = pd.DataFrame({38: [5.0, 6.0]}, index=[1, 2])
+    dash, moves = build_dashboard(con, SEASON, 38), build_transfers(con, SEASON, 38)["moves"]
+    chips = build_chips(con, SEASON, 38, our_entry_id=1, ev_by_gw=ev)["chips"]
+    con.close()
+    assert dash["state"] == state and len(moves) == n_moves
+    if state == "over":
+        assert chips[0]["advice"] is None
+
+
 def test_deadline_is_published_as_an_explicit_utc_instant():
     """A bare "2026-09-04T17:30:00" is read by the browser's `new Date()` as
     LOCAL time, so the Dashboard countdown was off by the viewer's own UTC
@@ -583,7 +614,7 @@ def test_build_transfers_owns_the_last_synced_squad_before_the_deadline():
     )
     con.execute(
         "INSERT INTO gameweeks (season, event, deadline_time, finished) "
-        "VALUES (?, ?, now(), false)",
+        "VALUES (?, ?, now() + INTERVAL 1 DAY, false)",
         [season, gw],
     )
     for code, ev in {1: 3.0, 2: 3.0, 3: 8.0}.items():

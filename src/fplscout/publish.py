@@ -1,17 +1,4 @@
-"""Static JSON export — plan §8's API contract rendered to files under site/data/,
-for the free-tier fully-static GitHub Pages deploy (see README's static-site
-pivot). Every function here mirrors one §8 endpoint's response shape as closely
-as the data supports, so swapping in a real FastAPI backend later is meant to be
-a drop-in: same JSON shape, different transport (`serve` stays local-dev-only).
-
-Pre-26/27-launch limitation, carried through every file here: there is no live
-"next gameweek" yet, so everything is generated "as of" the latest available
-reference point (2025-26 GW38, the last completed gameweek in the data) and
-every file carries `"is_live": false`. Once 26/27 launches and `project`/
-`optimize` run against a genuine live gameweek with future fixtures, `is_live`
-flips to true automatically — see pipeline.py's total_ev_for_optimizer branch,
-which is the thing that actually changes behavior; this module just reports it.
-"""
+"""Static JSON export: every file the site reads, rebuilt on every deploy."""
 
 from __future__ import annotations
 
@@ -102,24 +89,12 @@ def _player_card(row: pd.Series) -> dict:
     return card
 
 
-def _is_live(con: duckdb.DuckDBPyConnection, season: str, gw: int) -> bool:
-    max_gw = con.execute(
-        "SELECT MAX(event) FROM fixtures WHERE season = ?", [season]
-    ).fetchone()[0]
-    return max_gw is not None and max_gw > gw
-
-
 def _season_state(con: duckdb.DuckDBPyConnection, season: str, gw: int) -> str:
-    """'live' — future fixtures exist: a real season underway (zero played rows
-    pre-GW1 is still live — the FPL game has launched and prices are real).
-    'demo' — no future fixtures: idling on the last finished season.
-    ('provisional' retired at 26/27 launch with scripts/provisional_2627.py.)"""
-    return "live" if _is_live(con, season, gw) else "demo"
-
-
-STATE_TEXT = {
-    "live": "Live recommendation for the upcoming gameweek.",
-}
+    """'over' once the season's last deadline has passed, 'live' until then."""
+    last = con.execute(
+        "SELECT max(deadline_time) FROM gameweeks WHERE season = ? AND event >= ?", [season, gw],
+    ).fetchone()[0]
+    return "over" if last and last.replace(tzinfo=UTC) < datetime.now(UTC) else "live"
 
 
 def _deadline_iso(deadline_row) -> str | None:
@@ -152,7 +127,6 @@ def build_dashboard(
 ) -> dict:
     ref = _reference_frame(con, season, gw)
     state = _season_state(con, season, gw)
-    is_live = state == "live"
 
     deadline_row = con.execute(
         "SELECT deadline_time FROM gameweeks WHERE season = ? AND event = ?", [season, gw]
@@ -178,13 +152,12 @@ def build_dashboard(
         captain_rows = picks.loc[picks["is_captain"], "code"]
         vice_rows = picks.loc[picks["is_vice_captain"], "code"]
         return _dashboard_payload(
-            season, gw, state, is_live, deadline_row, ref,
+            season, gw, state, deadline_row, ref,
             squad=squad, xi=xi,
             captain_code=captain_rows.iloc[0] if len(captain_rows) else None,
             vice_code=vice_rows.iloc[0] if len(vice_rows) else None,
             hits=(cost[0] or 0) // 4 if cost else 0,
-            insight_text=f"Your actual GW{gw} squad, synced from FPL — deadline's "
-            "passed, nothing left to decide until next gameweek.",
+            insight_text=f"This is the team you played in GW{gw}.",
         )
 
     rec = con.execute(
@@ -196,7 +169,7 @@ def build_dashboard(
     team = free_hit_team(chips)
     if team:
         return _dashboard_payload(
-            season, gw, state, is_live, deadline_row, ref,
+            season, gw, state, deadline_row, ref,
             squad=set(team["squad"]), xi=set(team["starting_xi"]),
             captain_code=team["captain_code"], vice_code=team["vice_captain_code"], hits=0,
             insight_text=f"Free Hit team for GW{gw} only. Your own squad comes back "
@@ -205,18 +178,18 @@ def build_dashboard(
 
     if len(rec) == 0:
         return {
-            "gw": gw, "season": season, "is_live": is_live, "state": state,
+            "gw": gw, "season": season, "state": state,
             "deadline": _deadline_iso(deadline_row),
             "our_points": None,
             "insight": {
-                "text": "No recommendation generated yet — run `fplscout optimize`.",
+                "text": "No advice yet for this gameweek.",
                 "transfer_summary": None, "captain": None,
             },
             "bench_order": [], "pitch": {"gk": [], "def": [], "mid": [], "fwd": []},
         }
 
     return _dashboard_payload(
-        season, gw, state, is_live, deadline_row, ref,
+        season, gw, state, deadline_row, ref,
         squad=set(json.loads(rec["squad"][0])),
         xi=set(json.loads(rec["starting_xi"][0])),
         captain_code=rec["captain_code"][0],
@@ -226,7 +199,7 @@ def build_dashboard(
 
 
 def _dashboard_payload(
-    season, gw, state, is_live, deadline_row, ref,
+    season, gw, state, deadline_row, ref,
     squad, xi, captain_code, vice_code, hits,
     insight_text=None,
 ) -> dict:
@@ -255,7 +228,7 @@ def _dashboard_payload(
         our_points += captain_row["ev_points"]  # captain's extra multiplier share
 
     return {
-        "gw": gw, "season": season, "is_live": is_live, "state": state,
+        "gw": gw, "season": season, "state": state,
         "deadline": _deadline_iso(deadline_row),
         # When this payload was built. Staleness is about DATA AGE, never about
         # whether the deadline has passed: every gameweek spends two or three
@@ -266,11 +239,7 @@ def _dashboard_payload(
         "generated_at": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
         "our_points": round(float(our_points), 1) if pd.notna(our_points) else None,
         "insight": {
-            "text": insight_text or STATE_TEXT.get(
-                state,
-                f"Showing {season} GW{gw} (last completed gameweek) — 26/27 "
-                "hasn't launched yet, so this is a demo projection, not a live entry.",
-            ),
+            "text": insight_text or "Your own team, with the moves below made.",
             "transfer_summary": f"{hits} hit(s) taken" if hits else "No hits taken",
             "captain": captain_row["web_name"] if captain_row is not None else None,
         },
@@ -310,6 +279,12 @@ def build_transfers(
     ).fetchone()
     state = load_state(con, entry_row[0]) if entry_row else None
     synced_gw = state.last_synced_gw if state else None
+    if _season_state(con, season, gw) == "over":
+        return {
+            "gw": gw, "bank": state and state.bank, "free_transfers": None,
+            "chip_advice": None, "moves": [], "alternatives": [],
+            "squad_source": "synced" if state else "recommended",
+        }
     real_picks = (
         con.execute("SELECT code, multiplier FROM our_picks WHERE gw = ?", [synced_gw]).df()
         if synced_gw is not None
@@ -435,11 +410,10 @@ def build_transfers(
 
 
 def build_fixtures(con: duckdb.DuckDBPyConnection, season: str, gw: int, horizon: int = 8) -> dict:
-    """Fixture ticker. With future fixtures (live season): the
-    UPCOMING `horizon` gameweeks from `gw`. Finished season (demo): the
-    trailing window instead, clearly flagged."""
+    """Fixture ticker: the next `horizon` gameweeks from `gw`, or the last ones
+    of a season that is over."""
     state = _season_state(con, season, gw)
-    if state == "demo":
+    if state == "over":
         start_gw, end_gw = max(1, gw - horizon + 1), gw
     else:
         max_gw = con.execute(
@@ -490,15 +464,9 @@ def build_fixtures(con: duckdb.DuckDBPyConnection, season: str, gw: int, horizon
         })
 
     return {
-        "reference_gw": gw, "horizon": horizon, "is_live": state == "live",
-        "state": state,
-        "note": {
-            "demo": (
-                "26/27 fixtures aren't loaded yet — showing the trailing "
-                f"{horizon} gameweeks of {season} instead."
-            ),
-            "live": None,
-        }[state],
+        "reference_gw": gw, "horizon": horizon, "state": state,
+        "note": (f"The last deadline has passed. These are the last {horizon} gameweeks."
+                 if state == "over" else None),
         "teams": out,
     }
 
@@ -557,7 +525,7 @@ def chip_line(c: dict, gw: int) -> str:
     if advice == "planned":
         parts = [f"Keep it for GW{c['planned_gw']} ({c['planned_ev']:+.1f} points)."]
     if adds:
-        parts.append(f"This week it adds {adds}.")
+        parts.append(f"This week it adds {adds if now >= 0.05 else 'nothing'}.")
     if c.get("stop_gw") == gw or (
             advice == "planned" and now is not None and now >= c["planned_ev"]):
         parts.append("Another chip gains more this week.")
@@ -691,6 +659,8 @@ def build_chips(
                 used_by_window[int(match["chip_id"].iloc[0])] = used_gw
 
     # this-week observables from the latest recommendation
+    if _season_state(con, season, gw) == "over":
+        ev_by_gw = None    # nothing to plan
     ref = _reference_frame(con, season, gw)
     ref_by_code = ref.set_index("code", drop=False)
     rec = con.execute(
