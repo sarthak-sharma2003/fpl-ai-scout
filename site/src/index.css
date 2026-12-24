@@ -31,16 +31,14 @@
                                    unlike ucl's separate --positive token
 
    Position hues (gkp/def/mid/fwd) are muted but kept mutually distinguishable.
-   The Starting XI "pitch" (PlayerChip.tsx, the Pitch()/turf gradient in
-   Dashboard.tsx + MyTeam.tsx) is a deliberate dark-turf exception matched to
+   The Starting XI "pitch" (Pitch.tsx) is a deliberate dark-turf exception matched to
    ucl/site's own pitch-card literals — it does not use these tokens and
    keeps its own hardcoded dark colours on both sites.
-   Type: Barlow Condensed = scoreboard/broadcast display, Space Grotesk =
-   body, Space Mono = data labels, eyebrows, machine talk. */
+   Type: Barlow Condensed for headings and the numbers that matter, Space
+   Grotesk for everything else. Nothing under 11px. */
 @theme {
   --font-display: "Barlow Condensed", "Space Grotesk", system-ui, sans-serif;
   --font-sans: "Space Grotesk", system-ui, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* darkest token -> page ground, lighter tokens -> more "raised" surfaces.
      Same relative ordering as the old dark ramp, just inverted from near-black

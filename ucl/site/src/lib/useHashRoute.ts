@@ -1,30 +1,23 @@
 import { useEffect, useState } from "react";
 
-export const VIEWS = ["now", "plan", "players", "teams"] as const;
+const VIEWS = ["now", "plan", "players", "teams"] as const;
 export type View = (typeof VIEWS)[number];
 
 function readHash(): View {
-  // Tolerate both "#plan" (what navigate() writes) and "#/plan" (the
-  // leading-slash convention a bookmarked/typed deep link might use).
   const h = window.location.hash.replace(/^#\/?/, "");
-  return (VIEWS as readonly string[]).includes(h) ? (h as View) : "now";
+  return VIEWS.find((v) => v === h) ?? "now";
 }
 
-/** Tab state lives in the URL hash — four tabs don't need a router, and this
- * keeps back/forward and reload landing on the same view. */
-export function useHashRoute(): [View, (v: View) => void] {
+/** The page is the URL hash, so links, back and reload all work without a router. */
+export function useHashRoute(): View {
   const [view, setView] = useState<View>(readHash);
-
   useEffect(() => {
-    const onHashChange = () => setView(readHash());
-    window.addEventListener("hashchange", onHashChange);
-    return () => window.removeEventListener("hashchange", onHashChange);
+    const onChange = () => {
+      setView(readHash());
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener("hashchange", onChange);
+    return () => window.removeEventListener("hashchange", onChange);
   }, []);
-
-  const navigate = (v: View) => {
-    window.location.hash = v;
-    setView(v);
-  };
-
-  return [view, navigate];
+  return view;
 }

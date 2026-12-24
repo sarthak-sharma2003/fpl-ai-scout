@@ -1,49 +1,53 @@
-import { useMemo } from "react";
-import type { TeamsData } from "../types";
+import type { Team, TeamsData } from "../types";
+
+const ROUNDS = [
+  { key: "r16", label: "Last 16" },
+  { key: "qf", label: "Last 8" },
+  { key: "sf", label: "Last 4" },
+  { key: "final", label: "Final" },
+] as const;
+
+const chance = (v: number | undefined) =>
+  v == null ? "–" : v > 0.995 ? "Yes" : v < 0.005 ? "No" : `${Math.round(v * 100)}%`;
 
 export function TeamsView({ teams }: { teams: TeamsData }) {
-  const sorted = useMemo(() => [...teams.teams].sort((a, b) => b.elo - a.elo), [teams.teams]);
-
+  const last = (t: Team) => t.pAlive?.final ?? 0;
+  const rows = [...teams.teams].sort(
+    (a, b) => Number(a.eliminated) - Number(b.eliminated) || last(b) - last(a) || b.elo - a.elo,
+  );
   return (
     <div>
-      <div className="now-hero">
-        <div>
-          <h1 className="now-hero__title">Teams</h1>
-          <p className="now-hero__sub">{teams.teams.length} clubs, ranked by Elo</p>
-        </div>
-      </div>
-
-      <div className="table-scroll">
-        <table className="teams-table">
-          <caption className="sr-only">Champions League clubs ranked by Elo rating</caption>
-          <thead>
-            <tr>
-              <th scope="col">Rank</th>
-              <th scope="col">Club</th>
-              <th scope="col">Pot</th>
-              <th scope="col">Elo</th>
-              <th scope="col">Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {sorted.map((t, i) => (
-              <tr key={t.id} className={t.eliminated ? "row--eliminated" : undefined}>
-                <td className="num">{i + 1}</td>
-                <td>
-                  <span className="team-name">{t.name}</span>
-                </td>
-                <td>
-                  <span className="pot-badge" title={`Seeding pot ${t.pot}`}>
-                    {t.pot}
-                  </span>
-                </td>
-                <td className="num">{t.elo}</td>
-                <td>{t.eliminated && <span className="eliminated-tag">Eliminated</span>}</td>
-              </tr>
+      <header className="head">
+        <h1>Clubs</h1>
+        <p>
+          How likely each club is to reach each round. A player whose club goes out scores nothing
+          more, so buy from the top.
+        </p>
+      </header>
+      <table className="clubs">
+        <thead>
+          <tr>
+            <th scope="col">Club</th>
+            {ROUNDS.map((r) => (
+              <th key={r.key} scope="col">
+                {r.label}
+              </th>
             ))}
-          </tbody>
-        </table>
-      </div>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((t) => (
+            <tr key={t.id} className={t.eliminated ? "out" : undefined}>
+              <th scope="row">{t.name}</th>
+              {t.eliminated ? (
+                <td colSpan={ROUNDS.length}>Out</td>
+              ) : (
+                ROUNDS.map((r) => <td key={r.key}>{chance(t.pAlive?.[r.key])}</td>)
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }

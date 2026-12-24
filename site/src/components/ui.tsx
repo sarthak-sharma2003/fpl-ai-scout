@@ -2,6 +2,16 @@ import type { ReactNode } from 'react';
 import type { Loadable } from '../lib/useJson';
 import type { AvailabilityFlag, Position } from '../types';
 
+export const CHIP_NAME: Record<string, string> = {
+  wildcard: 'Wildcard',
+  freehit: 'Free Hit',
+  bboost: 'Bench Boost',
+  '3xc': 'Triple Captain',
+};
+
+/** Points with a sign, as every gain on the site is written. */
+export const signed = (v: number) => `${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(1)}`;
+
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
     <div className={`rounded-lg border border-line bg-pitch-850/70 ${className}`}>
@@ -10,34 +20,12 @@ export function Card({ children, className = '' }: { children: ReactNode; classN
   );
 }
 
-/** Section label: mono, tracked-out, with the volt tick. */
-export function Eyebrow({ children, action }: { children: ReactNode; action?: ReactNode }) {
+export function Heading({ children, note }: { children: ReactNode; note?: ReactNode }) {
   return (
-    <div className="mb-3 flex items-center justify-between gap-3">
-      <h2 className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-ink-300">
-        <span aria-hidden className="h-2 w-2 shrink-0 bg-volt" />
-        {children}
-      </h2>
-      {action}
+    <div className="mb-3">
+      <h2 className="font-display text-2xl font-semibold leading-none text-ink-100">{children}</h2>
+      {note && <p className="mt-1.5 max-w-prose text-sm text-ink-500">{note}</p>}
     </div>
-  );
-}
-
-/** Data-state badge: 'live' or 'demo'. */
-export function StateBadge({ state }: { state: string }) {
-  if (state === 'live') {
-    return (
-      <span className="inline-flex items-center gap-1.5 rounded-sm bg-volt/10 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-volt-deep ring-1 ring-volt/40">
-        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-volt" />
-        Live
-      </span>
-    );
-  }
-  return (
-    <span className="inline-flex items-center gap-1.5 rounded-sm bg-ink-100/5 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-ink-500 ring-1 ring-line">
-      <span className="h-1.5 w-1.5 rounded-full bg-ink-500" />
-      Demo data
-    </span>
   );
 }
 
@@ -51,7 +39,7 @@ const POS_CHIP: Record<Position, string> = {
 export function PosBadge({ pos }: { pos: Position }) {
   return (
     <span
-      className={`inline-flex shrink-0 items-center rounded-[3px] px-1 py-px font-mono text-[9px] font-bold tracking-[0.08em] ring-1 ${POS_CHIP[pos]}`}
+      className={`inline-flex w-9 shrink-0 items-center justify-center rounded-[3px] py-px text-[11px] font-semibold ring-1 ${POS_CHIP[pos]}`}
     >
       {pos}
     </span>
@@ -65,14 +53,12 @@ export function FlagMark({ flag }: { flag: AvailabilityFlag }) {
       title={flag.news ?? `Status: ${flag.status}`}
       className="inline-flex items-center gap-0.5 text-armband"
     >
-      <svg viewBox="0 0 24 24" className="h-3 w-3" aria-label="Availability flag">
+      <svg viewBox="0 0 24 24" className="h-3 w-3" aria-label="Injury or suspension news">
         <path fill="currentColor" d="M12 3.2 22.8 21H1.2L12 3.2Z" />
-        <path d="M12 9.6v5" stroke="var(--color-ink-100)" strokeWidth="2" strokeLinecap="round" />
-        <circle cx="12" cy="17.6" r="1.15" fill="var(--color-ink-100)" />
+        <path d="M12 9.6v5" stroke="var(--color-pitch-950)" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="12" cy="17.6" r="1.15" fill="var(--color-pitch-950)" />
       </svg>
-      {flag.chance != null && (
-        <span className="font-mono text-[9px] font-bold">{flag.chance}%</span>
-      )}
+      {flag.chance != null && <span className="text-[11px] font-semibold">{flag.chance}%</span>}
     </span>
   );
 }
@@ -80,8 +66,8 @@ export function FlagMark({ flag }: { flag: AvailabilityFlag }) {
 /** Penalty-taker mark: the little ball. */
 export function PkMark() {
   return (
-    <span title="Penalty taker" className="inline-flex text-ink-300">
-      <svg viewBox="0 0 24 24" className="h-3 w-3" aria-label="Penalty taker">
+    <span title="Takes penalties" className="inline-flex text-ink-300">
+      <svg viewBox="0 0 24 24" className="h-3 w-3" aria-label="Takes penalties">
         <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2" />
         <path fill="currentColor" d="M12 7.6 16.2 10.7 14.6 15.6H9.4L7.8 10.7Z" />
       </svg>
@@ -89,56 +75,35 @@ export function PkMark() {
   );
 }
 
-/** Armband roundel — C solid white (the captain), V outlined (the deputy). */
+/** Armband: C solid (the captain), V outlined (the vice). */
 export function Roundel({ kind }: { kind: 'C' | 'V' }) {
-  return kind === 'C' ? (
-    <span className="grid h-4 w-4 place-items-center rounded-full bg-ink-100 font-mono text-[9px] font-bold text-pitch-950 ring-2 ring-pitch-950/70">
-      C
-    </span>
-  ) : (
-    <span className="grid h-4 w-4 place-items-center rounded-full bg-pitch-950/90 font-mono text-[9px] font-bold text-ink-100 ring-1 ring-ink-100/60">
-      V
+  return (
+    <span
+      title={kind === 'C' ? 'Captain' : 'Vice captain'}
+      className={`grid h-5 w-5 place-items-center rounded-full text-[11px] font-bold ${
+        kind === 'C' ? 'bg-[#f3efe5] text-[#121110]' : 'bg-[#121110] text-[#f3efe5] ring-1 ring-[#f3efe5]/70'
+      }`}
+    >
+      {kind}
     </span>
   );
 }
 
-export function StatTile({ label, value, hint }: { label: string; value: ReactNode; hint?: string }) {
+export function StatTile({ label, value }: { label: string; value: ReactNode }) {
   return (
-    <div className="flex flex-col gap-0.5" title={hint}>
-      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-500">{label}</span>
-      <span className="font-display text-2xl font-semibold leading-none text-ink-100 md:text-[28px]">
-        {value}
-      </span>
+    <div className="flex flex-col gap-1">
+      <span className="text-xs text-ink-500">{label}</span>
+      <span className="font-display text-2xl font-semibold leading-none text-ink-100">{value}</span>
     </div>
   );
 }
 
-/** Empty state as a chalkboard drill: dashed outline, plain talk about what
- * will appear here and when. */
-export function ChalkState({ title, children }: { title: string; children: ReactNode }) {
+/** Nothing to show yet: say what will appear here and when. */
+export function Empty({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="rounded-lg border border-dashed border-line bg-pitch-900/40 px-5 py-6">
-      <p className="mb-2 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-ink-300">
-        {title}
-      </p>
+    <div className="rounded-lg border border-dashed border-line px-5 py-5">
+      <p className="mb-1 font-semibold text-ink-100">{title}</p>
       <div className="max-w-prose text-sm leading-relaxed text-ink-500">{children}</div>
-    </div>
-  );
-}
-
-export function LoadingBlock() {
-  return (
-    <div className="flex items-center justify-center gap-2 py-16 font-mono text-xs uppercase tracking-[0.22em] text-ink-500">
-      <span className="h-2 w-2 animate-pulse bg-volt" />
-      Syncing
-    </div>
-  );
-}
-
-export function ErrorBlock({ message }: { message: string }) {
-  return (
-    <div className="rounded-lg border border-danger/30 bg-danger/10 px-4 py-3 text-sm text-danger">
-      Couldn't load data: {message}
     </div>
   );
 }
@@ -152,7 +117,12 @@ export function DataGate<T>({
   state: Loadable<T>;
   children: (data: T) => ReactNode;
 }) {
-  if (state.status === 'loading') return <LoadingBlock />;
-  if (state.status === 'error') return <ErrorBlock message={state.error} />;
+  if (state.status === 'loading') return <p className="py-16 text-center text-ink-500">Loading…</p>;
+  if (state.status === 'error')
+    return (
+      <div className="rounded-lg border border-danger/30 bg-danger/10 px-4 py-3 text-sm text-danger">
+        This page could not load its data ({state.error}). Reload it in a minute.
+      </div>
+    );
   return <>{children(state.data)}</>;
 }

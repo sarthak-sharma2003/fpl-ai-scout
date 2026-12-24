@@ -1,162 +1,146 @@
 import { useMemo, useState } from "react";
-import type { Player, PlayersData, Position } from "../types";
-import { formatMoney } from "../lib/format";
-import { SortIcon, WarningIcon } from "../components/Icons";
-import { RecoveriesCell, TrustChip, TrustNote } from "../components/PlayerBits";
+import { formatDay, formatMoney } from "../lib/format";
+import type { AllData, Player, Position } from "../types";
 
-type SortKey = "points" | "value" | "owned" | "recoveriesPer90";
-const SORT_LABEL: Record<SortKey, string> = {
-  points: "Points",
-  value: "Value",
-  owned: "Owned",
-  recoveriesPer90: "Rec/90",
-};
-const POSITIONS: Array<Position | "ALL"> = ["ALL", "GK", "DEF", "MID", "FWD"];
+const PAGE = 50;
+const SORTS = [
+  { key: "points", label: "Points" },
+  { key: "value", label: "Price" },
+  { key: "owned", label: "Owned" },
+  { key: "recoveriesPer90", label: "Recoveries" },
+] as const;
+type SortKey = (typeof SORTS)[number]["key"];
+const POSITIONS: (Position | "ALL")[] = ["ALL", "GK", "DEF", "MID", "FWD"];
+/** 3 recoveries are a point, so this many are 2 points before anything else */
+const MANY_RECOVERIES = 6;
 
-export function PlayersView({ players }: { players: PlayersData }) {
+function Details({ p }: { p: Player }) {
+  const facts: [string, string][] = [
+    ["Plays", formatDay(p.day, "long") || "No match"],
+    ["Minutes expected", String(p.minutes)],
+    ["Owned by", `${p.owned.toFixed(0)}%`],
+    ["Points so far", String(p.priorPoints)],
+    ["Ball recoveries a match", p.recoveriesPer90?.toFixed(1) ?? "–"],
+  ];
+  return (
+    <>
+      <dl className="facts">
+        {facts.map(([k, v]) => (
+          <div key={k}>
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+      {!p.minutesTrusted && (
+        <p className="facts__guess">
+          The minutes are a guess, because {p.name} has not played for {p.team} in this competition
+          yet. Not picked as captain.
+        </p>
+      )}
+    </>
+  );
+}
+
+export function PlayersView({ data }: { data: AllData }) {
+  const all = data.players.players;
+  const [query, setQuery] = useState("");
   const [pos, setPos] = useState<Position | "ALL">("ALL");
-  const [sortKey, setSortKey] = useState<SortKey>("points");
-  const [sortDir, setSortDir] = useState<"asc" | "desc">("desc");
-  const [expandedId, setExpandedId] = useState<number | null>(null);
+  const [sort, setSort] = useState<SortKey>("points");
+  const [shown, setShown] = useState(PAGE);
+  const [open, setOpen] = useState<number | null>(null);
 
   const rows = useMemo(() => {
-    const filtered = pos === "ALL" ? players.players : players.players.filter((p) => p.pos === pos);
-    const dir = sortDir === "asc" ? 1 : -1;
-    return [...filtered].sort((a, b) => {
-      const av = a[sortKey] ?? -Infinity;
-      const bv = b[sortKey] ?? -Infinity;
-      return (av - bv) * dir;
-    });
-  }, [players.players, pos, sortKey, sortDir]);
-
-  function toggleSort(key: SortKey) {
-    if (key === sortKey) {
-      setSortDir((d) => (d === "asc" ? "desc" : "asc"));
-    } else {
-      setSortKey(key);
-      setSortDir("desc");
-    }
-  }
+    const q = query.trim().toLowerCase();
+    return all
+      .filter(
+        (p) =>
+          (pos === "ALL" || p.pos === pos) &&
+          (!q || p.name.toLowerCase().includes(q) || p.team.toLowerCase().includes(q)),
+      )
+      .sort((a, b) => (b[sort] ?? -1) - (a[sort] ?? -1));
+  }, [all, query, pos, sort]);
 
   return (
     <div>
-      <div className="now-hero">
-        <div>
-          <h1 className="now-hero__title">Players</h1>
-          <p className="now-hero__sub">Top {players.players.length} by projection · MD{players.matchday}</p>
-        </div>
-      </div>
+      <header className="head">
+        <h1>Players</h1>
+        <p>
+          The points we expect on matchday {data.meta.matchday}. Tap a player for the detail.
+        </p>
+      </header>
 
-      <div className="players-toolbar">
-        <div className="filter-group" role="group" aria-label="Filter by position">
+      <div className="controls">
+        <input
+          type="search"
+          value={query}
+          placeholder="Search a player or club"
+          aria-label="Search a player or club"
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setShown(PAGE);
+          }}
+        />
+        <div className="choice" role="group" aria-label="Position">
           {POSITIONS.map((p) => (
-            <button
-              key={p}
-              type="button"
-              className="filter-btn"
-              aria-pressed={pos === p}
-              onClick={() => setPos(p)}
-            >
-              {p}
+            <button key={p} type="button" aria-pressed={pos === p} onClick={() => setPos(p)}>
+              {p === "ALL" ? "All" : p}
             </button>
           ))}
         </div>
-        <span className="players-count">{rows.length} players</span>
+        <div className="choice" role="group" aria-label="Sort by">
+          {SORTS.map((s) => (
+            <button key={s.key} type="button" aria-pressed={sort === s.key} onClick={() => setSort(s.key)}>
+              {s.label}
+            </button>
+          ))}
+        </div>
       </div>
 
-      <div className="table-scroll">
-        <table className="players-table">
-          <caption className="sr-only">
-            UEFA Champions League Fantasy players, filtered by {pos}, sorted by {SORT_LABEL[sortKey]} {sortDir}ending
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col" className="col-name">
-                Player
-              </th>
-              <th scope="col">Pos</th>
-              {(["value", "points", "owned", "recoveriesPer90"] as SortKey[]).map((key) => (
-                <SortableHeader key={key} label={SORT_LABEL[key]} active={sortKey === key} dir={sortDir} onClick={() => toggleSort(key)} />
-              ))}
-              <th scope="col">Mins</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((p) => (
-              <PlayerTableRow
-                key={p.id}
-                p={p}
-                expanded={expandedId === p.id}
-                onToggle={() => setExpandedId((id) => (id === p.id ? null : p.id))}
-              />
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  );
-}
-
-function SortableHeader({
-  label,
-  active,
-  dir,
-  onClick,
-}: {
-  label: string;
-  active: boolean;
-  dir: "asc" | "desc";
-  onClick: () => void;
-}) {
-  return (
-    <th scope="col" aria-sort={active ? (dir === "asc" ? "ascending" : "descending") : "none"}>
-      <button type="button" onClick={onClick}>
-        {label}
-        <SortIcon dir={active ? dir : "none"} />
-      </button>
-    </th>
-  );
-}
-
-function PlayerTableRow({ p, expanded, onToggle }: { p: Player; expanded: boolean; onToggle: () => void }) {
-  const untrusted = !p.minutesTrusted;
-  return (
-    <>
-      <tr className={untrusted ? "row--untrusted" : undefined}>
-        <td className="col-name">
-          <span className="player-name-cell">
-            {untrusted && (
-              <button
-                type="button"
-                className="name-warn"
-                aria-expanded={expanded}
-                onClick={onToggle}
-                title={p.minutesNote}
-                aria-label={`Guessed minutes for ${p.name} — ${p.minutesNote}`}
-              >
-                <WarningIcon />
-              </button>
-            )}
-            {p.name}
-            <span className="player-team">{p.team}</span>
-          </span>
-        </td>
-        <td>{p.pos}</td>
-        <td className="num">{formatMoney(p.value)}</td>
-        <td className="num">{p.points.toFixed(1)}</td>
-        <td className="num">{p.owned.toFixed(0)}%</td>
-        <td className="num">
-          <RecoveriesCell value={p.recoveriesPer90} />
-        </td>
-        <td>{untrusted ? <TrustChip note={p.minutesNote} onToggle={onToggle} open={expanded} /> : `${p.minutes}'`}</td>
-      </tr>
-      {expanded && untrusted && (
-        <tr className="note-row">
-          <td colSpan={7}>
-            <TrustNote note={p.minutesNote} />
-          </td>
-        </tr>
+      <ul className="rows">
+        <li className="row row--head" aria-hidden="true">
+          <span />
+          <span>Player</span>
+          <span className="row__wide">Recoveries</span>
+          <span className="row__wide">Owned</span>
+          <span>Price</span>
+          <span>Points</span>
+        </li>
+        {rows.slice(0, shown).map((p) => (
+          <li key={p.id}>
+            <button
+              type="button"
+              className="row"
+              aria-expanded={open === p.id}
+              onClick={() => setOpen(open === p.id ? null : p.id)}
+            >
+              <span className={`pos pos--${p.pos}`}>{p.pos}</span>
+              <span className="row__name">
+                <b>{p.name}</b> {p.team}
+              </span>
+              <span className="row__wide">
+                {(p.recoveriesPer90 ?? 0) >= MANY_RECOVERIES ? (
+                  <b>{p.recoveriesPer90!.toFixed(1)}</b>
+                ) : (
+                  (p.recoveriesPer90?.toFixed(1) ?? "–")
+                )}
+              </span>
+              <span className="row__wide">{p.owned.toFixed(0)}%</span>
+              <span>{formatMoney(p.value)}</span>
+              <span className={p.minutesTrusted ? "row__points" : "row__points guess"}>
+                {p.points.toFixed(1)}
+              </span>
+            </button>
+            {open === p.id && <Details p={p} />}
+          </li>
+        ))}
+      </ul>
+      {rows.length === 0 && <p className="empty">No player matches that.</p>}
+      {rows.length > shown && (
+        <button type="button" className="more" onClick={() => setShown(shown + PAGE)}>
+          Show {Math.min(PAGE, rows.length - shown)} more of {rows.length}
+        </button>
       )}
-    </>
+    </div>
   );
 }

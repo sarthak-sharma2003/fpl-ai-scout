@@ -6,8 +6,8 @@ import { bestXI, transferSuggestions } from '../lib/suggest';
 import type { SquadPlayer } from '../lib/suggest';
 import type { Dashboard, PlayerProjection, Position, Projections } from '../types';
 import { PageHeader } from '../components/Layout';
-import { Card, DataGate, Eyebrow, PosBadge, StatTile } from '../components/ui';
-import PitchCard from '../components/PlayerChip';
+import { Card, DataGate, Heading, PosBadge, StatTile, signed } from '../components/ui';
+import Pitch from '../components/Pitch';
 
 const STORAGE_KEY = 'myteam_squad';
 const BUDGET = 100.0;
@@ -74,11 +74,11 @@ function ImportForm({
     e.preventDefault();
     const id = extractTeamId(input);
     if (!id) {
-      setError('Enter a valid team ID or paste your FPL team URL.');
+      setError('That is not a team ID. Copy the number from the address of the team page on the FPL site.');
       return;
     }
     if (!PROXY_URL) {
-      setError('Team import is not deployed yet — use the manual picker instead.');
+      setError('Loading by ID is not available. Pick the players by hand instead.');
       return;
     }
     setBusy(true);
@@ -86,7 +86,7 @@ function ImportForm({
     try {
       const entryRes = await fetch(`${PROXY_URL}/fpl/entry/${id}/`);
       if (!entryRes.ok) {
-        throw new Error(entryRes.status === 404 ? 'No team with that ID.' : `FPL API error (${entryRes.status})`);
+        throw new Error(entryRes.status === 404 ? 'No team with that ID.' : `The FPL site is not answering (${entryRes.status})`);
       }
       const entry = (await entryRes.json()) as FplEntry;
 
@@ -100,8 +100,8 @@ function ImportForm({
       if (!picksRes.ok) {
         throw new Error(
           picksRes.status === 404
-            ? "Couldn't load this team's picks — the team may be private or it's pre-season. Use the manual picker instead."
-            : `FPL API error (${picksRes.status})`,
+            ? 'FPL has no picks for this team yet. Pick the players by hand instead.'
+            : `The FPL site is not answering (${picksRes.status})`,
         );
       }
       let picksData = (await picksRes.json()) as FplPicksResponse;
@@ -115,7 +115,7 @@ function ImportForm({
         .map((pk) => (proj.elements ?? {})[pk.element])
         .filter((c): c is number => c != null);
       if (codes.length !== 15) {
-        throw new Error("Couldn't map this squad onto current player data. Use the manual picker instead.");
+        throw new Error("Some of these players are not in our data. Pick the players by hand instead.");
       }
 
       // entry_history.bank is the bank as of the fetched gw; last_deadline_bank
@@ -134,28 +134,28 @@ function ImportForm({
   return (
     <Card className="p-4 md:p-6">
       <form onSubmit={doImport} className="flex flex-col gap-3">
-        <label className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-500">
-          FPL team ID or URL
+        <label className="text-xs text-ink-500">
+          Team ID, or the address of the team page
         </label>
         <div className="flex flex-wrap gap-2">
           <input
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="e.g. 5874404 or your fantasy.premierleague.com/entry/... link"
+            placeholder="fantasy.premierleague.com/entry/…"
             className="h-9 min-w-[240px] flex-1 rounded-md border border-line bg-pitch-900/70 px-3 text-sm text-ink-100 placeholder:text-ink-500 focus:border-volt/50"
           />
           <button
             type="submit"
             disabled={busy}
-            className="rounded-md bg-volt px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-accent-ink disabled:opacity-40"
+            className="rounded-md bg-volt px-4 py-2 text-xs font-bold text-accent-ink disabled:opacity-40"
           >
-            {busy ? 'Importing…' : 'Import team'}
+            {busy ? 'Loading…' : 'Load team'}
           </button>
         </div>
         {error && <p className="text-sm text-danger">{error}</p>}
         {!PROXY_URL && (
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-500">
-            Import needs the FPL proxy, which isn't deployed on this build yet.
+          <p className="text-xs text-ink-500">
+            Loading by ID is not available right now.
           </p>
         )}
       </form>
@@ -213,12 +213,12 @@ function ManualPicker({ proj, onSaved }: { proj: Projections; onSaved: (s: Saved
           ))}
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-          <StatTile label="Budget remaining" value={`£${remaining.toFixed(1)}m`} />
+          <StatTile label="Money left" value={`£${remaining.toFixed(1)}m`} />
           <button
             type="button"
             disabled={!complete}
             onClick={() => onSaved({ codes, bank: remaining, source: 'manual' })}
-            className="rounded-md bg-volt px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-accent-ink disabled:opacity-40"
+            className="rounded-md bg-volt px-4 py-2 text-xs font-bold text-accent-ink disabled:opacity-40"
           >
             Save squad
           </button>
@@ -249,7 +249,7 @@ function ManualPicker({ proj, onSaved }: { proj: Projections; onSaved: (s: Saved
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search name…"
+          placeholder="Search by name"
           className="h-8 w-44 rounded-md border border-line bg-pitch-900/70 px-2.5 text-sm text-ink-100 placeholder:text-ink-500 focus:border-volt/50"
         />
         <div className="flex overflow-hidden rounded-md border border-line">
@@ -258,7 +258,7 @@ function ManualPicker({ proj, onSaved }: { proj: Projections; onSaved: (s: Saved
               key={p}
               type="button"
               onClick={() => setPos(p)}
-              className={`px-2.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.1em] transition-colors ${
+              className={`px-2.5 py-1.5 text-xs font-bold transition-colors ${
                 pos === p ? 'bg-volt text-accent-ink' : 'bg-pitch-900/60 text-ink-500 hover:text-ink-100'
               }`}
             >
@@ -271,10 +271,10 @@ function ManualPicker({ proj, onSaved }: { proj: Projections; onSaved: (s: Saved
       <Card className="overflow-x-auto">
         <table className="w-full min-w-[560px] text-sm">
           <thead>
-            <tr className="border-b border-line text-left font-mono text-[9px] uppercase tracking-[0.16em] text-ink-500">
+            <tr className="border-b border-line text-left text-xs text-ink-500">
               <th className="py-2.5 pl-3 pr-2 font-bold md:pl-4">Player</th>
               <th className="px-2 py-2.5 text-right font-bold">£</th>
-              <th className="px-2 py-2.5 text-right font-bold">EV</th>
+              <th className="px-2 py-2.5 text-right font-bold">Points</th>
               <th className="py-2.5 pl-2 pr-3" />
             </tr>
           </thead>
@@ -292,21 +292,21 @@ function ManualPicker({ proj, onSaved }: { proj: Projections; onSaved: (s: Saved
                     <div className="flex items-center gap-1.5">
                       <PosBadge pos={p.position} />
                       <span className="font-semibold text-ink-100">{p.name}</span>
-                      <span className="font-mono text-[9px] uppercase text-ink-500">{p.team ?? '—'}</span>
+                      <span className="text-xs text-ink-500">{p.team ?? '–'}</span>
                     </div>
                   </td>
-                  <td className="px-2 py-2 text-right font-mono text-xs text-ink-300 tabular-nums">
+                  <td className="px-2 py-2 text-right text-xs text-ink-300 tabular-nums">
                     {p.price.toFixed(1)}
                   </td>
                   <td className="px-2 py-2 text-right text-[13px] font-bold text-volt-deep tabular-nums">
-                    {p.ev_points.toFixed(2)}
+                    {p.ev_points.toFixed(1)}
                   </td>
                   <td className="py-2 pl-2 pr-3 text-right">
                     <button
                       type="button"
                       onClick={() => toggle(p)}
                       disabled={blocked}
-                      className={`rounded-sm px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.1em] ${
+                      className={`rounded-sm px-2 py-1 text-xs font-bold ${
                         owned ? 'bg-danger/15 text-danger' : 'bg-volt/15 text-volt-deep disabled:opacity-30'
                       }`}
                     >
@@ -348,115 +348,58 @@ function Results({
     [squad, saved.bank, proj.players],
   );
 
-  const rows: SquadPlayer[][] = POSITIONS.map((p) => xi.filter((x) => x.position === p));
-  const badge = (p: SquadPlayer): 'C' | 'V' | undefined =>
-    p.code === captain?.code ? 'C' : p.code === vice?.code ? 'V' : undefined;
-
   return (
     <div className="flex flex-col gap-5">
       <Card className="flex flex-wrap items-center justify-between gap-3 p-4 md:p-6">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-500">
-            {saved.source === 'import' ? (saved.entryName ?? 'Imported team') : 'Your manual squad'}
+          <p className="text-xs text-ink-500">
+            {saved.source === 'import' ? (saved.entryName ?? 'Loaded team') : 'Picked by hand'}
           </p>
           <p className="font-display text-xl font-bold text-ink-100">£{saved.bank.toFixed(1)}m in the bank</p>
         </div>
         <button
           type="button"
           onClick={onReset}
-          className="rounded-md border border-line px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink-300 transition-colors hover:border-volt/40 hover:text-volt-deep"
+          className="rounded-md border border-line px-3 py-1.5 text-xs font-bold text-ink-300 transition-colors hover:border-volt/40 hover:text-volt-deep"
         >
-          Start over
+          Load another team
         </button>
       </Card>
 
-      <div>
-        <Eyebrow
-          action={
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-500">
-              C captain · V vice
-            </span>
-          }
-        >
-          Best XI · {formation}
-        </Eyebrow>
+      <section>
+        <Heading>Best team, {formation}</Heading>
         {xi.length === 0 ? (
-          <p className="text-sm text-ink-500">Not enough players to field a legal XI yet.</p>
+          <p className="text-[15px] text-ink-300">There are not enough players here for a legal team.</p>
         ) : (
-          <div
-            className="relative overflow-hidden rounded-lg ring-1 ring-line"
-            style={{ background: 'linear-gradient(180deg, #132a1c 0%, #0b1d13 100%)' }}
-          >
-            <div className="relative z-10 flex flex-col gap-3.5 px-2 pb-8 pt-6 md:gap-6 md:px-8 md:pb-12 md:pt-8">
-              {rows.map((row, i) => (
-                <div key={i} className="flex justify-center gap-1.5 md:gap-4">
-                  {row.map((p) => (
-                    <div key={p.code} className="w-[19%] min-w-[62px] max-w-[104px]">
-                      <PitchCard player={p} badge={badge(p)} />
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
+          <Pitch
+            rows={POSITIONS.map((p) => xi.filter((x) => x.position === p))}
+            bench={bench}
+            captain={captain?.code}
+            vice={vice?.code}
+          />
         )}
-      </div>
+      </section>
 
-      <div>
-        <Eyebrow>Bench · in substitution order</Eyebrow>
-        {bench.length === 0 ? (
-          <p className="text-sm text-ink-500">No bench data.</p>
-        ) : (
-          <div className="flex gap-2 overflow-x-auto pb-1 md:grid md:grid-cols-4 md:gap-3">
-            {bench.map((b, i) => (
-              <div key={b.code} className="relative w-[112px] shrink-0 pt-1.5 md:w-auto">
-                <span className="absolute -top-0 left-1.5 z-10 grid h-4 w-4 place-items-center rounded-sm bg-pitch-700 font-mono text-[9px] font-bold text-ink-300 ring-1 ring-line">
-                  {i + 1}
-                </span>
-                <PitchCard player={b} />
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-
-      <div>
-        <Eyebrow
-          action={
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-500">
-              gain over next 8 GWs
-            </span>
-          }
-        >
-          Transfer suggestions
-        </Eyebrow>
+      <section>
+        <Heading note="The points each swap adds over the next eight gameweeks.">Best transfers</Heading>
         {transfers.length === 0 ? (
-          <p className="text-sm text-ink-500">No single swap beats holding your squad.</p>
+          <p className="text-[15px] text-ink-300">No single swap beats keeping this team.</p>
         ) : (
-          <Card className="flex flex-col gap-1.5 p-3 md:p-4">
-            {transfers.map((t, i) => (
-              <div
-                key={i}
-                className="flex items-center justify-between gap-2 rounded-md bg-pitch-900/40 px-3 py-2 ring-1 ring-line"
-              >
-                <div className="flex min-w-0 items-center gap-2">
-                  <PosBadge pos={t.out.position} />
-                  <span className="truncate font-mono text-xs text-ink-500 line-through decoration-ink-500/60">
-                    {t.out.name}
-                  </span>
-                  <span aria-hidden className="shrink-0 text-ink-500">
-                    →
-                  </span>
-                  <span className="truncate font-mono text-xs font-bold text-ink-100">{t.in.name}</span>
-                </div>
-                <span className="shrink-0 font-mono text-[11px] font-bold tabular-nums text-volt-deep">
-                  +{t.gain.toFixed(2)}
-                </span>
+          <Card className="divide-y divide-line/60">
+            {transfers.map((t) => (
+              <div key={`${t.out.code}-${t.in.code}`} className="flex items-center gap-3 px-3 py-2.5 md:px-4">
+                <PosBadge pos={t.out.position} />
+                <p className="min-w-0 flex-1 text-[15px]">
+                  <span className="text-ink-500">{t.out.name}</span>
+                  <span className="px-1.5 text-ink-500">→</span>
+                  <span className="font-semibold text-ink-100">{t.in.name}</span>
+                </p>
+                <span className="font-semibold tabular-nums text-ink-100">{signed(t.gain)}</span>
               </div>
             ))}
           </Card>
         )}
-      </div>
+      </section>
     </div>
   );
 }
@@ -480,8 +423,8 @@ export default function MyTeam() {
   return (
     <div>
       <PageHeader
-        title="My Team"
-        subtitle="Import your FPL team by ID, or build one by hand — see your best XI, captain pick, and ranked transfer suggestions."
+        title="Check any team"
+        subtitle="Load a team by its ID, or pick one by hand, to see its best line-up, captain and transfers."
       />
       <DataGate state={combine(proj, dash)}>
         {([p, d]) =>
@@ -492,15 +435,15 @@ export default function MyTeam() {
               <div className="flex items-center gap-1.5 self-start rounded-md bg-pitch-800 p-1 ring-1 ring-line">
                 {(
                   [
-                    { key: 'import' as const, label: 'Import by ID' },
-                    { key: 'manual' as const, label: 'Pick manually' },
+                    { key: 'import' as const, label: 'By team ID' },
+                    { key: 'manual' as const, label: 'By hand' },
                   ]
                 ).map(({ key, label }) => (
                   <button
                     key={key}
                     type="button"
                     onClick={() => setMode(key)}
-                    className={`rounded px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] transition-colors ${
+                    className={`rounded px-3 py-1.5 text-xs font-bold transition-colors ${
                       mode === key ? 'bg-volt/[0.14] text-volt-deep' : 'text-ink-500 hover:text-ink-300'
                     }`}
                   >

@@ -2,17 +2,30 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/fpl-ai-scout/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#121110" />
+    <!-- Night unless the theme button says day. Same key as the FPL site (same
+         origin), so one press changes both. -->
+    <script>
+      (function () {
+        var t;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'dark' && t !== 'light') t = 'dark';
+        document.documentElement.dataset.theme = t;
+        document.querySelector('meta[name=theme-color]').content =
+          t === 'dark' ? '#121110' : '#f4f0e6';
+      })();
+    </script>
     <meta
       name="description"
-      content="UCL Scout — deadline countdown, squad, transfer plan and player edges for UEFA Champions League Fantasy 2026/27."
+      content="Xabi's Long-Xo. The Champions League Fantasy team, transfers and chips to play this matchday."
     />
-    <title>UCL Scout</title>
+    <title>Xabi's Long-Xo: Champions League 26/27</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>

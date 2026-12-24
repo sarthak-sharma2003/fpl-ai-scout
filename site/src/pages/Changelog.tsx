@@ -11,22 +11,22 @@ export default function Changelog() {
   return (
     <div>
       <PageHeader
-        title="What's live"
-        subtitle="Every change that has shipped to this site, newest first. If it isn't on this list, it isn't running."
+        title="What changed"
+        subtitle="Every change to this site, newest first."
       />
       <DataGate state={state}>
         {(meta) => (
           <Card className="divide-y divide-line/60">
-            <p className="px-4 py-3 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-500">
-              Data built {new Date(meta.generated_at).toLocaleString()} · build {meta.commit ?? '—'}
+            <p className="px-4 py-3 text-xs text-ink-500">
+              Data from {new Date(meta.generated_at).toLocaleString()}, version {meta.commit ?? 'unknown'}
             </p>
             {meta.changelog.map((c) => (
               <div key={c.sha} className="flex gap-4 px-4 py-2.5">
-                <span className="w-20 shrink-0 font-mono text-[11px] text-ink-500">
+                <span className="w-20 shrink-0 text-xs text-ink-500">
                   {new Date(c.date).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}
                 </span>
                 <span className="text-sm text-ink-100">{c.subject}</span>
-                <span className="ml-auto shrink-0 font-mono text-[10px] text-ink-500">{c.sha}</span>
+                <span className="ml-auto shrink-0 text-xs text-ink-500">{c.sha}</span>
               </div>
             ))}
           </Card>

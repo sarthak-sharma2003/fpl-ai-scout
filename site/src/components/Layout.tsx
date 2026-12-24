@@ -3,73 +3,17 @@ import { NavLink, Outlet } from 'react-router-dom';
 import { useJson } from '../lib/useJson';
 import type { Meta } from '../types';
 
-const UCL_SCOUT_URL = '/fpl-ai-scout/ucl/';
-
-/** `external` entries leave the SPA entirely, so they render as a plain
- * anchor rather than a NavLink — UCL Scout is a sibling build with its own
- * data contract and deploy, not another route in this app. */
 const NAV = [
-  { to: '/', label: 'Dashboard', end: true },
-  { to: '/my-team', label: 'My Team' },
-  { to: '/players', label: 'Players' },
-  { to: '/fixtures', label: 'Fixtures' },
+  { to: '/', label: 'This week' },
   { to: '/chips', label: 'Chips' },
+  { to: '/fixtures', label: 'Fixtures' },
+  { to: '/players', label: 'Players' },
   { to: '/league', label: 'League' },
-  { to: '/transfers', label: 'Transfers' },
-  { to: UCL_SCOUT_URL, label: 'UCL', external: true },
 ];
 
-function Wordmark() {
-  return (
-    <NavLink to="/" className="block shrink-0 leading-none" aria-label="Xabi's Long-Xo — home">
-      <span className="font-display text-[22px] font-bold uppercase italic leading-none tracking-tight text-ink-100">
-        Xabi's&nbsp;<span className="text-volt-deep">Long-Xo</span>
-      </span>
-      <span className="mt-1 block font-mono text-[8px] uppercase tracking-[0.34em] text-ink-500">
-        FPL 26/27 war room
-      </span>
-    </NavLink>
-  );
-}
-
-function NavItem({ to, label, end, external }: {
-  to: string; label: string; end?: boolean; external?: boolean;
-}) {
-  if (external) {
-    return (
-      <a
-        href={to}
-        className={`${navClass({ isActive: false })} gap-1`}
-        title="UCL Scout — Champions League Fantasy (separate build)"
-      >
-        {label}
-        <span aria-hidden className="text-[8px] leading-none">↗</span>
-        <span className="sr-only">(opens UCL Scout)</span>
-      </a>
-    );
-  }
-  return (
-    <NavLink to={to} end={end} className={navClass}>
-      {label}
-    </NavLink>
-  );
-}
-
-function navClass({ isActive }: { isActive: boolean }) {
-  return `flex items-center whitespace-nowrap border-b-2 px-2.5 pb-2 pt-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] transition-colors md:pb-0 md:pt-0 ${
-    isActive
-      ? 'border-volt text-volt-deep'
-      : 'border-transparent text-ink-500 hover:text-ink-100'
-  }`;
-}
-
-/** Floodlights: day/night stock for the whole war room.
- *
- * index.html resolves `data-theme` before first paint (stored choice, else
- * night), so this only flips it and records a deliberate choice — nothing is
- * written to localStorage until the manager actually presses it, so a first
- * visit is night everywhere. */
-function Floodlights() {
+/** Day or night. index.html sets `data-theme` before the first paint (the
+ * stored choice, else night), so this only flips it and remembers. */
+function ThemeButton() {
   const [theme, setTheme] = useState(
     () => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'),
   );
@@ -82,7 +26,7 @@ function Floodlights() {
     try {
       localStorage.setItem('theme', next);
     } catch {
-      /* private mode — the flip still holds for this session */
+      /* private mode: the flip still holds for this visit */
     }
     setTheme(next);
   }
@@ -91,12 +35,11 @@ function Floodlights() {
     <button
       type="button"
       onClick={flip}
-      title={`Switch to ${next} stock`}
-      className="flex items-center gap-1.5 rounded-sm border border-line px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-ink-500 transition-colors hover:border-volt/50 hover:text-ink-100"
+      aria-label={theme === 'dark' ? 'Switch to day colours' : 'Switch to night colours'}
+      className="grid h-10 w-10 place-items-center rounded-md text-ink-500 transition-colors hover:bg-ink-100/5 hover:text-ink-100"
     >
-      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" aria-hidden>
+      <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden>
         {theme === 'dark' ? (
-          /* moon — offer the night we are already in as the current state */
           <path
             fill="currentColor"
             d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8Z"
@@ -113,107 +56,119 @@ function Floodlights() {
           </>
         )}
       </svg>
-      <span className="hidden sm:inline">{theme === 'dark' ? 'Night' : 'Day'}</span>
-      <span className="sr-only">
-        Current theme: {theme}. Press to switch to {next}.
-      </span>
     </button>
   );
 }
 
-/** "Updated 3h ago · build abc1234 · what's live". Three deploys a day, so data
- * older than 16h means a deploy failed -- say so instead of looking normal. */
-function BuildStamp() {
-  const meta = useJson<Meta>('meta.json');
-  if (meta.status !== 'ready') return <span>updated —</span>;
-  const hours = (Date.now() - new Date(meta.data.generated_at).getTime()) / 36e5;
-  const age = hours < 1 ? 'under an hour ago' : `${Math.round(hours)}h ago`;
-  return (
-    <>
-      <span>model {meta.data.model_version ?? '—'}</span>
-      <span aria-hidden>·</span>
-      <span className={hours > 16 ? 'font-bold text-danger' : undefined}>
-        {hours > 16 ? `stale: last update ${age}` : `updated ${age}`}
-      </span>
-      <span aria-hidden>·</span>
-      <NavLink to="/changelog" className="underline hover:text-ink-100">
-        build {meta.data.commit ?? '—'} · what's live
-      </NavLink>
-    </>
-  );
-}
-
-function Footer() {
-  return (
-    <footer className="border-t border-line px-4 py-4 md:px-8">
-      <p className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-500">
-        <span className="text-ink-300">Xabi's Long-Xo</span>
-        <span aria-hidden>·</span>
-        <BuildStamp />
-        <span aria-hidden>·</span>
-        <span>$0-budget build</span>
-      </p>
-    </footer>
-  );
-}
+/** The site is rebuilt at least three times a day, so data over a day old means
+ * the updates are failing. Say so on every page (scripts/fresh.py emails too). */
+const STALE_HOURS = 24;
 
 export default function Layout() {
+  const meta = useJson<Meta>('meta.json');
+  const built = meta.status === 'ready' ? new Date(meta.data.generated_at) : null;
+  const hours = built ? Math.floor((Date.now() - built.getTime()) / 36e5) : 0;
   return (
-    <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-20 border-b border-line bg-pitch-950/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-stretch justify-between gap-6 px-4 md:px-8">
-          <div className="py-2.5 md:py-3">
-            <Wordmark />
-          </div>
-          <div className="flex min-w-0 items-stretch gap-4">
-            {/* Desktop nav: broadcast-ticker tabs, volt underline on air */}
-            <nav className="hidden min-w-0 items-stretch overflow-x-auto md:flex [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              {NAV.map((item) => (
-                <NavItem key={item.to} {...item} />
-              ))}
-            </nav>
-            <div className="flex shrink-0 items-center py-2.5 md:py-3">
-              <Floodlights />
-            </div>
+    <div className="flex min-h-screen flex-col pb-14 md:pb-0">
+      <header className="border-b border-line">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 md:px-8">
+          <NavLink
+            to="/"
+            className="shrink-0 py-3 font-display text-2xl font-bold italic leading-none text-ink-100"
+          >
+            Xabi's <span className="text-volt-deep">Long-Xo</span>
+          </NavLink>
+          <nav className="hidden items-stretch self-stretch md:flex" aria-label="Pages">
+            {NAV.map(({ to, label }) => (
+              <NavLink
+                key={to}
+                to={to}
+                className={({ isActive }) =>
+                  `flex items-center border-b-2 px-3.5 text-[15px] font-medium transition-colors ${
+                    isActive
+                      ? 'border-volt text-ink-100'
+                      : 'border-transparent text-ink-500 hover:text-ink-100'
+                  }`
+                }
+              >
+                {label}
+              </NavLink>
+            ))}
+          </nav>
+          <div className="flex items-center gap-1">
+            <a
+              href="/fpl-ai-scout/ucl/"
+              className="rounded-md px-2.5 py-2 text-sm font-medium text-ink-300 transition-colors hover:bg-ink-100/5 hover:text-ink-100"
+            >
+              Champions League
+            </a>
+            <ThemeButton />
           </div>
         </div>
-        {/* Mobile nav: scrollable strip under the wordmark */}
-        <nav className="flex overflow-x-auto border-t border-line/60 px-2 md:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {NAV.map((item) => (
-            <NavItem key={item.to} {...item} />
-          ))}
-        </nav>
       </header>
+
+      {hours >= STALE_HOURS && (
+        <p className="bg-danger/15 px-4 py-2.5 text-center text-sm font-medium text-danger">
+          This site has not updated for {hours} hours. Check injuries and deadlines on the FPL site
+          before you follow it.
+        </p>
+      )}
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-8 md:py-8">
         <Outlet />
       </main>
 
-      <Footer />
+      <footer className="border-t border-line text-sm text-ink-500">
+        <p className="mx-auto flex max-w-6xl flex-wrap gap-x-5 gap-y-1 px-4 py-4 md:px-8">
+          {built && (
+            <span>
+              Updated{' '}
+              {built.toLocaleString([], {
+                weekday: 'short',
+                day: 'numeric',
+                month: 'short',
+                hour: 'numeric',
+                minute: '2-digit',
+              })}
+            </span>
+          )}
+          <NavLink to="/my-team" className="underline underline-offset-2 hover:text-ink-100">
+            Check any team
+          </NavLink>
+          <NavLink to="/changelog" className="underline underline-offset-2 hover:text-ink-100">
+            What changed on this site
+          </NavLink>
+        </p>
+      </footer>
+
+      {/* Phone: the five pages under the thumb, always in reach */}
+      <nav
+        aria-label="Pages"
+        className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-line bg-pitch-900 pb-[env(safe-area-inset-bottom)] md:hidden"
+      >
+        {NAV.map(({ to, label }) => (
+          <NavLink
+            key={to}
+            to={to}
+            className={({ isActive }) =>
+              `-mt-px border-t-2 py-4 text-center text-[13px] font-medium leading-none ${
+                isActive ? 'border-volt text-ink-100' : 'border-transparent text-ink-500'
+              }`
+            }
+          >
+            {label}
+          </NavLink>
+        ))}
+      </nav>
     </div>
   );
 }
 
-export function PageHeader({
-  title,
-  subtitle,
-  right,
-}: {
-  title: string;
-  subtitle?: ReactNode;
-  right?: ReactNode;
-}) {
+export function PageHeader({ title, subtitle }: { title: string; subtitle?: ReactNode }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-      <div className="min-w-0">
-        <h1 className="font-display text-[34px] font-bold uppercase leading-none tracking-tight text-ink-100 md:text-[40px]">
-          {title}
-        </h1>
-        {subtitle && (
-          <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-ink-500">{subtitle}</p>
-        )}
-      </div>
-      {right}
+    <div className="mb-6">
+      <h1 className="font-display text-4xl font-bold leading-none text-ink-100 md:text-5xl">{title}</h1>
+      {subtitle && <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink-500">{subtitle}</p>}
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import type { PlayerCard, PlayerProjection, Position } from '../types';
 
 /** A squad member is just a PlayerCard — code/name/team/position/price/ev,
- * the same shape the pitch already renders (PlayerChip.tsx). */
+ * the same shape the pitch already renders (Pitch.tsx). */
 export type SquadPlayer = PlayerCard;
 
 export interface XIResult {

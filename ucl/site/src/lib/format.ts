@@ -1,87 +1,43 @@
-// Date/number formatting helpers. No date library — Intl + Date cover everything here.
+const HOUR = 3_600_000;
 
-export interface CountdownParts {
-  expired: boolean;
-  totalMs: number;
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
+/** "1 day 22 hours", "3 hours 20 minutes", "12 minutes" */
+export function span(ms: number): string {
+  const d = Math.floor(ms / (24 * HOUR));
+  const h = Math.floor((ms % (24 * HOUR)) / HOUR);
+  const m = Math.floor((ms % HOUR) / 60_000);
+  const n = (v: number, unit: string) => (v ? `${v} ${unit}${v === 1 ? "" : "s"}` : "");
+  const parts = d ? [n(d, "day"), n(h, "hour")] : h ? [n(h, "hour"), n(m, "minute")] : [n(m || 1, "minute")];
+  return parts.filter(Boolean).join(" ");
 }
 
-export function countdown(deadlineIso: string, now: Date): CountdownParts {
-  const totalMs = new Date(deadlineIso).getTime() - now.getTime();
-  const expired = totalMs <= 0;
-  const abs = Math.abs(totalMs);
-  const days = Math.floor(abs / 86_400_000);
-  const hours = Math.floor((abs % 86_400_000) / 3_600_000);
-  const minutes = Math.floor((abs % 3_600_000) / 60_000);
-  const seconds = Math.floor((abs % 60_000) / 1000);
-  return { expired, totalMs, days, hours, minutes, seconds };
-}
+/** "Tuesday, 19 Jan, 17:45" in the reader's own time zone and locale */
+export const formatDateTime = (iso: string): string =>
+  new Date(iso).toLocaleString([], {
+    weekday: "long",
+    day: "numeric",
+    month: "short",
+    hour: "numeric",
+    minute: "2-digit",
+  });
 
-export function pad2(n: number): string {
-  return n.toString().padStart(2, "0");
-}
+/** A match day such as "2027-01-19" as "Tue"; a player with no match has none. */
+export const formatDay = (day: string | null, weekday: "short" | "long" = "short"): string =>
+  day ? new Date(`${day}T12:00:00`).toLocaleDateString([], { weekday }) : "";
 
-const DATE_FMT = new Intl.DateTimeFormat(undefined, {
-  weekday: "short",
-  day: "numeric",
-  month: "short",
-});
+export const formatMoney = (v: number): string => `€${v.toFixed(1)}m`;
 
-const DATETIME_FMT = new Intl.DateTimeFormat(undefined, {
-  weekday: "short",
-  day: "numeric",
-  month: "short",
-  hour: "2-digit",
-  minute: "2-digit",
-});
+const ROUND: Record<string, string> = {
+  league: "League phase",
+  playoff: "Play-offs",
+  r16: "Round of 16",
+  qf: "Quarter-finals",
+  sf: "Semi-finals",
+  final: "Final",
+};
 
-const TIME_FMT = new Intl.DateTimeFormat(undefined, {
-  hour: "2-digit",
-  minute: "2-digit",
-});
-
-/** Intl throws on an invalid Date, and one throw blanks the whole page (a
- * held player with no fixture this matchday has no day). Never throw. */
-function safe(fmt: Intl.DateTimeFormat, d: Date, fallback = "—"): string {
-  return Number.isNaN(d.getTime()) ? fallback : fmt.format(d);
-}
-
-export function formatDay(iso: string | null | undefined): string {
-  return iso ? safe(DATE_FMT, new Date(iso + "T00:00:00"), "no fixture") : "no fixture";
-}
-
-export function formatDateTime(iso: string | null | undefined): string {
-  return iso ? safe(DATETIME_FMT, new Date(iso)) : "—";
-}
-
-export function formatTime(iso: string | null | undefined): string {
-  return iso ? safe(TIME_FMT, new Date(iso)) : "—";
-}
-
-/** "3h ago" / "in 2d" — used for the generatedAt staleness readout. */
-export function relativeTo(iso: string, now: Date): string {
-  const ms = now.getTime() - new Date(iso).getTime();
-  const future = ms < 0;
-  const abs = Math.abs(ms);
-  const mins = Math.round(abs / 60_000);
-  const hrs = Math.round(abs / 3_600_000);
-  const days = Math.round(abs / 86_400_000);
-  let label: string;
-  if (mins < 1) label = "just now";
-  else if (mins < 60) label = `${mins}m`;
-  else if (hrs < 48) label = `${hrs}h`;
-  else label = `${days}d`;
-  if (label === "just now") return label;
-  return future ? `in ${label}` : `${label} ago`;
-}
-
-export function hoursSince(iso: string, now: Date): number {
-  return (now.getTime() - new Date(iso).getTime()) / 3_600_000;
-}
-
-export function formatMoney(v: number): string {
-  return `€${v.toFixed(1)}m`;
+/** "League phase", "Play-offs, first leg", "Final" */
+export function roundName(round: string, matchday: number): string {
+  const name = ROUND[round] ?? round;
+  if (round === "league" || round === "final") return name;
+  return `${name}, ${matchday % 2 ? "first" : "second"} leg`;
 }

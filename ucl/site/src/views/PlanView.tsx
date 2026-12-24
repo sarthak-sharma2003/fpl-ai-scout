@@ -1,72 +1,56 @@
+import { roundName } from "../lib/format";
 import type { PlanAction, PlanData } from "../types";
 
-export function PlanView({ plan }: { plan: PlanData }) {
-  return (
-    <div>
-      <div className="now-hero">
-        <div>
-          <h1 className="now-hero__title">Season plan</h1>
-          <p className="now-hero__sub">
-            {plan.seasonOver
-              ? "The season is over."
-              : `MD${plan.matchday}–${plan.lastMatchday} · ${plan.totalProjected.toFixed(1)} pts projected`}
-          </p>
-        </div>
-      </div>
-
-      <h2 className="section-label">Matchday-by-matchday</h2>
-      <div className="plan-list">
-        {plan.actions.map((a) => (
-          <PlanRow key={a.matchday} action={a} />
-        ))}
-      </div>
-    </div>
-  );
+function what(a: PlanAction): string {
+  if (a.chip) return `Play the ${a.chip[0].toUpperCase()}${a.chip.slice(1)}`;
+  if (a.unlimited) return a.buys.length ? `Rebuild, ${a.buys.length} changes` : "No transfers";
+  if (a.buys.length === 0) return "No transfers";
+  return `${a.buys.length} transfer${a.buys.length === 1 ? "" : "s"}`;
 }
 
-function PlanRow({ action }: { action: PlanAction }) {
-  const isTransfer = action.sells.length > 0 || action.buys.length > 0;
-  const rowClass = isTransfer ? "plan-row plan-row--transfer" : "plan-row plan-row--bank";
-  const limitless = action.chip === "limitless";
-  const label = limitless ? "Chip" : action.unlimited ? "Rebuild" : isTransfer ? "Transfer" : "Bank";
+function why(a: PlanAction): string {
+  if (a.chip === "limitless") return "One matchday only, with no budget. Your own squad comes back after it.";
+  if (a.unlimited) return "Every transfer is free before this matchday.";
+  if (a.buys.length === 0) return `${a.freeAvailable} free, saved for later.`;
+  const swaps = a.sells.map((s, i) => `${s.name} → ${a.buys[i]?.name}`).join(", ");
+  return a.hits ? `${swaps}. Costs ${4 * a.hits} points.` : `${swaps}.`;
+}
 
+export function PlanView({ plan }: { plan: PlanData }) {
+  const guess = plan.actions.findIndex((a) => a.generic);
   return (
-    <div className={rowClass}>
-      <span className="plan-row__md">{String(action.matchday).padStart(2, "0")}</span>
-      <div className="plan-row__body">
-        <div className="plan-row__headline">
-          <span className="plan-row__action">{label}</span>
-          {action.chip && <span className="badge badge--recoveries">{action.chip}</span>}
-          {action.generic && <span className="badge badge--day">projected · not drawn yet</span>}
-          {action.hits > 0 && <span className="badge badge--warning">−{action.hits * 4} hit</span>}
-        </div>
-        {isTransfer && action.unlimited ? (
-          <div className="plan-row__meta">
-            {action.buys.length} change{action.buys.length === 1 ? "" : "s"} with unlimited transfers
-          </div>
-        ) : isTransfer ? (
-          <div className="plan-row__transfer-detail">
-            {action.sells.map((s) => (
-              <span key={s.id}>{s.name}</span>
-            ))}
-            <span className="transfer-arrow">&rarr;</span>
-            {action.buys.map((b) => (
-              <span key={b.id}>{b.name}</span>
-            ))}
-          </div>
-        ) : (
-          <div className="plan-row__meta">
-            {limitless
-              ? "This matchday only, then your own squad comes back"
-              : `${action.freeAvailable} free transfer${action.freeAvailable === 1 ? "" : "s"} available`}
-          </div>
-        )}
-        <div className="plan-row__meta">Captain: {action.captain?.name ?? "—"}</div>
-      </div>
-      <div className="plan-row__stats">
-        <div className="plan-row__projected">{action.projected.toFixed(1)}</div>
-        {action.hits > 0 && <div className="plan-row__hits">{action.hits} hit{action.hits === 1 ? "" : "s"}</div>}
-      </div>
+    <div>
+      <header className="head">
+        <h1>Plan</h1>
+        <p>
+          {plan.seasonOver
+            ? "The season is over."
+            : "What to do on each matchday to the final, made again on every update."}
+        </p>
+      </header>
+      <ol className="plan">
+        {plan.actions.map((a, i) => (
+          <li key={a.matchday} className={a.generic ? "plan__item plan__item--guess" : "plan__item"}>
+            {i === guess && (
+              <p className="plan__divider">
+                From here on the matches are not drawn, so this is a guess. Do not act on it.
+              </p>
+            )}
+            <div className="plan__md">
+              <b>{a.matchday}</b>
+              <span>{roundName(a.round, a.matchday)}</span>
+            </div>
+            <div className="plan__do">
+              <p className="plan__what">{what(a)}</p>
+              <p>{why(a)}</p>
+              {a.captain && <p>Captain {a.captain.name}</p>}
+            </div>
+            <div className="plan__points">
+              <b>{a.projected.toFixed(0)}</b> points
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }

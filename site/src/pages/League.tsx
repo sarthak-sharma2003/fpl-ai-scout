@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useJson } from '../lib/useJson';
 import type { LeagueEntry, LeagueResponse, OwnershipRow, Position, SquadPlayer } from '../types';
 import { PageHeader } from '../components/Layout';
-import { Card, ChalkState, DataGate, Eyebrow, PosBadge, Roundel } from '../components/ui';
+import { Card, DataGate, Empty, Heading, PosBadge, Roundel } from '../components/ui';
 
 const POS_TEXT: Record<Position, string> = {
   GKP: 'text-gkp',
@@ -20,12 +20,10 @@ const CHIP_ABBR: Record<string, string> = {
   bench_boost: 'BB',
 };
 
-const N_RIVALS = 7;
-
 function Movement({ rank, last }: { rank: number; last: number }) {
-  if (rank < last) return <span className="font-mono text-[10px] text-volt-deep">▲{last - rank}</span>;
-  if (rank > last) return <span className="font-mono text-[10px] text-danger">▼{rank - last}</span>;
-  return <span className="font-mono text-[10px] text-ink-500">—</span>;
+  if (rank < last) return <span className="text-xs text-volt-deep">▲{last - rank}</span>;
+  if (rank > last) return <span className="text-xs text-danger">▼{rank - last}</span>;
+  return <span className="text-xs text-ink-500">–</span>;
 }
 
 function SquadGroup({ pos, players }: { pos: Position; players: SquadPlayer[] }) {
@@ -33,7 +31,7 @@ function SquadGroup({ pos, players }: { pos: Position; players: SquadPlayer[] })
   const sorted = [...players].sort((a, b) => b.multiplier - a.multiplier || (b.ev ?? 0) - (a.ev ?? 0));
   return (
     <div>
-      <p className={`mb-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.2em] ${POS_TEXT[pos]}`}>
+      <p className={`mb-1.5 text-xs font-bold ${POS_TEXT[pos]}`}>
         {pos}
       </p>
       <ul className="flex flex-col gap-1">
@@ -48,11 +46,11 @@ function SquadGroup({ pos, players }: { pos: Position; players: SquadPlayer[] })
               <span className="truncate font-medium text-ink-100">{p.name}</span>
               {p.is_captain && <Roundel kind="C" />}
               {p.multiplier === 0 && (
-                <span className="font-mono text-[8px] uppercase text-ink-500">bench</span>
+                <span className="text-xs text-ink-500">bench</span>
               )}
             </span>
-            <span className="font-mono text-[11px] text-ink-300 tabular-nums">
-              {p.ev != null ? p.ev.toFixed(1) : '—'}
+            <span className="text-xs text-ink-300 tabular-nums">
+              {p.ev != null ? p.ev.toFixed(1) : '–'}
             </span>
           </li>
         ))}
@@ -84,38 +82,38 @@ function StandingsTable({ data }: { data: LeagueResponse }) {
               <Movement rank={e.rank} last={e.last_rank} />
             </div>
           </td>
-          <td className="min-w-[150px] px-2 py-2.5">
+          <td className="px-2 py-2.5">
             <p className="flex items-center gap-1.5 font-semibold leading-tight text-ink-100">
               {e.entry_name}
               {e.is_us && (
-                <span className="rounded-sm bg-volt/15 px-1 py-px font-mono text-[8px] font-bold uppercase tracking-[0.12em] text-volt-deep">
-                  us
+                <span className="rounded-sm bg-volt/15 px-1 py-px text-xs font-bold text-volt-deep">
+                  you
                 </span>
               )}
             </p>
-            <p className="font-mono text-[9px] uppercase tracking-wide text-ink-500">
+            <p className="text-xs text-ink-500">
               {e.player_name}
             </p>
           </td>
           <td className="px-2 py-2.5 text-right font-display text-lg font-bold text-ink-100 tabular-nums">
             {e.total}
           </td>
-          <td className="px-2 py-2.5 text-right font-mono text-xs text-ink-300 tabular-nums">
+          <td className="hidden px-2 py-2.5 text-right text-ink-300 tabular-nums sm:table-cell">
             {e.event_total}
           </td>
-          <td className="hidden px-2 py-2.5 text-right font-mono text-xs text-ink-300 tabular-nums sm:table-cell">
-            {e.team_value != null ? e.team_value.toFixed(1) : '—'}
-            <span className="text-ink-500"> / {e.bank != null ? e.bank.toFixed(1) : '—'}</span>
+          <td className="hidden px-2 py-2.5 text-right text-xs text-ink-300 tabular-nums sm:table-cell">
+            {e.team_value != null ? e.team_value.toFixed(1) : '–'}
+            <span className="text-ink-500"> / {e.bank != null ? e.bank.toFixed(1) : '–'}</span>
           </td>
           <td className="hidden px-2 py-2.5 md:table-cell">
             <div className="flex flex-wrap gap-1">
               {e.chips_used.length === 0 ? (
-                <span className="font-mono text-[10px] text-ink-500">—</span>
+                <span className="text-xs text-ink-500">–</span>
               ) : (
                 e.chips_used.map((c, i) => (
                   <span
                     key={i}
-                    className="rounded-sm bg-ink-100/5 px-1.5 py-px font-mono text-[9px] font-bold uppercase text-ink-300 ring-1 ring-line"
+                    className="rounded-sm bg-ink-100/5 px-1.5 py-px text-xs font-bold text-ink-300 ring-1 ring-line"
                   >
                     {CHIP_ABBR[c.chip] ?? c.chip}
                     {c.gw}
@@ -126,21 +124,21 @@ function StandingsTable({ data }: { data: LeagueResponse }) {
           </td>
           <td className="px-2 py-2.5">
             <div className="flex items-center gap-2">
-              <div className="h-[5px] w-20 rounded-full bg-ink-100/[0.06] md:w-28">
+              <div className="hidden h-[5px] w-28 rounded-full bg-ink-100/[0.06] md:block">
                 <div
                   className={`h-full rounded-full ${e.is_us ? 'bg-volt' : 'bg-ink-500/60'}`}
                   style={{ width: `${((e.projected_next_ev ?? 0) / evMax) * 100}%` }}
                 />
               </div>
-              <span className="font-mono text-[11px] font-bold text-ink-100 tabular-nums">
-                {e.projected_next_ev != null ? e.projected_next_ev.toFixed(1) : '—'}
+              <span className="text-xs font-bold text-ink-100 tabular-nums">
+                {e.projected_next_ev != null ? e.projected_next_ev.toFixed(1) : '–'}
               </span>
             </div>
           </td>
           <td className="py-2.5 pl-1 pr-3 text-right">
             <span
               aria-hidden
-              className={`inline-block text-[10px] text-ink-500 transition-transform ${isOpen ? 'rotate-90' : ''}`}
+              className={`inline-block text-xs text-ink-500 transition-transform ${isOpen ? 'rotate-90' : ''}`}
             >
               ▸
             </span>
@@ -159,8 +157,8 @@ function StandingsTable({ data }: { data: LeagueResponse }) {
                 ))}
               </div>
               {e.captain && (
-                <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-500">
-                  Armband on {e.captain.name} · squad EV {e.projected_next_ev?.toFixed(1) ?? '—'}
+                <p className="mt-3 text-xs text-ink-500">
+                  Captain {e.captain.name}. {e.projected_next_ev?.toFixed(1) ?? '–'} points expected.
                 </p>
               )}
             </td>
@@ -173,25 +171,25 @@ function StandingsTable({ data }: { data: LeagueResponse }) {
   return (
     <div>
       <Card className="overflow-x-auto">
-        <table className="w-full min-w-[640px] text-sm">
+        <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-line text-left font-mono text-[9px] uppercase tracking-[0.16em] text-ink-500">
-              <th className="py-2.5 pl-3 pr-2 font-bold md:pl-4">Rk</th>
-              <th className="px-2 py-2.5 font-bold">Entry</th>
+            <tr className="border-b border-line text-left text-xs text-ink-500">
+              <th className="py-2.5 pl-3 pr-2 font-bold md:pl-4">Rank</th>
+              <th className="px-2 py-2.5 font-bold">Team</th>
               <th className="px-2 py-2.5 text-right font-bold">Total</th>
-              <th className="px-2 py-2.5 text-right font-bold">GW</th>
-              <th className="hidden px-2 py-2.5 text-right font-bold sm:table-cell">TV / bank</th>
+              <th className="hidden px-2 py-2.5 text-right font-bold sm:table-cell">GW</th>
+              <th className="hidden px-2 py-2.5 text-right font-bold sm:table-cell">Value / bank</th>
               <th className="hidden px-2 py-2.5 font-bold md:table-cell">Chips</th>
-              <th className="px-2 py-2.5 font-bold">Next-GW EV *</th>
+              <th className="px-2 py-2.5 font-bold">Expected next</th>
               <th className="py-2.5 pl-1 pr-3" />
             </tr>
           </thead>
           {standings.map(row)}
         </table>
       </Card>
-      <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.14em] text-ink-500">
-        * approximation: their last synced squad (GW{data.picks_gw ?? '?'}) scored by our model's
-        GW{data.projection_gw ?? '?'} EV
+      <p className="mt-2 text-xs text-ink-500">
+        Expected next is our forecast for GW{data.projection_gw ?? '?'} with the teams they had in GW
+        {data.picks_gw ?? '?'}. Tap a team to see its players.
       </p>
     </div>
   );
@@ -199,7 +197,7 @@ function StandingsTable({ data }: { data: LeagueResponse }) {
 
 function Dots({ n, max }: { n: number; max: number }) {
   return (
-    <span className="flex items-center gap-[3px]">
+    <span className="hidden items-center gap-[3px] sm:flex">
       {Array.from({ length: max }, (_, i) => (
         <span
           key={i}
@@ -210,14 +208,13 @@ function Dots({ n, max }: { n: number; max: number }) {
   );
 }
 
-function Coverage({ rows }: { rows: OwnershipRow[] }) {
+function Coverage({ rows, rivals }: { rows: OwnershipRow[]; rivals: number }) {
   const sorted = [...rows].sort((a, b) => b.n_owned - a.n_owned || (b.ev ?? 0) - (a.ev ?? 0));
   return (
     <Card className="flex min-h-0 flex-col p-4">
-      <Eyebrow>Coverage — who the rivals hold</Eyebrow>
+      <Heading>Who your rivals own</Heading>
       <p className="mb-3 text-xs leading-relaxed text-ink-500">
-        Every player in a rival squad, by how many of the {N_RIVALS} rivals own them. The armband
-        count says who needs covering.
+        How many of the {rivals} rivals own each player, and how many made them captain (C).
       </p>
       <ul className="flex max-h-[430px] flex-col gap-1 overflow-y-auto pr-1">
         {sorted.map((r) => (
@@ -225,10 +222,10 @@ function Coverage({ rows }: { rows: OwnershipRow[] }) {
             <span className="flex min-w-0 items-center gap-1.5">
               <PosBadge pos={r.position} />
               <span className="truncate font-medium text-ink-100">{r.name}</span>
-              <span className="font-mono text-[9px] uppercase text-ink-500">{r.team}</span>
+              <span className="text-xs text-ink-500">{r.team}</span>
               {r.we_own && (
-                <span title="In our squad" className="font-mono text-[9px] font-bold text-volt-deep">
-                  ✓ ours
+                <span title="In your squad" className="text-xs font-bold text-volt-deep">
+                  yours
                 </span>
               )}
             </span>
@@ -236,14 +233,14 @@ function Coverage({ rows }: { rows: OwnershipRow[] }) {
               {r.n_captained > 0 && (
                 <span
                   title={`Captained by ${r.n_captained} rival${r.n_captained > 1 ? 's' : ''}`}
-                  className="rounded-sm bg-armband/10 px-1 py-px font-mono text-[9px] font-bold text-armband"
+                  className="rounded-sm bg-armband/10 px-1 py-px text-xs font-bold text-armband"
                 >
                   C×{r.n_captained}
                 </span>
               )}
-              <Dots n={r.n_owned} max={N_RIVALS} />
-              <span className="w-6 text-right font-mono text-[10px] text-ink-300 tabular-nums">
-                {r.n_owned}/{N_RIVALS}
+              <Dots n={r.n_owned} max={rivals} />
+              <span className="w-6 text-right text-xs text-ink-300 tabular-nums">
+                {r.n_owned}/{rivals}
               </span>
             </span>
           </li>
@@ -258,11 +255,11 @@ function Differentials({ data }: { data: NonNullable<LeagueResponse['differentia
   const threats = [...data.threats].sort((a, b) => (b.ev ?? 0) - (a.ev ?? 0));
   return (
     <Card className="p-4">
-      <Eyebrow>Differentials</Eyebrow>
+      <Heading>Where you differ</Heading>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <p className="mb-2 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-volt-deep">
-            Our edges · ≤1 rival owns
+          <p className="mb-2 text-xs font-bold text-volt-deep">
+            Yours, and few rivals own them
           </p>
           <ul className="flex flex-col gap-1.5">
             {edges.map((p) => (
@@ -273,21 +270,23 @@ function Differentials({ data }: { data: NonNullable<LeagueResponse['differentia
                 <span className="flex min-w-0 items-center gap-1.5 text-xs">
                   <PosBadge pos={p.position} />
                   <span className="truncate font-medium text-ink-100">{p.name}</span>
-                  <span className="font-mono text-[9px] uppercase text-ink-500">{p.team}</span>
+                  <span className="text-xs text-ink-500">{p.team}</span>
                 </span>
                 <span className="flex shrink-0 items-baseline gap-2">
                   <span className="font-display text-base font-bold leading-none text-volt-deep tabular-nums">
-                    {p.ev != null ? p.ev.toFixed(2) : '—'}
+                    {p.ev != null ? p.ev.toFixed(1) : '–'}
                   </span>
-                  <span className="font-mono text-[9px] text-ink-500">×{p.n_owned}</span>
+                  <span className="w-14 text-right text-xs text-ink-500">
+                    {p.n_owned} rival{p.n_owned === 1 ? '' : 's'}
+                  </span>
                 </span>
               </li>
             ))}
           </ul>
         </div>
         <div>
-          <p className="mb-2 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-danger">
-            Threats · ≥2 rivals own, we don't
+          <p className="mb-2 text-xs font-bold text-danger">
+            Rivals own them, you do not
           </p>
           <ul className="flex flex-col gap-1.5">
             {threats.map((p) => (
@@ -298,15 +297,15 @@ function Differentials({ data }: { data: NonNullable<LeagueResponse['differentia
                 <span className="flex min-w-0 items-center gap-1.5 text-xs">
                   <PosBadge pos={p.position} />
                   <span className="truncate font-medium text-ink-100">{p.name}</span>
-                  <span className="font-mono text-[9px] uppercase text-ink-500">{p.team}</span>
+                  <span className="text-xs text-ink-500">{p.team}</span>
                 </span>
                 <span className="flex shrink-0 items-baseline gap-2">
                   <span className="font-display text-base font-bold leading-none text-ink-100 tabular-nums">
-                    {p.ev != null ? p.ev.toFixed(2) : '—'}
+                    {p.ev != null ? p.ev.toFixed(1) : '–'}
                   </span>
-                  <span className="font-mono text-[9px] text-danger">×{p.n_owned} rivals</span>
+                  <span className="text-xs text-danger">{p.n_owned} rivals</span>
                   {p.n_captained > 0 && (
-                    <span className="font-mono text-[9px] font-bold text-armband">C×{p.n_captained}</span>
+                    <span className="text-xs font-bold text-armband">C×{p.n_captained}</span>
                   )}
                 </span>
               </li>
@@ -315,8 +314,7 @@ function Differentials({ data }: { data: NonNullable<LeagueResponse['differentia
         </div>
       </div>
       <p className="mt-3 border-t border-line/60 pt-2.5 text-xs text-ink-500">
-        Playbook: in an 8-manager league raw points beat differentials — this intel is for captaincy
-        cover and blocking buys, not for avoiding good players.
+        Pick the best players first. Use this to choose between two that are close.
       </p>
     </Card>
   );
@@ -329,7 +327,7 @@ export default function League() {
     <div>
       <PageHeader
         title="League"
-        subtitle="The 8-manager battleground — synced standings, every rival squad scored by our model, and where the coverage gaps are."
+        subtitle="Where everyone stands, who they own, and who we expect to score next."
       />
       <DataGate state={state}>
         {(l) =>
@@ -337,11 +335,11 @@ export default function League() {
             <div className="flex flex-col gap-5">
               {l.league && (
                 <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                  <span className="font-display text-2xl font-bold uppercase leading-none text-ink-100">
+                  <span className="font-display text-2xl font-bold leading-none text-ink-100">
                     {l.league.name}
                   </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-500">
-                    synced {new Date(l.league.fetched_at).toLocaleString([], {
+                  <span className="text-xs text-ink-500">
+                    from {new Date(l.league.fetched_at).toLocaleString([], {
                       day: 'numeric',
                       month: 'short',
                       hour: '2-digit',
@@ -351,22 +349,15 @@ export default function League() {
                 </div>
               )}
               <StandingsTable data={l} />
-              <div className="grid gap-5 lg:grid-cols-2">
-                {l.ownership && <Coverage rows={l.ownership} />}
+              <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+                {l.ownership && (
+                  <Coverage rows={l.ownership} rivals={(l.standings ?? []).filter((e) => !e.is_us).length} />
+                )}
                 {l.differentials && <Differentials data={l.differentials} />}
               </div>
             </div>
           ) : (
-            <ChalkState title="No mini-league synced">
-              <p>{l.note}</p>
-              <p className="mt-3">Once synced, this page becomes the war room:</p>
-              <ul className="mt-1.5 list-inside list-disc space-y-1">
-                <li>standings with movement, chips burned, and every rival squad expandable</li>
-                <li>each rival's next-GW EV under our model — the honest gap to the field</li>
-                <li>coverage: who the 7 rivals hold and captain, player by player</li>
-                <li>differentials: our edges vs the threats we don't own</li>
-              </ul>
-            </ChalkState>
+            <Empty title="No league loaded">{l.note}</Empty>
           )
         }
       </DataGate>

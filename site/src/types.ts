@@ -26,12 +26,13 @@ export interface PlayerCard {
 export interface Dashboard {
   gw: number;
   season: string;
-  is_live: boolean;
-  /** 'live' | 'demo' */
-  state: string;
+  /** 'over' once the season's last deadline has passed */
+  state: 'live' | 'over';
   deadline: string | null;
   generated_at?: string | null;
   our_points: number | null;
+  /** transfers beyond the free ones, 4 points each */
+  hits?: number;
   insight: {
     text: string;
     transfer_summary: string | null;
@@ -48,20 +49,12 @@ export interface Dashboard {
   };
 }
 
-export interface TransferMove {
-  out: PlayerCard;
-  in: PlayerCard;
-  compare: { position: string; out_ev: number | null; in_ev: number | null };
-  net_ev: number;
-}
-
 export interface Transfers {
   gw: number;
   bank: number | null;
   free_transfers: number | null;
   chip_advice: { chip: string; gw: number; ev: number | null } | null;
-  moves: TransferMove[];
-  alternatives: TransferMove[];
+  moves: { out: PlayerCard; in: PlayerCard }[];
   squad_source?: 'synced' | 'recommended';
 }
 
@@ -77,8 +70,7 @@ export interface FixtureTick {
 export interface FixturesResponse {
   reference_gw: number;
   horizon: number;
-  is_live: boolean;
-  state?: string;
+  state?: 'live' | 'over';
   note: string | null;
   teams: {
     code: number;
@@ -127,14 +119,6 @@ export interface Projections {
 
 // ——— chips.json ———
 
-/** bboost weeks carry bench_ev; 3xc weeks carry name/extra_ev/q90. */
-export interface ChipThisWeek {
-  bench_ev?: number;
-  name?: string;
-  extra_ev?: number;
-  q90?: number;
-}
-
 export interface ChipInfo {
   chip: string;
   chip_id: number;
@@ -142,8 +126,9 @@ export interface ChipInfo {
   stop_gw: number;
   available: boolean;
   used_gw: number | null;
+  /** the verdict in plain words (publish.chip_line), the same as the email's */
+  say?: string;
   active_now: boolean;
-  this_week: ChipThisWeek | null;
   guidance: string;
   /** tentative week from the one-chip-a-week plan over the projected weeks */
   planned_gw?: number | null;
