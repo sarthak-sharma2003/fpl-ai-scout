@@ -86,7 +86,15 @@ export function Pitch({
         {picks.some((p) => !p.minutesTrusted) && " Amber means the minutes are a guess."} Tap a
         player for recent matches.
       </p>
-      {open && <PlayerDialog p={open} clubs={clubs} onClose={() => setOpen(null)} />}
+      {open && (
+        <PlayerDialog
+          key={open.id}
+          p={open}
+          clubs={clubs}
+          // the browser reports a close late, maybe after the next player's tap
+          onClose={() => setOpen((now) => (now === open ? null : now))}
+        />
+      )}
     </div>
   );
 }
