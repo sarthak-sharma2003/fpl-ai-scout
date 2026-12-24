@@ -29,7 +29,7 @@ from fplscout.backtest import simulator as sim
 from fplscout.backtest.strategies import load_history, make_rules
 from fplscout.models import dataset, minutes, points
 
-SEASONS = ["2021-22", "2022-23", "2023-24", "2024-25", "2025-26"]
+SEASONS = ["2021-22", "2022-23", "2023-24", "2024-25", "2025-26", "2026-27"]
 
 
 def _apply_prep(prep_over: dict, defaults: tuple) -> None:
