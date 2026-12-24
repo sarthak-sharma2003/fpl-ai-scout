@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-24T07:24:14.703166+00:00",
+ "generatedAt": "2026-12-24T10:10:07.620599+00:00",
  "season": "2026-27",
  "tour": 90,
  "matchday": 7,
@@ -16,8 +16,9 @@
  ],
  "subsAllowed": 2,
  "checklist": [
-  "MD7 spans 2 days (2027-01-19, 2027-01-20) \u2014 up to 2 manual subs allowed.",
+  "WARNING: wait for the last 12 hours before the deadline to make your moves. The predicted line-ups are only reliable by then, and this advice changes with them.",
   "Captain K. Mbapp\u00e9 (Tue). If he scores 6 or fewer, switch the armband to Vitinha before Wed's kick-offs \u2014 the switch is one-way.",
+  "MD7 spans 2 days (2027-01-19, 2027-01-20) \u2014 up to 2 manual subs allowed.",
   "After day 1, reassess: move the armband to an unstarted player if your captain blanked. Top-5000 do this 44.6% of the time; average 6.1%.",
   "Sub out anyone who did not play, before the next day kicks off.",
   "WARNING: any manual change \u2014 a sub, a captain switch, even reordering the bench \u2014 disables auto-subs for this whole matchday, and reverting does not restore them."
