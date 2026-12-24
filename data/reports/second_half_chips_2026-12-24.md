@@ -65,3 +65,17 @@ matter. Four seasons are too few to tell.
 - The Free Hit does not crowd out the other chips. In its week a Triple Captain would score 6.5 less than in its own live week (error 2.4), and a Bench Boost 2.6 less (error 2.6).
 - 2023-24 is the one season where the live planner gained almost nothing. Its GW20 Wildcard cost 18 points there.
 - Not tested: whether a full Free Hit rebuild beats two or three swaps. It was +0.5 a week, error 1.0, in the earlier test.
+
+## Fresh baseline
+
+The live app replayed again after the team goals fix, all chips, four seeds and five squads. Runs 51536206636 and 51536210692.
+
+| Points a week | 2022-23 | 2023-24 | 2024-25 | 2025-26 | Mean |
+|---|---|---|---|---|---|
+| Over the average manager, new fit | +1.6 | +7.8 | +13.3 | +4.7 | +6.9 |
+| Over the average manager, old fit | +2.7 | +6.6 | +11.2 | +6.8 | +6.8 |
+| Change | -1.1 | +1.3 | +2.1 | -2.1 | 0.0 |
+
+The fix changes forecasts by almost nothing, so this shows the noise of the replay. The five squads move together and
+the seeds do not. One seed moves a season by about 1.5 a week. With four seeds a side, a season is good to about 1.1
+and the four-season mean to about 0.5. A single season being ahead says little.
