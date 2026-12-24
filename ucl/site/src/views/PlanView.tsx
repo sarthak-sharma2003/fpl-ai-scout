@@ -12,17 +12,6 @@ export function PlanView({ plan }: { plan: PlanData }) {
         </div>
       </div>
 
-      {plan.limitless && (
-        <div className="limitless-banner">
-          <div>
-            <div className="limitless-banner__title">Play Limitless at MD{plan.limitless.matchday}</div>
-            <div className="limitless-banner__detail">
-              Projected gain: +{plan.limitless.gain.toFixed(1)} pts over your best XI
-            </div>
-          </div>
-        </div>
-      )}
-
       <h2 className="section-label">Matchday-by-matchday</h2>
       <div className="plan-list">
         {plan.actions.map((a) => (

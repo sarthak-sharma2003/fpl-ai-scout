@@ -195,33 +195,27 @@ function MovesCard({
 }
 
 const CHIP_NAME: Record<string, string> = { wildcard: "Wildcard", limitless: "Limitless" };
-const CHIP_BASIS: Record<string, string> = {
-  wildcard: "over spending free transfers",
-  limitless: "over your best XI",
-};
 
 function chipLine(key: string, c: ChipCheck): string {
   const name = CHIP_NAME[key] ?? key;
-  const basis = CHIP_BASIS[key] ?? "";
-  const gain = c.gain != null ? `+${c.gain.toFixed(1)} pts ${basis}` : "";
+  // even a small edge is worth taking: a chip is worth nothing once transfers are free
+  const gain = c.gain ? ` (+${c.gain.toFixed(1)} pts over not using it)` : ", before it goes to waste";
   if (c.advice === "used") return `${name}: already used.`;
-  if (c.advice === "play") return `${name}: PLAY IT THIS MATCHDAY${gain ? ` (${gain})` : ""}.`;
-  if (c.advice === "planned") return `${name}: hold for now. Planned for MD${c.matchday}${gain ? ` (${gain})` : ""}.`;
-  if (c.reason) return `${name}: hold (${c.reason}).`;
-  if (c.matchday == null || !c.gain) return `${name}: hold. No matchday gains anything ${basis} (bar to play: +${c.bar}).`;
-  return `${name}: hold. Best use MD${c.matchday}: ${gain} (bar to play: +${c.bar}).`;
+  if (c.advice === "play") return `${name}: PLAY IT THIS MATCHDAY${gain}.`;
+  if (c.advice === "planned") return `${name}: play it at MD${c.matchday}${gain}.`;
+  return `${name}: hold${c.reason ? `, ${c.reason}` : ""}.`;
 }
 
 /** Chips are checked on every run; the card says so even when the answer is "hold". */
 function ChipsCard({ chips }: { chips: Record<string, ChipCheck> }) {
   const keys = ["wildcard", "limitless"].filter((k) => chips[k]);
   if (keys.length === 0) return null;
-  const play = keys.some((k) => chips[k].advice === "play");
+  const has = (advice: ChipCheck["advice"]) => keys.some((k) => chips[k].advice === advice);
   return (
     <section className="plan-row" aria-label="Chips, checked this run">
       <div className="plan-row__body">
         <div className="plan-row__headline">
-          <span className="plan-row__action">{play ? "Play a chip" : "Chips: checked, hold"}</span>
+          <span className="plan-row__action">{has("play") ? "Play a chip" : has("planned") ? "Chips: planned" : "Chips: hold"}</span>
         </div>
         <ul className="plan-row__transfer-detail">
           {keys.map((k) => (

@@ -163,9 +163,14 @@ few seconds.
 
 **Tested 2026-12-24** (`data/reports/ucl_chips_2026-12-24.md`). Both chips are
 worth almost nothing after MD8, because two free rebuilds and 3-5 free transfers
-a round leave them little to fix. Bars below 10 failed on 2024-25 and 2025-26, so
-`plan.CHIP_BAR` stays at 10 for both. No Limitless gain reached it in 260
-replayed matchdays (highest 6.0). Retest with 2026-27 as a third season.
+a round leave them little to fix.
+
+**Bar removed the same day.** A bar of 10 meant Limitless would never be played,
+and a chip nobody plays is worth nothing. `plan_horizon` now picks the matchday
+for both chips together with the transfers, before the next free rebuild. It
+also stopped charging a point for free transfers that expire. Early in a season
+(MD2-5) this solve is slow and may stop at its time limit with a good plan
+rather than the best one. Retest with 2026-27 as a third season.
 
 ### 7. Per-round rules are not modelled
 
@@ -295,4 +300,4 @@ Not everything is a gap. These were measured, not assumed:
 4. **#4** — before the first planned transfer is acted on.
 5. **#9** — cheap, and the largest behavioural edge in the research.
 6. **#6, #7, #8** — when the knockout bracket is drawn. *(done 2026-10-13,
-   ahead of the draw; re-check the chip bars once a round is drawn)*
+   ahead of the draw)*

@@ -3,6 +3,7 @@ second-leg rotation and per-round rules in the plan. Offline, synthetic."""
 import random
 from datetime import UTC, datetime, timedelta
 
+import pulp
 import pytest
 
 from uclscout import feeds, knockout, pipeline, plan, squadfile
@@ -159,7 +160,8 @@ def test_quarter_final_plan_respects_round_rules():
     h = pipeline.horizon(ctx)
     assert sorted(h) == [13, 14, 15, 16, 17]
     assert {p.player.team_id for p in h[13]} <= set(range(1, 9))
-    p = pipeline.build_plan(ctx, time_limit=20)
+    p = pipeline.build_plan(ctx, wildcard_used=True, limitless_used=True,
+                            time_limit=20)
     caps = {13: 5, 14: 5, 15: 6, 16: 6, 17: 8}
     for a in p.actions:
         clubs = [x.player.team_id for x in a.squad]
@@ -170,10 +172,9 @@ def test_quarter_final_plan_respects_round_rules():
     assert plan.UNLIMITED_MATCHDAYS == knockout.UNLIMITED_MATCHDAYS
 
 
-def test_playing_limitless_makes_no_transfers_and_keeps_your_squad(monkeypatch):
+def test_playing_limitless_makes_no_transfers_and_keeps_your_squad():
     """UEFA cancels the matchday's transfers and gives the squad back, so MD9
     is planned from the squad held now, with the knockout budget on top."""
-    monkeypatch.setattr(plan, "CHIP_BAR", 1.0)
     ctx = _ctx(8, _league(played_upto=7))
     slots = [pos for pos, n in SHAPE for _ in range(n)]
     held = {next(p.id for p in ctx.players if (p.team_id, p.pos) == (t, pos))
@@ -188,7 +189,8 @@ def test_playing_limitless_makes_no_transfers_and_keeps_your_squad(monkeypatch):
     assert [a.matchday for a in p.actions] == list(range(8, 18))
     assert {s.player.id for s in md9.sells} <= held and md9.unlimited
     spent = sum(x.player.value for x in md9.squad)
-    assert worth + 20.0 < spent <= worth + 20.0 + knockout.KO_BUDGET_RISE + 1e-6
+    # funds are kept to EUR0.1m
+    assert worth + 20.0 < spent <= worth + 20.0 + knockout.KO_BUDGET_RISE + 0.051
 
     before = squadfile.HeldSquad(frozenset(held), 8, 20.0, wildcard_used=True)
     published = {"matchday": 8, "deadline": "2027-01-27T20:00:00+00:00",
@@ -198,3 +200,18 @@ def test_playing_limitless_makes_no_transfers_and_keeps_your_squad(monkeypatch):
     after, _ = squadfile.advance(
         before, published, now=datetime(2027, 1, 28, tzinfo=UTC), next_matchday=9)
     assert after.ids == before.ids and after.limitless_used
+
+
+def test_a_solve_that_runs_out_of_time_falls_back_to_no_chips(monkeypatch):
+    """Without this the plan was read off the solver's half-finished numbers."""
+    solve = pulp.LpProblem.solve
+
+    def out_of_time(self, *a, **k):
+        status = solve(self, *a, **k)
+        if any(v.name.startswith("ll_") for v in self.variables()):
+            self.sol_status = pulp.LpSolutionNoSolutionFound
+        return status
+    monkeypatch.setattr(pulp.LpProblem, "solve", out_of_time)
+    p = pipeline.build_plan(_ctx(7, _league(played_upto=6)), time_limit=20)
+    assert "chips not planned" in p.note
+    assert not any(a.chip for a in p.actions) and len(p.actions[0].squad) == 15

@@ -52,10 +52,8 @@ export interface SquadPick extends Player {
 export interface ChipCheck {
   advice: "play" | "planned" | "hold" | "used";
   matchday?: number | null;
-  /** projected points gained at `matchday` (vs free transfers / your XI) */
+  /** projected points over the best plan that does not use it */
   gain?: number | null;
-  /** what playing it must beat */
-  bar: number;
   reason?: string;
 }
 
@@ -108,7 +106,6 @@ export interface PlanAction {
 
 export interface PlanData extends Meta {
   totalProjected: number;
-  limitless: { matchday: number; gain: number } | null;
   chips?: Record<string, ChipCheck>;
   actions: PlanAction[];
 }

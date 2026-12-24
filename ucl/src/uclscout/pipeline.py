@@ -447,8 +447,8 @@ TAIL_TIME_SHARE = 0.25
 
 def _plan_tail(h, tail: list[list[int]], budgets, clubs, *,
                decay_from: int, time_limit: int) -> list[plan.Plan]:
-    """Plan each post-rebuild stretch fresh. No wildcard: in 140 replayed
-    knockout matchdays it never gained more than 3.9 (`plan.CHIP_BAR` is 10)."""
+    """Plan each post-rebuild stretch fresh. No chips: they are played before
+    the rebuild, because after it they gain next to nothing."""
     return [plan.plan_horizon({md: h[md] for md in seg}, allow_wildcard=False,
                               budget=budgets, max_per_club=clubs,
                               decay_from=decay_from,
@@ -462,17 +462,20 @@ def _join(head: plan.Plan, tails: list[plan.Plan]) -> None:
     for t in tails:
         prev = head.actions[-1]
         first = t.actions[0]
-        before = {p.player.id for p in prev.squad}
+        before = {p.player.id for p in prev.owned}
         after = {p.player.id for p in first.squad}
         first.buys = plan.by_position(
             [p for p in first.squad if p.player.id not in before])
         first.sells = plan.by_position(
-            [p for p in prev.squad if p.player.id not in after])
+            [p for p in prev.owned if p.player.id not in after])
         first.unlimited = True
         first.free_available = plan.SQUAD_SIZE
         head.actions += t.actions
         head.total_points += t.total_points
         head.objective += t.objective
+
+
+WITHOUT = {"wildcard": {"allow_wildcard": False}, "limitless": {"limitless": None}}
 
 
 def build_plan(ctx: Context, *, current_squad: set[int] | None = None,
@@ -502,37 +505,42 @@ def build_plan(ctx: Context, *, current_squad: set[int] | None = None,
     # A publish that dies leaves the site on stale advice right before a
     # deadline, which is worse than slightly-relaxed advice. Each fallback is
     # recorded on the plan so the page and the alert can say so.
+    no_chips = WITHOUT["wildcard"] | WITHOUT["limitless"]
     attempts = [
         ("", {}),
+        ("chips not planned", no_chips),
         ("minutes gate dropped", {"min_start": 0.0}),
-        ("planned this matchday only", {"min_start": 0.0,
-                                        "first_only": True}),
+        # one matchday in sight cannot say when a chip is best
+        ("planned this matchday only", {"min_start": 0.0, **no_chips}),
     ]
     head = {md: h[md] for md in head_mds}
     last_err: Exception | None = None
     for note, kw2 in attempts:
-        only_first = kw2.pop("first_only", False)
-        hh = {min(head): head[min(head)]} if only_first else head
-        head_kw = dict(
-            current_squad=current_squad,
-            budget=budgets,
-            max_per_club=clubs,
-            allow_wildcard=not wildcard_used,
-            initial_free=free_transfers if current_squad else plan.FREE_PER_MATCHDAY,
-            time_limit=time_limit,
+        only_first = note == "planned this matchday only"
+        hh = {first_md: head[first_md]} if only_first else head
+        head_kw = {
+            "current_squad": current_squad,
+            "budget": budgets,
+            "max_per_club": clubs,
+            "initial_free": (free_transfers if current_squad
+                             else plan.FREE_PER_MATCHDAY),
+            "time_limit": time_limit,
+            "allow_wildcard": not wildcard_used,
+            "limitless": (None if limitless_used
+                          else plan.limitless_squads(hh, clubs)),
             **kw2,
-        )
+        }
         try:
-            p = plan.plan_horizon(hh, wildcard_hold=plan.CHIP_BAR, **head_kw)
+            p = plan.plan_horizon(hh, **head_kw)
             p.note = note
             break
         except RuntimeError as e:
             last_err = e
     else:
         raise RuntimeError(f"no feasible plan after fallbacks: {last_err}")
-    p.chip_check["wildcard"] = wildcard_check(
-        p, hh, head_kw, used=wildcard_used, fresh=not current_squad,
-        only_first=only_first)
+    p.chip_check = {
+        "wildcard": chip_check(p, hh, head_kw, "wildcard", wildcard_used),
+        "limitless": chip_check(p, hh, head_kw, "limitless", limitless_used)}
 
     if tail_plans and not only_first:
         _join(p, tail_plans)
@@ -542,91 +550,21 @@ def build_plan(ctx: Context, *, current_squad: set[int] | None = None,
         a.generic = a.matchday not in published
 
     p.budget = funds
-    squads: dict[int, set[int]] = {}
-    owned = set(current_squad or (
-        {x.player.id for x in p.opening_squad.picks} if p.opening_squad else set()))
-    for a in p.actions:
-        if a.squad:
-            owned = {x.player.id for x in a.squad}
-        else:
-            owned = (owned | {b.player.id for b in a.buys}) - {
-                s.player.id for s in a.sells}
-        squads[a.matchday] = set(owned)
-    p.limitless = None
-    bar = plan.CHIP_BAR
-    if limitless_used:
-        p.chip_check["limitless"] = {"advice": "used", "bar": bar}
-        return p
-    planned = {a.matchday for a in p.actions if not a.chip}
-    gains = plan.limitless_gains(
-        {md: v for md, v in h.items() if md in planned}, squads,
-        budget=budgets, max_per_club=clubs)
-    p.limitless = plan.best_limitless(gains, decay_from=first_md, min_gain=bar)
-    top = plan.best_limitless(gains, decay_from=first_md,
-                              min_gain=float("-inf"))
-    p.chip_check["limitless"] = {
-        "advice": ("hold" if p.limitless is None
-                   else "play" if p.limitless[0] == first_md else "planned"),
-        "matchday": (p.limitless or top or (None, None))[0],
-        "gain": _r1((p.limitless or top or (None, None))[1]),
-        "thisMatchday": _r1(gains[first_md][0]) if first_md in gains else None,
-        "bar": bar,
-        "checked": sorted(gains),
-    }
-    if current_squad and p.chip_check["limitless"]["advice"] == "play":
-        # UEFA cancels this matchday's transfers and gives the squad back
-        # afterwards, so the rest is planned off the squad held now.
-        rich = gains[first_md][1]
-        p.actions = [plan.MatchdayAction(
-            matchday=first_md, chip="limitless", captain=rich.captain,
-            free_available=p.actions[0].free_available,
-            xi_points=rich.total_points, xi=rich.xi, squad=rich.picks)]
-        nxt = min((md for md in h if md > first_md), default=None)
-        if nxt:
-            rest = build_plan(
-                ctx, current_squad=current_squad,
-                bank=bank + budgets[nxt] - budgets[first_md],
-                wildcard_used=wildcard_used, limitless_used=True,
-                time_limit=time_limit, **{**kw, "start": nxt})
-            p.actions += rest.actions
-            p.note = p.note or rest.note
-            p.chip_check["wildcard"] = rest.chip_check["wildcard"]
-            if rest.chip_check["wildcard"]["advice"] == "play":
-                rest.chip_check["wildcard"]["advice"] = "planned"
-        p.total_points = sum(a.xi_points for a in p.actions)
     return p
 
 
-def _r1(x: float | None) -> float | None:
-    return None if x is None else round(float(x), 1)
-
-
-def wildcard_check(p: plan.Plan, hh: dict, head_kw: dict, *, used: bool,
-                   fresh: bool, only_first: bool) -> dict:
-    """The wildcard's verdict for this run, published whatever it says.
-
-    The plan spends the wildcard only where it gains `plan.CHIP_BAR` over
-    holding it. When it does not, a second solve with no hold value says what
-    the best use inside the planned stretch WOULD gain -- the number the
-    manager compares to the bar.
-    """
-    out: dict = {"bar": plan.CHIP_BAR}
+def chip_check(p: plan.Plan, hh: dict, head_kw: dict, chip: str, used: bool) -> dict:
+    """One chip's verdict for this run, published whatever it says. The gain is
+    the plan's score minus that of the best plan without the chip."""
     if used:
-        return {**out, "advice": "used"}
-    if fresh:
-        return {**out, "advice": "hold",
-                "reason": "every transfer is already free on this matchday"}
-    at = next((a.matchday for a in p.actions if a.chip == "wildcard"), None)
-    if at is not None:
-        return {**out, "advice": "play" if at == min(hh) else "planned",
-                "matchday": at}
-    if only_first or len(hh) < 2:
-        return {**out, "advice": "hold"}
+        return {"advice": "used"}
+    at = next((a.matchday for a in p.actions if a.chip == chip), None)
+    if at is None:
+        return {"advice": "hold",
+                "reason": "nothing to gain before the next free rebuild"}
+    out = {"advice": "play" if at == min(hh) else "planned", "matchday": at}
     try:
-        probe = plan.plan_horizon(hh, wildcard_hold=0.0, **head_kw)
+        without = plan.plan_horizon(hh, **{**head_kw, **WITHOUT[chip]})
     except RuntimeError:
-        return {**out, "advice": "hold"}
-    best = next((a.matchday for a in probe.actions if a.chip == "wildcard"),
-                None)
-    gain = max(0.0, probe.objective - p.objective) if best else 0.0
-    return {**out, "advice": "hold", "matchday": best, "gain": _r1(gain)}
+        return out
+    return {**out, "gain": round(max(0.0, p.objective - without.objective), 1)}

@@ -153,8 +153,6 @@ def _ucl_body(squad: dict, plan: dict) -> str:
 
 
 _UCL_CHIP_NAMES = {"wildcard": "Wildcard", "limitless": "Limitless"}
-_UCL_CHIP_BASIS = {"wildcard": "over spending free transfers",
-                   "limitless": "over your best XI"}
 
 
 def _ucl_chips(plan: dict) -> list[str]:
@@ -168,26 +166,18 @@ def _ucl_chips(plan: dict) -> list[str]:
         c = chips.get(key)
         if not c:
             continue
-        name, basis = _UCL_CHIP_NAMES[key], _UCL_CHIP_BASIS[key]
-        bar, gain, md = c.get("bar"), c.get("gain"), c.get("matchday")
-        advice = c.get("advice")
+        name, advice = _UCL_CHIP_NAMES[key], c.get("advice")
+        gain = (f" (+{c['gain']} pts over not using it)" if c.get("gain")
+                else ", before it goes to waste")
         if advice == "used":
             out.append(f"- {name}: already used.")
         elif advice == "play":
-            out.append(f"- **{name}: PLAY IT THIS MATCHDAY**"
-                       + (f" (+{gain} pts {basis}; bar +{bar})." if gain is not None
-                          else "."))
+            out.append(f"- **{name}: PLAY IT THIS MATCHDAY**{gain}.")
         elif advice == "planned":
-            out.append(f"- {name}: hold for now. Planned for MD{md}"
-                       + (f" (+{gain} pts {basis})." if gain is not None else "."))
-        elif c.get("reason"):
-            out.append(f"- {name}: hold ({c['reason']}).")
-        elif md is None or not gain:
-            out.append(f"- {name}: hold. No matchday gains anything {basis} "
-                       f"(bar to play: +{bar}).")
+            out.append(f"- {name}: play it at MD{c.get('matchday')}{gain}.")
         else:
-            out.append(f"- {name}: hold. Best use MD{md}: +{gain} pts {basis} "
-                       f"(bar to play: +{bar}).")
+            out.append(f"- {name}: hold"
+                       + (f", {c['reason']}." if c.get("reason") else "."))
     return out
 
 

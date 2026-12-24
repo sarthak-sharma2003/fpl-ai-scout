@@ -199,9 +199,6 @@ def build(ctx: pipeline.Context, out_dir: Path, *,
         **meta,
         "totalProjected": round(the_plan.total_points, 1),
         "planNote": the_plan.note,
-        "limitless": ({"matchday": the_plan.limitless[0],
-                       "gain": round(the_plan.limitless[1], 1)}
-                      if the_plan.limitless else None),
         # every chip's verdict for this run, "hold" included (see
         # pipeline.build_plan): the page and the alert show it was checked
         "chips": the_plan.chip_check,

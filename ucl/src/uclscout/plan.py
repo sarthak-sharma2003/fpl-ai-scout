@@ -11,14 +11,14 @@ MODELLING NOTES, and why each is shaped this way:
   top-5000 took ANY hit all season, so `hit_cost` defaults above the nominal 4
   to reflect that a hit usually signals a squad-building error, not an edge.
 
-* Wildcard stays INSIDE the MILP: it grants unlimited free transfers at one
-  matchday and the squad persists, so it genuinely reshapes the path.
-
-* Limitless is DECOUPLED and solved separately. It lasts one matchday and then
-  the squad reverts, so it cannot affect the path at all -- its value is just
-  (best unlimited-budget XI) - (best XI from the squad you already hold) at that
-  matchday. Solving it outside the MILP costs nothing in accuracy and removes a
-  whole set of binaries. This is the single biggest tractability win here.
+* Both chips are picked INSIDE the MILP, together with the transfers and at most
+  one a matchday. There is no bar to clear: a chip is worth next to nothing
+  after the coming free rebuild (data/reports/ucl_chips_2026-12-24.md), so the
+  plan plays it on its best matchday before then: Limitless always, the
+  wildcard when it changes anything. A wildcard buys without limit and the squad
+  stays. Limitless fields the best 15 money can buy for one
+  matchday, cancels its transfers and gives your squad back; that 15 does not
+  depend on what you own, so it is solved beforehand (`limitless_squads`).
 
 * ponytail: prices are held constant across the horizon. UCL prices move on
   performance at each deadline, but forecasting them is a second-order effect on
@@ -64,24 +64,18 @@ HORIZON_DECAY = 0.90
 POOL_SIZE = 130          # candidates kept for the multi-period solve
 # Every match kicks off together: no manual subs and no captain switch.
 SIMULTANEOUS_MATCHDAYS = frozenset({8, 17})
-# A free transfer is not a free action: it has option value, and spending one
-# for a fraction of a point is how a planner talks itself into churn. The first
-# run of this sold Kane at MD3 and bought him back at MD4. This is the bar a
-# transfer must clear even when it costs no points.
-# Raised from 0.35 (2026-10-13): planning the real MD2 squad at 0.35 sold Kane
-# at MD3 and bought him back at MD5, chasing opponent-strength swings.
-CHURN_PENALTY = 1.0
+# What a spare move is worth on a later matchday, on top of the plan's own use
+# for it: news nobody can see yet. A carried free transfer gives one, and so
+# does a chip. A transfer that would expire anyway costs nothing to use.
+SPARE_VALUE = 1.0
 # The bench scores nothing in the plan, so squads tied exactly and the solver
 # picked the last players at random (Raya or Stanek, MD8 2025-26). These only
-# break those ties: the better bench first, then more money left.
+# break those ties: the better bench first, then more money left. Counting the
+# bench at the optimizer's 15% scored worse (data/reports/ucl_chips_2026-12-24.md).
 BENCH_TIE_BREAK = 0.01
 MONEY_TIE_BREAK = 0.001
-# What a chip must gain to be played. Tested on squads replayed through 2024-25
-# and 2025-26 (data/reports/ucl_chips_2026-12-24.md): lower bars that fall
-# through the season failed in 2024-25, so this stays. A Wildcard clears it
-# when line-up news breaks the squad. No Limitless gain did in 260 replayed
-# matchdays (highest 6.0), so that chip is in effect kept for a wrecked squad.
-CHIP_BAR = 10.0
+# A wildcard that changes nothing is not played: its gain has to show as +0.1.
+WILDCARD_TIE_BREAK = 0.05
 
 
 @dataclass
@@ -95,7 +89,9 @@ class MatchdayAction:
     hits: int = 0
     xi_points: float = 0.0
     xi: list[Projection] = field(default_factory=list)
-    squad: list[Projection] = field(default_factory=list)   # all 15 after moves
+    squad: list[Projection] = field(default_factory=list)   # the 15 that play
+    # the 15 still yours afterwards: `squad`, except on Limitless
+    owned: list[Projection] = field(default_factory=list)
     # a free rebuild inside the plan (MD9/MD11); not a fresh plan's opening
     unlimited: bool = False
     # projected against a generic opponent: the bracket was not drawn yet
@@ -126,25 +122,17 @@ class MatchdayAction:
 class Plan:
     actions: list[MatchdayAction]
     opening_squad: Squad | None
-    limitless: tuple[int, float] | None      # (matchday, points gained)
     total_points: float
     budget: float = 100.0
     note: str = ""                           # set when a fallback was needed
-    # the solver's own objective: decayed points net of hits, churn and the
-    # wildcard bar -- what `pipeline.build_plan` compares plans on
+    # the solver's own objective: decayed points net of hits, plus carried
+    # transfers -- what `pipeline.build_plan` compares plans on
     objective: float = 0.0
-    # Every chip is checked on every run and the verdict published, "hold"
-    # included: the manager should see that it was looked at, and by how much
-    # it missed. chip -> {advice, matchday, gain, bar, ...}; see
-    # `pipeline.build_plan`.
+    # every chip's verdict, "hold" included: chip -> {advice, matchday, gain}
     chip_check: dict[str, dict] = field(default_factory=dict)
 
     def summary(self) -> str:
-        lines = [a.describe() for a in self.actions]
-        if self.limitless:
-            md, gain = self.limitless
-            lines.append(f"MD{md}: PLAY LIMITLESS  (+{gain:.1f} pts vs holding)")
-        return "\n".join(lines)
+        return "\n".join(a.describe() for a in self.actions)
 
 
 def build_horizon(
@@ -217,20 +205,21 @@ def plan_horizon(
     budget: float | Mapping[int, float] = 100.0,
     max_per_club: int | Mapping[int, int] = 3,
     min_start: float = 70.0,
-    allow_wildcard: bool = True,
+    allow_wildcard: bool = False,
     initial_free: int = FREE_PER_MATCHDAY,
     hit_cost: float = HIT_DECISION_BAR,
     pool_size: int = POOL_SIZE,
     time_limit: int = 120,
     decay_from: int | None = None,
-    wildcard_hold: float = CHIP_BAR,    # bound at import; build_plan passes it
+    limitless: Mapping[int, Squad] | None = None,
 ) -> Plan:
     """Solve the squad path across the horizon.
 
     With `current_squad` empty this is a fresh build (MD1, or any unlimited
     window). Otherwise it plans transfers off what you already own.
     `budget` and `max_per_club` may be per-matchday mappings (they change by
-    round). `decay_from` is the matchday the horizon decay counts from, when
+    round). `limitless` is the 15 that chip would field on each matchday it may
+    be played (`limitless_squads`), empty when it is used. `decay_from` is the matchday the horizon decay counts from, when
     this horizon is one segment of a longer plan.
     """
     mds = sorted(horizon)
@@ -265,7 +254,13 @@ def plan_horizon(
     sell = pulp.LpVariable.dicts("sell", (pool_ids, mds), cat="Binary")
     hits = pulp.LpVariable.dicts("hit", mds, lowBound=0, cat="Integer")
     carry = pulp.LpVariable.dicts("carry", mds, cat="Binary")
+    spare = pulp.LpVariable.dicts("spare", mds, 0, 1)
     wc = pulp.LpVariable.dicts("wc", mds, cat="Binary")
+    rich = {md: sq for md, sq in (limitless or {}).items()
+            if md in mds and md not in UNLIMITED_MATCHDAYS
+            and not (fresh and md == mds[0])}
+    ll = {md: pulp.LpVariable(f"ll_{md}", cat="Binary") if md in rich else 0
+          for md in mds}
 
     def pts(i, md):
         return by_md[md][i].points * (HORIZON_DECAY ** (md - decay_from))
@@ -274,14 +269,13 @@ def plan_horizon(
         pulp.lpSum(pts(i, md) * start[i][md] + pts(i, md) * capt[i][md]
                    for i in pool_ids for md in mds)
         - pulp.lpSum(hit_cost * hits[md] for md in mds)
-        - pulp.lpSum(wildcard_hold * wc[md] for md in mds)
+        - pulp.lpSum(WILDCARD_TIE_BREAK * wc[md] for md in mds)
+        + pulp.lpSum(sq.total_points * HORIZON_DECAY ** (md - decay_from) * ll[md]
+                     for md, sq in rich.items())
+        + pulp.lpSum(SPARE_VALUE * spare[md] for md in mds[1:])
         + pulp.lpSum((BENCH_TIE_BREAK * pts(i, md)
                       - MONEY_TIE_BREAK * meta[i].player.value) * own[i][md]
                      for i in pool_ids for md in mds)
-        # every transfer pays the churn bar, including "free" ones (the opening
-        # build of a fresh squad is not a transfer)
-        - pulp.lpSum(CHURN_PENALTY * buy[i][md]
-                     for i in pool_ids for md in (mds[1:] if fresh else mds))
     )
 
     # The XI gate relaxes per matchday exactly as the single-matchday optimizer's
@@ -290,15 +284,16 @@ def plan_horizon(
     gate = {md: _feasible_gate(horizon[md], min_start)[0] for md in mds}
     for md in mds:
         m += pulp.lpSum(own[i][md] for i in pool_ids) == SQUAD_SIZE
-        m += pulp.lpSum(start[i][md] for i in pool_ids) == XI_SIZE
-        m += pulp.lpSum(capt[i][md] for i in pool_ids) == 1
+        # on Limitless the chip's own 15 play, so none of yours start
+        m += pulp.lpSum(start[i][md] for i in pool_ids) == XI_SIZE * (1 - ll[md])
+        m += pulp.lpSum(capt[i][md] for i in pool_ids) == 1 - ll[md]
         m += pulp.lpSum(meta[i].player.value * own[i][md]
                         for i in pool_ids) <= _per_md(budget, md)
 
         for pos, n in SQUAD_SHAPE.items():
             g = [i for i in pool_ids if meta[i].player.pos == pos]
             m += pulp.lpSum(own[i][md] for i in g) == n
-            m += pulp.lpSum(start[i][md] for i in g) >= XI_MIN[pos]
+            m += pulp.lpSum(start[i][md] for i in g) >= XI_MIN[pos] * (1 - ll[md])
             m += pulp.lpSum(start[i][md] for i in g) <= XI_MAX[pos]
 
         cap = _per_md(max_per_club, md)
@@ -366,8 +361,12 @@ def plan_horizon(
         if md in unlimited_at:
             m += hits[md] == 0
             m += carry[md] == 0
+            m += spare[md] == 0
             continue
         m += hits[md] >= used - avail[md] - big * wc[md]
+        m += wc[md] + ll[md] <= 1
+        m += spare[md] <= carry[md] + wc[md] + ll[md]
+        m += used <= big * (1 - ll[md])
         # carry only what went unused last matchday, and at most one
         if k and knockout.carries(md):
             prev = mds[k - 1]
@@ -387,7 +386,7 @@ def plan_horizon(
                 m += carry[md] <= (avail[prev]
                                    - pulp.lpSum(buy[i][prev] for i in pool_ids)
                                    + hits[prev] + big * wc[prev])
-                m += carry[md] <= 1 - wc[prev]
+                m += carry[md] <= 1 - wc[prev] - ll[prev]
         elif k:
             m += carry[md] == 0
     # A wildcard on the LAST matchday of a horizon that stops short has no
@@ -397,20 +396,26 @@ def plan_horizon(
     if len(mds) > 1 and not horizon_complete(mds[-1]):
         m += wc[mds[-1]] == 0
     m += pulp.lpSum(wc[md] for md in mds) <= (1 if allow_wildcard else 0)
+    if rich:    # your squad comes back, so using it is never worse than not
+        m += pulp.lpSum(ll[md] for md in mds) == 1
 
     solver = pulp.PULP_CBC_CMD(msg=0, timeLimit=time_limit)
-    status = m.solve(solver)
-    if pulp.LpStatus[status] not in {"Optimal", "Not Solved", "Undefined"}:
-        raise RuntimeError(f"plan infeasible: {pulp.LpStatus[status]}")
+    m.solve(solver)
+    # Out of time with no plan found, the variables hold fractions: a squad read
+    # off them had 14 players.
+    if m.sol_status not in {pulp.LpSolutionOptimal, pulp.LpSolutionIntegerFeasible}:
+        raise RuntimeError(f"no plan: {pulp.LpSolution[m.sol_status]}")
 
     def on(var) -> bool:
-        v = var.value()
-        return v is not None and v > 0.5
+        return (pulp.value(var) or 0) > 0.5
 
     actions, total = [], 0.0
     for k, md in enumerate(mds):
         xi = [by_md[md][i] for i in pool_ids if on(start[i][md])]
         cap = next((by_md[md][i] for i in pool_ids if on(capt[i][md])), None)
+        owned = squad = [by_md[md][i] for i in pool_ids if on(own[i][md])]
+        if on(ll[md]):
+            xi, cap, squad = rich[md].xi, rich[md].captain, rich[md].picks
         got = sum(p.points for p in xi) + (cap.points if cap else 0.0)
         total += got
         # an opening build reports the allowance it hands on, as it always
@@ -424,13 +429,15 @@ def plan_horizon(
             buys=by_position([by_md[md][i] for i in pool_ids
                               if on(buy[i][md]) and not (fresh and k == 0)]),
             sells=by_position([by_md[md][i] for i in pool_ids if on(sell[i][md])]),
-            chip="wildcard" if on(wc[md]) else None,
+            chip=("wildcard" if on(wc[md]) else
+                  "limitless" if on(ll[md]) else None),
             captain=cap,
             free_available=free,
             hits=int(hits[md].value() or 0),
             xi_points=got,
             xi=sorted(xi, key=lambda p: -p.points),
-            squad=[by_md[md][i] for i in pool_ids if on(own[i][md])],
+            squad=squad,
+            owned=owned,
             unlimited=md in unlimited_at and not (fresh and k == 0),
         ))
 
@@ -438,8 +445,7 @@ def plan_horizon(
     if fresh:
         opening_ids = {i for i in pool_ids if on(own[i][first])}
         opening = _squad_from(opening_ids, horizon[first], actions[0].captain)
-    return Plan(actions=actions, opening_squad=opening, limitless=None,
-                total_points=total,
+    return Plan(actions=actions, opening_squad=opening, total_points=total,
                 objective=float(pulp.value(m.objective) or 0.0))
 
 
@@ -453,100 +459,26 @@ def _squad_from(ids: set[int], projs: list[Projection],
                  xi_points=sum(p.points for p in xi))
 
 
-def held_xi_points(owned: list[Projection], min_start: float = 70.0) -> float:
-    """Best XI plus captain from players you own, fielding zeros where forced.
-
-    Greedy is exact here: each position's minimum from its best players, then
-    the remaining places from the best of the rest under each maximum. Unlike
-    `optimize` it needs no 15 available players -- an injured or eliminated
-    owner simply does not score. (Requiring 15 is why Limitless came back
-    empty for the MD2 squad: one injured bench defender sank every matchday.)
-    """
-    live = [p for p in owned if p.player.available and not _dead(p)]
-    if not live:
-        return 0.0
-    gate = _feasible_gate(live, min_start)[0]
-    ok = sorted((p for p in live if p.minutes.start_equiv >= gate),
-                key=lambda p: -p.points)
-    xi: list[Projection] = []
-    for pos, n in XI_MIN.items():
-        xi += [p for p in ok if p.player.pos == pos][:n]
-    taken = {p.player.id for p in xi}
-    count = {pos: sum(1 for p in xi if p.player.pos == pos) for pos in XI_MAX}
-    for p in ok:
-        if len(xi) >= XI_SIZE:
-            break
-        if p.player.id in taken or count[p.player.pos] >= XI_MAX[p.player.pos]:
-            continue
-        xi.append(p)
-        taken.add(p.player.id)
-        count[p.player.pos] += 1
-    caps = [p for p in xi if p.can_captain] or xi
-    return sum(p.points for p in xi) + max(p.points for p in caps)
-
-
 LIMITLESS_CANDIDATES = 40     # per position; a Limitless 15 never needs more
 
 
-def limitless_gains(
+def limitless_squads(
     horizon: dict[int, list[Projection]],
-    squad_by_md: dict[int, set[int]],
-    *,
-    budget: float | Mapping[int, float] = 100.0,
     max_per_club: int | Mapping[int, int] = 3,
-    min_start: float = 70.0,
-) -> dict[int, tuple[float, Squad]]:
-    """What Limitless would gain on each matchday it is legal on, and the
-    squad it would pick there (matchday -> (gain, squad)).
-
-    Decoupled from the path: Limitless reverts, so it changes nothing else.
-    The gain is the unlimited-budget squad's XI + captain over the best XI the
-    planned squad of that matchday can field.
-    """
-    out: dict[int, tuple[float, Squad]] = {}
+) -> dict[int, Squad]:
+    """The 15 Limitless would field on each matchday: no budget, club cap kept."""
+    out: dict[int, Squad] = {}
     for md, projs in horizon.items():
-        if md in UNLIMITED_MATCHDAYS:
-            continue
-        held = squad_by_md.get(md, set())
-        if len(held) != SQUAD_SIZE:
-            continue
-        owned = [p for p in projs if p.player.id in held]
         cands = []
         for pos in SQUAD_SHAPE:
             cands += sorted((p for p in projs if p.player.pos == pos),
                             key=lambda p: -p.points)[:LIMITLESS_CANDIDATES]
         try:
-            rich = pick_squad(cands, budget=_per_md(budget, md),
-                              max_per_club=_per_md(max_per_club, md),
-                              min_start=min_start, unlimited_budget=True)
+            out[md] = pick_squad(cands, max_per_club=_per_md(max_per_club, md),
+                                 unlimited_budget=True)
         except (ValueError, RuntimeError):
             continue
-        out[md] = (rich.total_points - held_xi_points(owned, min_start), rich)
     return out
-
-
-def best_limitless(gains: dict[int, tuple[float, Squad]], *,
-                   decay_from: int | None = None,
-                   min_gain: float,
-                   ) -> tuple[int, float] | None:
-    """The matchday to play Limitless on, or None to hold it.
-
-    Matchdays are compared on the gain discounted like the planner discounts
-    points (a gain six matchdays out is less certain than one next week); the
-    gain returned is the undiscounted one at the chosen matchday. Only
-    matchdays gaining at least `min_gain` qualify.
-    """
-    if not gains:
-        return None
-    decay_from = min(gains) if decay_from is None else decay_from
-    best: tuple[float, int, float] | None = None
-    for md, (gain, _) in gains.items():
-        if gain < min_gain:
-            continue
-        score = gain * HORIZON_DECAY ** (md - decay_from)
-        if best is None or score > best[0]:
-            best = (score, md, gain)
-    return None if best is None else (best[1], best[2])
 
 
 def rotation_pairs(
@@ -657,18 +589,10 @@ def demo():
         if not a.chip:
             assert len(a.buys) <= a.free_available + a.hits
 
-    def legal_15(projs):
-        out = []
-        for pos, n in SQUAD_SHAPE.items():
-            out += [p.player.id for p in projs if p.player.pos == pos][:n]
-        return set(out)
-
-    squads = {md: legal_15(horizon[md]) for md in mds}
-    assert all(len(v) == SQUAD_SIZE for v in squads.values())
-    gains = limitless_gains(horizon, squads, budget=100.0)
-    md, gain = best_limitless(gains, min_gain=0.0)
-    assert md in mds and gain >= 0, (md, gain)
-    assert best_limitless(gains, min_gain=gain + 1) is None   # below the bar
+    rich = limitless_squads(horizon)
+    chips = [a.chip for a in plan_horizon(
+        horizon, limitless=rich, time_limit=25).actions]
+    assert sorted(rich) == mds and chips.count("limitless") == 1
 
     pairs = rotation_pairs(horizon, "GK", top_n=3)
     assert pairs and all(v >= 0 for *_, v in pairs)
@@ -712,7 +636,7 @@ def demo():
     assert all(p.points > 0 for p in a13.xi), "a playing owner was available"
 
     print(f"plan.py self-check OK — {len(plan.actions)} matchdays planned, "
-          f"limitless MD{md} (+{gain:.1f}), {len(pairs)} rotation pairs; "
+          f"chips {chips}, {len(pairs)} rotation pairs; "
           f"knockout rules hold (MD13 sold {len(a13.sells)} eliminated)")
 
 
