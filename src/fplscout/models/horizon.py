@@ -27,7 +27,7 @@ import numpy as np
 import pandas as pd
 
 from fplscout.models import minutes, points, team_goals
-from fplscout.models.dataset import PD_COLUMNS, load_dataset
+from fplscout.models.dataset import PD_COLUMNS
 
 UNCERTAINTY_WIDEN_PER_STEP = 0.15  # h=0: no widening; h>=6: fully at position average
 # p(60+) at which a player counts as a starter, for the purpose of what
@@ -355,46 +355,3 @@ def build_horizon_ev(
     if per_gw:
         return pd.DataFrame(by_gw)
     return pd.Series(total_ev, name="total_ev")
-
-
-def build_horizon_ev_all_gws(
-    con,
-    minutes_model,
-    dc_model: team_goals.DixonColesModel,
-    points_models: dict,
-    season: str,
-    horizon: int,
-    decay: float,
-    refit_train_fixtures: pd.DataFrame | None = None,
-    refit_teams: pd.DataFrame | None = None,
-) -> dict[int, pd.Series]:
-    """Convenience wrapper for the backtest simulator: precomputes fixtures/teams
-    once and returns {decision_gw: total_ev_series} for every gw in the season.
-
-    If `refit_train_fixtures`/`refit_teams` are given, the Dixon-Coles model is
-    refit per decision gw on those training fixtures plus the target season's
-    finished fixtures strictly before that gw (team_goals.refit_with_target) —
-    in-season strength drift tracking, ~1.2s/fit. Otherwise `dc_model` is used
-    as-is for every gw (old behavior)."""
-    season_df = load_dataset(con, [season])
-    fixtures = con.execute(
-        "SELECT * FROM fixtures WHERE season = ?", [season]
-    ).df()
-    teams = con.execute(
-        "SELECT season, team_id, code, strength FROM teams WHERE season = ?", [season]
-    ).df()
-    max_gw = int(fixtures["event"].max())
-
-    result = {}
-    for gw in range(1, max_gw + 1):
-        gw_dc_model = dc_model
-        if refit_train_fixtures is not None:
-            gw_dc_model = team_goals.refit_with_target(
-                refit_train_fixtures, fixtures, refit_teams, before_gw=gw
-            )
-        base_rows = season_df[season_df["gw"] == gw]
-        result[gw] = build_horizon_ev(
-            minutes_model, gw_dc_model, points_models, base_rows, fixtures, teams,
-            decision_gw=gw, horizon=horizon, decay=decay, max_gw=max_gw,
-        )
-    return result

@@ -1,72 +1,58 @@
-"""Season replay simulator — plan §Phase6, the go/no-go gate.
+"""Season replay: the referee every change to the FPL app has to beat.
 
-Trains models ONCE on `train_seasons` (never sees the replayed season), then walks
-gameweek by gameweek: horizon-aware EV (models/horizon.py — leak-safe multi-step
-forecast, frozen player-form + real per-target-gw fixture context) -> optimizer
-decision -> score with ACTUAL results (with real auto-subs and captain fallback)
--> update bank/free transfers/squad for the next GW. Prices use vaastav's real
-historical `value` column directly rather than modeling price-change dynamics —
-plan §Phase6 asked for a simple price model "using vaastav price data"; the actual
-historical price at each GW *is* vaastav price data, and is exact where a modeled
-approximation would just be a noisier version of the same number.
+`prepare_season` stands at each deadline in turn and forecasts with what was
+known then: models refitted on everything played so far (as the live app refits
+on every run), this week's availability news, and the fixture list as it stood
+(`schedule_as_known`). It is slow, and depends on nothing below it, so it is
+done once and replayed many times.
 
-The horizon-EV computation went through two versions before this one, both real
-bugs caught by concrete evidence (see models/horizon.py's docstring and git log
-for the full trail, not summarized here to avoid the two docstrings drifting out
-of sync): v1 leaked future match outcomes into earlier decisions; v2 fixed the leak
-by flattening to a single current-gw projection, which removed fixture-awareness
-entirely and caused unrealistic hit-chasing on single-gameweek noise. v3
-(models/horizon.py) restores fixture-awareness without the leak.
+`simulate_season` plays the season on those forecasts through the live app's
+own decision code (the transfer optimizer, the starts preference, the chip
+plan) and scores each week on what happened.
 
-Known scope limitations, not oversights:
+Every season is played under today's rules: two sets of chips and up to five
+banked free transfers. The question is what to ship this season, and both sides
+of a comparison get the same rules.
 
-- Only bench_boost and triple_captain timing is planned and simulated
-  (`_plan_chips_for_season`). The optimizer's normal weekly transfer logic
-  (with hits) is what wildcard would otherwise disable, so squad quality
-  doesn't collapse without it — but the chip's OWN uplift (a burst of free
-  transfers to fix a squad that's drifted far from optimal) is not modeled or
-  scored, and free_hit needs squad-reversion state (the squad must revert to
-  its pre-chip form the following GW) that neither remaining chip shares —
-  both deliberately deferred rather than rushed and shipped half-tested under
-  time pressure. `simulate_season`'s `chips_available` dict still reserves
-  budget for both (2 each) so a future pass can add them without touching
-  this loop's structure.
-- `_plan_chips_for_season` fires each chip on a fixed, staggered gameweek near
-  the end of its half-window (bench_boost last, triple_captain second-to-last)
-  rather than searching for the best gameweek within the window, for the same
-  look-ahead reason models/horizon.py's docstring describes. A genuinely
-  walk-forward chip-timing policy (fire when the CURRENT gameweek's own
-  leak-safe value clears a training-data threshold, else hold) is real
-  follow-up work, not shipped here half-tested under time pressure.
+What a replay cannot see: predicted line-ups, return dates in injury news, and
+the season-opening minutes floor. The live app has all three.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import duckdb
+import numpy as np
 import pandas as pd
 
+from fplscout import pipeline
 from fplscout.backtest.autosub import apply_autosubs
 from fplscout.decide import chip_planner
-from fplscout.decide.optimizer import CAPTAIN_Q90_WEIGHT, OptimizerInput, optimize
-from fplscout.models import horizon, minutes, points, team_goals
-from fplscout.models.dataset import load_dataset
-from fplscout.models.train import _team_goals_lookup, project_gw
+from fplscout.decide.optimizer import (
+    CAPTAIN_Q90_WEIGHT,
+    SQUAD_SIZE,
+    OptimizationResult,
+    OptimizerInput,
+    _selling_price,
+    optimize,
+)
+from fplscout.models import horizon
+from fplscout.models.dataset import decision_rows, load_dataset
+from fplscout.models.train import fit_models, project_gw
 
-HORIZON = 8
-DECAY = 0.84
+HORIZON = pipeline.HORIZON
+DECAY = pipeline.DECAY
 INITIAL_BUDGET = 1000  # £100.0m
 
 # Decision-time hit cost used when calling the optimizer — a fixed margin above
 # the real -4 FPL rule, per the plan's own §7 wording ("only takes a -4 when EV
 # gain over horizon > 4 + margin") and review guidance to keep this as "a tunable
 # safety factor, not the load-bearing fix". ACTUAL scoring always deducts the
-# real -4/hit (see the `gw_score -= 4 * hits` line below) — this constant only
-# raises the bar the optimizer must clear to decide a transfer is worth a hit,
-# damping single-gameweek EV noise into transfer churn even after the leak-safe
-# multi-step forecast (models/horizon.py). Not tuned against the backtest total;
-# 6 = a fixed 50% buffer over the true cost, chosen once and left alone.
+# real -4/hit — this constant only raises the bar the optimizer must clear to
+# decide a transfer is worth a hit, damping single-gameweek EV noise into
+# transfer churn. Not tuned against the backtest total; 6 = a fixed 50% buffer
+# over the true cost, chosen once and left alone.
 DECISION_HIT_COST = 6
 
 # Over-trading controls (P0-A). The backtest was taking ~2 hits/week (73 and 65
@@ -80,14 +66,50 @@ DECISION_HIT_COST = 6
 TRANSFER_PENALTY = 1.5
 MAX_HITS_PER_GW: int | None = 1
 
+# 2026-27's windows, from the API.
+CHIP_WINDOWS = [
+    chip_planner.ChipWindow(chip, max(start, first), stop)
+    for start, stop in ((1, 19), (20, 38))
+    for chip, first in (("wildcard", 2), ("freehit", 2), ("bboost", 1), ("3xc", 1))
+]
+
+# How many gameweeks ahead a moved match shows up in its new week. A guess: cup
+# clashes and their new dates are usually confirmed three to five weeks out.
+ANNOUNCED_AHEAD = 4
+
+
+@dataclass
+class Forecast:
+    """What the app believed at one deadline. A rival forecast only has to fill
+    this in to be replayed."""
+
+    now: pd.DataFrame  # by code: ev_points, q90_points this gameweek
+    ahead: pd.DataFrame  # code x gameweek: undecayed EV, this gameweek included
+
+
+@dataclass
+class PreparedSeason:
+    season: str
+    forecasts: dict[int, Forecast]  # by decision gameweek
+    universe: dict[int, pd.DataFrame]
+    actual: dict[int, pd.DataFrame]
+    position_by_code: dict[int, str]
+
+
+@dataclass
+class Team:
+    squad: set[int] = field(default_factory=set)
+    purchase_prices: dict[int, int] = field(default_factory=dict)
+    bank: int = INITIAL_BUDGET
+    free_transfers: int = 1
+
 
 @dataclass
 class SimGwResult:
     gw: int
-    squad: set[int]
-    starting_xi: set[int]
-    captain: int | None
-    effective_captain: int | None
+    squad: set[int]  # the team that played, a free hit's included
+    starting_xi: set[int]  # after substitutions
+    captain: int | None  # who wore the armband, after the vice stepped in
     chip_used: str | None
     hits: int
     transfers_in: set[int]
@@ -95,12 +117,12 @@ class SimGwResult:
     gw_score: int
     bank: int
     free_transfers: int
+    held: bool  # no legal move existed, so the team was left alone
 
 
 @dataclass
 class SeasonResult:
     season: str
-    train_seasons: list[str]
     gw_results: list[SimGwResult] = field(default_factory=list)
 
     @property
@@ -154,297 +176,215 @@ def _player_universe_by_gw(
         .reset_index()
         .dropna(subset=["position", "team_id", "price"])
     )
-    return {gw: sub for gw, sub in full.groupby("gw")}
+    return {gw: sub.astype({"price": int}) for gw, sub in full.groupby("gw")}
 
 
-def _selling_price(now_price: int, purchase_price: int) -> int:
-    if now_price <= purchase_price:
-        return now_price
-    return purchase_price + (now_price - purchase_price) // 2
+def schedule_as_known(fixtures: pd.DataFrame, gw: int) -> pd.DataFrame:
+    """The season's fixture list as a manager saw it at gameweek `gw`.
 
-
-@dataclass
-class PreparedSeason:
-    """Everything simulate_season needs that does NOT depend on optimizer
-    config — trained models' projections, horizon EVs, actuals, universe.
-    Computing this dominates a replay's runtime, so parameter sweeps prepare
-    once and replay many times."""
-
-    season: str
-    train_seasons: list[str]
-    ev_by_gw: pd.DataFrame
-    horizon_ev_by_gw: dict[int, pd.Series]
-    position_by_code: dict[int, str]
-    actual: dict[int, pd.DataFrame]
-    universe: dict[int, pd.DataFrame]
-    max_gw: int
+    The table holds each match where it was finally played, which hands every
+    double gameweek to a replay from day one. FPL numbers matches in their
+    original order, ten a week, so the original week is in the id. A moved match
+    is shown in its new week from ANNOUNCED_AHEAD weeks out; until then it is
+    still in its original week, or in none once that week is close enough for
+    the postponement to be known."""
+    original = (fixtures["fixture_id"] - 1) // 10 + 1
+    far = gw + ANNOUNCED_AHEAD
+    hidden = (fixtures["event"] != original) & (fixtures["event"] >= far)
+    event = fixtures["event"].astype("float64").mask(hidden, original.where(original >= far))
+    return fixtures.assign(event=event).dropna(subset=["event"]).astype({"event": int})
 
 
 def prepare_season(
-    con: duckdb.DuckDBPyConnection,
-    season: str,
-    train_seasons: list[str],
+    con: duckdb.DuckDBPyConnection, season: str, train_seasons: list[str]
 ) -> PreparedSeason:
-    train_df = load_dataset(con, train_seasons)
-    target_df = load_dataset(con, [season])
-
-    minutes_model = minutes.train(train_df)
+    rows = load_dataset(con, [*train_seasons, season])
+    target = rows[rows["season"] == season]
     fixtures = con.execute(
-        f"SELECT * FROM fixtures WHERE season IN ({', '.join(['?'] * len(train_seasons))})",
-        train_seasons,
+        "SELECT * FROM fixtures WHERE season IN (SELECT unnest(?)) ORDER BY season, fixture_id",
+        [[*train_seasons, season]],
     ).df()
-    teams = con.execute("SELECT season, team_id, code FROM teams").df()
-    dc_model = team_goals.fit(fixtures, teams)
-
-    mins_proba = minutes.predict_proba(minutes_model, train_df)
-    tg_lookup = _team_goals_lookup(dc_model, train_df, teams)
-    train_full = points.add_model_features(train_df, mins_proba, tg_lookup)
-    points_models = points.train(train_full)
-
-    preds, target_feat = project_gw(minutes_model, dc_model, points_models, target_df, teams)
-    ev_by_gw = target_feat[["gw", "code", "fixture_id"]].copy()
-    ev_by_gw["ev_points"] = preds["ev_points"]
-    ev_by_gw["q90_points"] = preds["q90_points"]
-
-    # Leak-safe multi-step forecast for the transfer decision's total_ev (see
-    # models/horizon.py): freezes player-form at each decision gw, swaps in the
-    # real fixture context per target gw. Separate from ev_by_gw above, which
-    # stays a single-current-gw projection used for chip planning only.
-    horizon_ev_by_gw = horizon.build_horizon_ev_all_gws(
-        con, minutes_model, dc_model, points_models, season, horizon=HORIZON, decay=DECAY,
-        # in-season Dixon-Coles refit (issue #3): per decision gw, refit on the
-        # train fixtures plus target-season matches finished before that gw
-        refit_train_fixtures=fixtures, refit_teams=teams,
-    )
-
-    position_by_code = dict(zip(target_df["code"], target_df["position"], strict=False))
-    actual = _actual_by_gw(con, season)
+    calendar = fixtures[fixtures["season"] == season]
+    teams = con.execute("SELECT season, team_id, code, strength FROM teams").df()
+    own_teams = teams[teams["season"] == season]
     universe = _player_universe_by_gw(con, season)
-    max_gw = int(target_df["gw"].max())
 
+    forecasts = {}
+    for gw in universe:
+        minutes_model, dc_model, points_models = fit_models(
+            rows[(rows["season"] != season) | (rows["gw"] < gw)],
+            fixtures[(fixtures["season"] != season) | (fixtures["event"] < gw)],
+            teams,
+        )
+        this_week = target[target["gw"] == gw]
+        now = pd.DataFrame(columns=["code", "ev_points", "q90_points"])
+        if len(this_week):  # 2022-23 GW7 was called off
+            now, _ = project_gw(minutes_model, dc_model, points_models, this_week, teams)
+        forecasts[gw] = Forecast(
+            now=now.groupby("code")[["ev_points", "q90_points"]].sum(),
+            ahead=horizon.build_horizon_ev(
+                minutes_model, dc_model, points_models,
+                decision_rows(con, target, season, gw),
+                schedule_as_known(calendar, gw), own_teams,
+                decision_gw=gw, horizon=HORIZON, decay=DECAY,
+                max_gw=int(calendar["event"].max()), per_gw=True,
+            ),
+        )
     return PreparedSeason(
-        season=season, train_seasons=train_seasons, ev_by_gw=ev_by_gw,
-        horizon_ev_by_gw=horizon_ev_by_gw, position_by_code=position_by_code,
-        actual=actual, universe=universe, max_gw=max_gw,
+        season=season, forecasts=forecasts, universe=universe,
+        actual=_actual_by_gw(con, season),
+        position_by_code=dict(zip(target["code"], target["position"], strict=False)),
     )
+
+
+def starting_squads(con: duckdb.DuckDBPyConnection, season: str, n: int = 5) -> list[set[int]]:
+    """`n` GW1 teams for both sides of a comparison to start from: the most-owned
+    £100m squad, then the same with ownership jittered. Never built from a
+    forecast, or each side would start from its own."""
+    pool = con.execute(
+        "SELECT code, position, team_id, value AS price, MAX(selected) AS owned "
+        "FROM player_gw_history WHERE season = ? AND gw = 1 GROUP BY ALL ORDER BY code",
+        [season],
+    ).df()
+    squads = []
+    for seed in range(n):
+        jitter = np.random.default_rng(seed).normal(0, 0.3 if seed else 0, len(pool))
+        pool["total_ev"] = pool["owned"] / 1e5 * np.exp(jitter)
+        squads.append(optimize(OptimizerInput(
+            projections=pool, current_squad=set(), purchase_prices={}, bank=INITIAL_BUDGET,
+            free_transfers=1, chip_mode="wildcard",
+        )).squad)
+    return squads
+
+
+def _decision_frame(
+    universe: pd.DataFrame, forecast: Forecast, gw: int, starts: dict[int, float],
+    captain_q90_weight: float,
+) -> pd.DataFrame:
+    """The optimizer's input, built the way cli.optimize builds it: transfers on
+    the decayed horizon, lineup and armband on this gameweek alone."""
+    ahead, now = forecast.ahead, forecast.now
+    scores = {
+        "total_ev": (ahead * [DECAY ** (g - gw) for g in ahead.columns]).sum(axis=1),
+        "xi_ev": now["ev_points"],
+        "cap_ev": (1 - captain_q90_weight) * now["ev_points"]
+        + captain_q90_weight * now["q90_points"],
+    }
+    mult = universe["code"].map(starts).fillna(1.0)
+    return universe.assign(
+        **{name: universe["code"].map(ev).fillna(0.0) * mult for name, ev in scores.items()}
+    )
+
+
+def _transfer(team: Team, result: OptimizationResult, price: dict[int, int]) -> Team:
+    paid = team.purchase_prices
+    sales = sum(_selling_price(price[c], paid[c]) for c in result.transfers_out)
+    spent = sum(price[c] for c in result.transfers_in)
+    return replace(
+        team, squad=set(result.squad), bank=team.bank + sales - spent,
+        purchase_prices={c: paid.get(c, price[c]) for c in result.squad},
+    )
+
+
+def score_week(
+    lineup: OptimizationResult, points: dict[int, int], minutes: dict[int, int],
+    position_by_code: dict[int, str], chip: str | None = None,
+) -> tuple[int, set[int], int | None]:
+    """(points before hits, the XI after substitutions, who wore the armband)."""
+    played = apply_autosubs(
+        lineup.starting_xi, lineup.bench_order, lineup.bench_gk, lineup.captain,
+        lineup.vice_captain, minutes, position_by_code,
+    )
+    captain = played.effective_captain
+    scoring = lineup.squad if chip == "bboost" else played.final_xi
+    extra = 2 if chip == "3xc" else 1
+    total = sum(points.get(c, 0) for c in scoring) + extra * points.get(captain, 0)
+    return int(total), played.final_xi, captain
 
 
 def simulate_season(
     con: duckdb.DuckDBPyConnection,
-    season: str,
-    train_seasons: list[str],
+    prepared: PreparedSeason,
+    squad: set[int] | None = None,
     use_chips: bool = True,
+    starts_w: float = pipeline.STARTS_PREFERENCE_W,
     transfer_penalty: float = TRANSFER_PENALTY,
     max_hits: int | None = MAX_HITS_PER_GW,
     captain_q90_weight: float = CAPTAIN_Q90_WEIGHT,
     hit_cost: float = DECISION_HIT_COST,
-    prepared: PreparedSeason | None = None,
-    rules: tuple = (),
-    xi_current_gw: bool = True,
 ) -> SeasonResult:
-    if prepared is None:
-        prepared = prepare_season(con, season, train_seasons)
-    ev_by_gw = prepared.ev_by_gw
-    horizon_ev_by_gw = prepared.horizon_ev_by_gw
-    position_by_code = prepared.position_by_code
-    actual = prepared.actual
-    universe = prepared.universe
-    max_gw = prepared.max_gw
+    """One season from `squad` at GW1 (or the app's own draft), every later
+    decision taken by the live code."""
+    result = SeasonResult(season=prepared.season)
+    team = Team()
+    unused = list(CHIP_WINDOWS) if use_chips else []
 
-    chip_plan: list[chip_planner.ChipRecommendation] = []
-    chips_available = {"wildcard": 2, "bboost": 2, "3xc": 2}
-    if use_chips:
-        chip_plan = _plan_chips_for_season(ev_by_gw, universe, max_gw)
-
-    result = SeasonResult(season=season, train_seasons=train_seasons)
-    squad: set[int] = set()
-    purchase_prices: dict[int, int] = {}
-    bank = INITIAL_BUDGET
-    free_transfers = 1
-
-    for gw in range(1, max_gw + 1):
-        if gw not in universe:
-            continue
-        gw_universe = universe[gw].copy()
-        horizon_ev = horizon_ev_by_gw.get(gw, pd.Series(dtype=float))
-        gw_universe["total_ev"] = gw_universe["code"].map(horizon_ev).fillna(0.0)
-        # captain score is CURRENT-gw only (armband pays this week), optionally
-        # q90-blended for ceiling — issue #4. DGW fixtures sum, matching the
-        # optimizer's treatment of total_ev.
-        gw_preds = ev_by_gw[ev_by_gw["gw"] == gw]
-        cap_base = gw_preds.groupby("code")[["ev_points", "q90_points"]].sum()
-        cap_ev = (
-            (1 - captain_q90_weight) * cap_base["ev_points"]
-            + captain_q90_weight * cap_base["q90_points"]
+    for gw, forecast in sorted(prepared.forecasts.items()):
+        universe = prepared.universe[gw]
+        price = dict(zip(universe["code"], universe["price"], strict=True))
+        starts = pipeline.starts_multiplier(con, prepared.season, gw, starts_w)
+        if gw == 1 and squad:
+            bought = {c: price[c] for c in squad}
+            team = Team(set(squad), bought, INITIAL_BUDGET - sum(bought.values()), 0)
+        drafting = not team.squad
+        decision = OptimizerInput(
+            projections=_decision_frame(universe, forecast, gw, starts, captain_q90_weight),
+            current_squad=team.squad, purchase_prices=team.purchase_prices,
+            bank=team.bank, free_transfers=team.free_transfers,
+            chip_mode="wildcard" if drafting else None,
+            hit_cost=hit_cost, transfer_penalty=transfer_penalty,
+            max_hits=0 if gw == 1 else max_hits,
         )
-        gw_universe["cap_ev"] = gw_universe["code"].map(cap_ev).fillna(0.0)
-        if xi_current_gw:  # lineup on this gw's EV, as the live optimize does
-            gw_universe["xi_ev"] = gw_universe["code"].map(cap_base["ev_points"]).fillna(0.0)
-        gw_universe["price"] = gw_universe["price"].astype(int)
 
-        for rule in rules:  # backtest/strategies.py
-            gw_universe = rule(gw, gw_universe)
+        chip = None
+        unused = [w for w in unused if w.stop_gw >= gw]
+        static = universe[["code", "position", "team_id", "price"]]
+        weeks = pipeline.chip_projection_frames(static, forecast.ahead)
+        if unused and gw > 1 and gw in weeks:
+            _, verdicts = chip_planner.decide_chips(
+                unused, weeks, decision, decay=DECAY, static=static, lookahead=HORIZON
+            )
+            play = [w for w in unused
+                    if verdicts[(w.chip, w.start_gw, w.stop_gw)]["advice"] == "play"]
+            if play:
+                chip = play[0].chip
+                unused.remove(play[0])
 
-        is_initial_draft = gw == 1
-
-        chip_mode = None
-        planned_chip_name = None
-        if not is_initial_draft:
-            # GW1 is always a forced "wildcard" optimizer call for the initial
-            # draft (see below) — a bboost/3xc scheduled for GW1 would otherwise
-            # get silently overridden by that but still marked "used", spending
-            # a real chip without ever actually applying it. Skip the lookup
-            # entirely for GW1 so chips_available is only ever decremented when
-            # the chip is genuinely applied.
-            for rec in chip_plan:
-                if rec.gw == gw and chips_available.get(rec.chip, 0) > 0:
-                    planned_chip_name = rec.chip
-                    chip_mode = "bench_boost" if rec.chip == "bboost" else (
-                        "triple_captain" if rec.chip == "3xc" else rec.chip
-                    )
-                    break
-        opt_input = OptimizerInput(
-            projections=gw_universe,
-            current_squad=squad,
-            purchase_prices=purchase_prices,
-            bank=bank,
-            free_transfers=free_transfers,
-            chip_mode="wildcard" if is_initial_draft else chip_mode,
-            hit_cost=hit_cost,
-            transfer_penalty=transfer_penalty,
-            max_hits=max_hits,
-        )
-        opt_result = optimize(opt_input)
-        if opt_result.status != "Optimal":
-            # infeasible (e.g. a player disappeared from the universe) -> keep
-            # the existing squad untouched this GW rather than crash the replay
-            opt_result_squad = squad
-            starting_xi = set()
-            captain = vice_captain = None
-            bench_order: list[int] = []
-            bench_gk = None
-            hits = 0
-            buys: set[int] = set()
-            sells: set[int] = set()
+        if chip == "freehit":
+            week = weeks[gw]
+            week["total_ev"] *= week["code"].map(starts).fillna(1.0)
+            moves = chip_planner.free_hit_team(week, decision, static)
         else:
-            opt_result_squad = opt_result.squad
-            starting_xi = opt_result.starting_xi
-            captain = opt_result.captain
-            vice_captain = opt_result.vice_captain
-            bench_order = opt_result.bench_order
-            bench_gk = opt_result.bench_gk
-            hits = 0 if is_initial_draft else opt_result.hits
-            buys = opt_result.transfers_in
-            sells = opt_result.transfers_out
+            moves = optimize(replace(decision, chip_mode="wildcard")
+                             if chip == "wildcard" else decision)
+        held = moves.status != "Optimal"
+        if held:
+            # e.g. a real transfer left four from one club: FPL lets that team
+            # stand until its next move, so hold it
+            moves = optimize(replace(
+                decision, free_transfers=0, max_hits=0, max_per_club=SQUAD_SIZE))
+            if moves.status != "Optimal":
+                raise RuntimeError(f"{prepared.season} GW{gw}: no legal lineup ({moves.status})")
 
-        price_lookup = dict(zip(gw_universe["code"], gw_universe["price"], strict=False))
-        sale_value = sum(
-            _selling_price(
-                price_lookup.get(c, purchase_prices.get(c, 0)), purchase_prices.get(c, 0)
-            )
-            for c in sells
+        if chip != "freehit":  # a free hit's squad, prices and bank all revert
+            team = _transfer(team, moves, price)
+        if gw == 1:
+            team.free_transfers = 1
+        elif chip not in ("wildcard", "freehit"):  # those weeks carry the count over
+            left = max(0, team.free_transfers - len(moves.transfers_in))
+            team.free_transfers = min(chip_planner.MAX_BANKED_FT, left + 1)
+
+        actual = prepared.actual.get(gw, pd.DataFrame(columns=["code", "total_points", "minutes"]))
+        points, xi, captain = score_week(
+            moves, dict(zip(actual["code"], actual["total_points"], strict=True)),
+            dict(zip(actual["code"], actual["minutes"], strict=True)),
+            prepared.position_by_code, chip,
         )
-        buy_cost = sum(price_lookup.get(c, 0) for c in buys)
-        bank = bank - buy_cost + sale_value
-        for c in buys:
-            purchase_prices[c] = price_lookup.get(c, 0)
-        for c in sells:
-            purchase_prices.pop(c, None)
-        squad = opt_result_squad
-
-        actual_gw = actual.get(gw, pd.DataFrame(columns=["code", "total_points", "minutes"]))
-        points_by_code = dict(zip(actual_gw["code"], actual_gw["total_points"], strict=False))
-        minutes_by_code = dict(zip(actual_gw["code"], actual_gw["minutes"], strict=False))
-
-        autosub = apply_autosubs(
-            starting_xi, bench_order, bench_gk, captain, vice_captain,
-            minutes_by_code, position_by_code,
-        )
-        gw_score = 0
-        for code in autosub.final_xi:
-            base = points_by_code.get(code, 0)
-            multiplier = 1
-            if code == autosub.effective_captain:
-                multiplier = 3 if chip_mode == "triple_captain" else 2
-            gw_score += base * multiplier
-        if chip_mode == "bench_boost":
-            bench_codes = [c for c in bench_order if c is not None]
-            if bench_gk is not None:
-                bench_codes.append(bench_gk)
-            for code in bench_codes:
-                if code not in autosub.final_xi:
-                    gw_score += points_by_code.get(code, 0)
-        gw_score -= 4 * hits
-
-        if is_initial_draft:
-            free_transfers = 1
-        elif chip_mode != "wildcard":  # a wildcard week carries the count over
-            n_buys = len(buys)
-            free_transfers = min(5, max(0, free_transfers - n_buys) + 1)
-
-        if planned_chip_name is not None:
-            chips_available[planned_chip_name] -= 1
-
-        result.gw_results.append(
-            SimGwResult(
-                gw=gw, squad=set(squad), starting_xi=set(autosub.final_xi),
-                captain=captain, effective_captain=autosub.effective_captain,
-                chip_used=chip_mode if not is_initial_draft else None,
-                hits=hits, transfers_in=set(buys), transfers_out=set(sells),
-                gw_score=gw_score, bank=bank, free_transfers=free_transfers,
-            )
-        )
-
+        hits = 0 if drafting else moves.hits
+        result.gw_results.append(SimGwResult(
+            gw=gw, squad=set(moves.squad), starting_xi=xi, captain=captain, chip_used=chip,
+            hits=hits, transfers_in=set(moves.transfers_in),
+            transfers_out=set(moves.transfers_out), gw_score=points - 4 * hits,
+            bank=team.bank, free_transfers=team.free_transfers, held=held,
+        ))
     return result
-
-
-def _plan_chips_for_season(
-    ev_by_gw: pd.DataFrame, universe: dict[int, pd.DataFrame], max_gw: int
-) -> list[chip_planner.ChipRecommendation]:
-    """Fires bench_boost/triple_captain on the LAST valid gameweek of each half
-    window — deliberately not an attempt at *optimal* within-window timing.
-
-    An earlier version picked the best gameweek within each window by comparing
-    every candidate gameweek's own ev_by_gw row — which has the exact same
-    look-ahead problem as the transfer-decision bug this module's docstring
-    describes: a decision conceptually made "at the start of the half" was
-    reading gameweek rows whose rolling-form features reflect real match
-    outcomes from the gameweeks between the start of the half and that
-    candidate — information not actually available yet. A genuinely walk-forward
-    fix (fire when the CURRENT gameweek's own leak-safe value clears a
-    training-data-derived threshold, else hold) is real follow-up work; given
-    the core transfer-decision leak was the dominant driver of an inflated
-    backtest score and is what this pass prioritized fixing, chip timing was
-    simplified to something trivially leak-safe instead of shipping a second,
-    less-tested walk-forward heuristic under the same time pressure. "Use it or
-    lose it on expiry" is also genuine real-world FPL behavior, not just a
-    placeholder — many managers do exactly this.
-    """
-    recs: list[chip_planner.ChipRecommendation] = []
-    halves = [(1, min(19, max_gw)), (20, max_gw)] if max_gw > 19 else [(1, max_gw)]
-    for start, stop in halves:
-        if start > stop:
-            continue
-        gws_with_data = [
-            gw for gw in range(start, stop + 1) if len(ev_by_gw[ev_by_gw["gw"] == gw]) > 0
-        ]
-        if not gws_with_data:
-            continue
-        # staggered, not simultaneous: firing both chips on the identical gw
-        # would mean only the first-checked one (see simulate_season's chip_plan
-        # lookup) ever actually fires, silently wasting the other every half.
-        bboost_gw = gws_with_data[-1]
-        xc_gw = gws_with_data[-2] if len(gws_with_data) >= 2 else gws_with_data[-1]
-
-        bboost_top = (
-            ev_by_gw[ev_by_gw["gw"] == bboost_gw].groupby("code")["ev_points"].sum()
-        ).sort_values(ascending=False)
-        bboost_ev = bboost_top.tail(4).sum() if len(bboost_top) >= 4 else 0.0
-        recs.append(chip_planner.ChipRecommendation("bboost", bboost_gw, bboost_ev))
-
-        xc_top = (
-            ev_by_gw[ev_by_gw["gw"] == xc_gw].groupby("code")["ev_points"].sum()
-        ).sort_values(ascending=False)
-        captain_ev = xc_top.iloc[0] if len(xc_top) > 0 else 0.0
-        recs.append(chip_planner.ChipRecommendation("3xc", xc_gw, captain_ev))
-    return recs

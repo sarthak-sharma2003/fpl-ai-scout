@@ -5,9 +5,11 @@ from __future__ import annotations
 
 from dataclasses import replace
 
+import numpy as np
 import pandas as pd
 import pytest
 
+from fplscout.decide import optimizer
 from fplscout.decide.optimizer import (
     DEFAULT_HIT_COST,
     OptimizerInput,
@@ -555,3 +557,28 @@ def test_backup_keeper_never_takes_an_outfield_autosub_slot():
     assert result.bench_gk == 2
     assert 2 not in result.bench_order
     assert result.bench_order == [24, 14, 32]  # 1.5, 1, 0.5: best first
+
+
+def test_dropping_dominated_players_never_costs_a_point(monkeypatch):
+    """The fast solve against the full one, on random leagues and squads."""
+    slots = np.repeat(["GKP", "DEF", "MID", "FWD"], [40, 100, 100, 60])
+    for seed in range(4):
+        rng = np.random.default_rng(seed)
+        n = len(slots)
+        price = rng.integers(40, 90, n)
+        ev = (price / 10 * rng.uniform(0, 1, n)).round(1)
+        league = pd.DataFrame({
+            "code": range(n), "position": slots, "team_id": np.arange(n) % 20, "price": price,
+            "total_ev": ev, "cap_ev": (ev * rng.uniform(0.5, 1.5, n)).round(1),
+        })
+        last_month = league.assign(total_ev=rng.permutation(ev))
+        owned = optimize(OptimizerInput(last_month, set(), {}, 1000, 1, "wildcard")).squad
+        for chip in (None, "wildcard", "bench_boost"):
+            inp = OptimizerInput(league, owned, {}, 5, 2, chip, hit_cost=6,
+                                 transfer_penalty=1.5, max_hits=1)
+            fast = optimize(inp)
+            assert len(optimizer._drop_dominated(inp)) < n
+            with monkeypatch.context() as m:
+                m.setattr(optimizer, "_drop_dominated", lambda i: i.projections)
+                full = optimize(inp)
+            assert fast.objective_value == pytest.approx(full.objective_value, abs=1e-6)

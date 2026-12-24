@@ -142,6 +142,20 @@ def project_gw(
     return preds, feat
 
 
+def fit_models(
+    train_df: pd.DataFrame, fixtures: pd.DataFrame, teams: pd.DataFrame
+) -> tuple[object, team_goals.DixonColesModel, dict]:
+    """(minutes, team goals, points) models from the rows and fixtures given.
+    The one training path: the live app and the season replay both call it."""
+    minutes_model = minutes.train(train_df)
+    dc_model = team_goals.fit(fixtures, teams)
+    train_full = points.add_model_features(
+        train_df, minutes.predict_proba(minutes_model, train_df),
+        _team_goals_lookup(dc_model, train_df, teams),
+    )
+    return minutes_model, dc_model, points.train(train_full)
+
+
 def _rmse(y_true: pd.Series, y_pred: pd.Series) -> float:
     mask = y_true.notna() & y_pred.notna()
     return float(np.sqrt(np.mean((y_true[mask] - y_pred[mask]) ** 2)))
@@ -206,24 +220,17 @@ def run_for_split(
     train_df = load_dataset(con, train_seasons)
     holdout_df = load_dataset(con, [holdout_season])
 
-    minutes_model = minutes.train(train_df)
-    train_mins_proba = minutes.predict_proba(minutes_model, train_df)
-    holdout_mins_proba = minutes.predict_proba(minutes_model, holdout_df)
-
     fixtures = con.execute(
         f"SELECT * FROM fixtures WHERE season IN ({', '.join(['?'] * len(train_seasons))})",
         train_seasons,
     ).df()
     teams = con.execute("SELECT season, team_id, code FROM teams").df()
-    dc_model = team_goals.fit(fixtures, teams)
+    minutes_model, dc_model, points_models = fit_models(train_df, fixtures, teams)
 
-    train_tg_lookup = _team_goals_lookup(dc_model, train_df, teams)
-    holdout_tg_lookup = _team_goals_lookup(dc_model, holdout_df, teams)
-
-    train_full = points.add_model_features(train_df, train_mins_proba, train_tg_lookup)
-    holdout_full = points.add_model_features(holdout_df, holdout_mins_proba, holdout_tg_lookup)
-
-    points_models = points.train(train_full)
+    holdout_mins_proba = minutes.predict_proba(minutes_model, holdout_df)
+    holdout_full = points.add_model_features(
+        holdout_df, holdout_mins_proba, _team_goals_lookup(dc_model, holdout_df, teams)
+    )
     preds = points.predict(points_models, holdout_full)
     gain_share = points.feature_gain_by_column(points_models)
 

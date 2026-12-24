@@ -22,6 +22,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
 
+import numpy as np
 import pandas as pd
 import pulp
 
@@ -97,11 +98,34 @@ def _selling_price(now_price: int, purchase_price: int) -> int:
     return purchase_price + profit // 2
 
 
+def _drop_dominated(inp: OptimizerInput) -> pd.DataFrame:
+    """The projections without players no best squad needs: the same score solves
+    about three times faster.
+
+    A player goes when eight other clubs each have someone in his position who is
+    no dearer and no worse on every score. The other 14 picks can rule out seven
+    of those clubs at most (three clubs at the cap of three, four team-mates in
+    his position), so there is always someone at least as good to take instead."""
+    df = inp.projections.reset_index(drop=True)
+    if inp.xi_excluded:
+        return df
+    keep = df["code"].isin(inp.current_squad).to_numpy(copy=True)
+    for _, d in df.groupby("position"):
+        scores = d[[c for c in ("total_ev", "cap_ev") if c in d]].to_numpy()
+        price, order = d["price"].to_numpy(), np.arange(len(d))
+        # [q, p]: q at least as good as p; of two equals only the later one can go
+        beats = (scores[:, None] >= scores[None]).all(axis=2) & (price[:, None] <= price[None])
+        beats &= ~beats.T | (order[:, None] < order[None])
+        clubs = pd.get_dummies(d["team_id"]).to_numpy(dtype=int)
+        keep[d.index] |= ((beats.T.astype(int) @ clubs) > 0).sum(axis=1) < 8
+    return df[keep]
+
+
 def optimize(inp: OptimizerInput) -> OptimizationResult:
     if inp.chip_mode not in CHIP_MODES:
         raise ValueError(f"unknown chip_mode {inp.chip_mode!r}")
 
-    df = inp.projections.set_index("code", drop=False)
+    df = _drop_dominated(inp).set_index("code", drop=False)
     codes = list(df.index)
     ev = df["total_ev"].to_dict()
     # Captain score (issue #4): the armband pays out THIS gameweek only, so its

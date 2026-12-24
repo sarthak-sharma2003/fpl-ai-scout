@@ -1,5 +1,5 @@
 """fplscout CLI entrypoints:
-refresh | train | backtest | project | optimize | preflight | publish | report | kickoff.
+refresh | train | project | optimize | preflight | publish | report | kickoff.
 
 `kickoff` is the season-reset / full-chain one-shot; `report` is the weekly op;
 `preflight` is the sanity gate both run before anything is trusted or published.
@@ -358,50 +358,6 @@ def train(settings_path: Path = typer.Option(DEFAULT_SETTINGS_PATH, "--settings"
             "iterate before building downstream phases."
         )
         raise typer.Exit(code=1)
-
-
-@app.command()
-def backtest(settings_path: Path = typer.Option(DEFAULT_SETTINGS_PATH, "--settings")) -> None:
-    """Full-season replay — plan §Phase6 go/no-go gate.
-
-    Runs both required samples (2024-25 primary, 2025-26 secondary), each
-    training fresh on seasons strictly before the replayed one. Writes a
-    markdown report to data/reports/. Does not gate on the plan's stated 2400
-    figure — that bar assumed a legitimate ep_next feature that historical
-    data doesn't have (see models/points.py); judge the totals against the
-    real benchmarks the report prints instead.
-    """
-    from fplscout.backtest.report import render_report
-    from fplscout.backtest.simulator import simulate_season
-
-    settings = load_settings(settings_path)
-    duckdb_path = REPO_ROOT / settings["paths"]["duckdb"]
-    con = db.connect(duckdb_path)
-
-    typer.echo("Replaying 2024-25 (primary)...")
-    primary = simulate_season(
-        con, season="2024-25", train_seasons=["2021-22", "2022-23", "2023-24"]
-    )
-    typer.echo(f"  {primary.total_points:.0f} pts")
-
-    typer.echo("Replaying 2025-26 (secondary)...")
-    secondary = simulate_season(
-        con,
-        season="2025-26",
-        train_seasons=["2021-22", "2022-23", "2023-24", "2024-25"],
-    )
-    typer.echo(f"  {secondary.total_points:.0f} pts")
-    con.close()
-
-    report_text = render_report([primary, secondary])
-    reports_dir = REPO_ROOT / "data" / "reports"
-    reports_dir.mkdir(parents=True, exist_ok=True)
-    from datetime import UTC, datetime
-
-    version = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
-    report_path = reports_dir / f"phase6_backtest_{version}.md"
-    report_path.write_text(report_text)
-    typer.echo(f"Report written to {report_path}")
 
 
 @app.command()

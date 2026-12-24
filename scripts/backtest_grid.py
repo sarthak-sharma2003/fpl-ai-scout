@@ -1,118 +1,113 @@
-"""One season replay, prepared once, simulated under a grid of decision configs.
+"""Replay one season under a grid of setups, from several starting squads.
 
     python scripts/backtest_grid.py --season 2024-25 \
-        --prep '{"DECAY": 0.9}' \
-        --grid '[{}, {"captain_q90_weight": 0.0}, {"rules": ["starts_w50"]}]' \
-        --out data/reports/bt/2024-25_decay0.9.json
+        --prep '[{}, {"SEED": 1}]' \
+        --grid '[{}, {"use_chips": false}, {"starts_w": 0.0}]' \
+        --out data/reports/bt/2024-25.json
 
-`--prep` overrides simulator module constants that shape the EV the season is
-prepared with (DECAY, HORIZON), the model seed (SEED), the minutes model
-(MINUTES: {"params": {...}, "rounds": n}) or the feature set (DROP_FEATURES:
-[...]); `--grid` entries are simulate_season keyword
-overrides, which are cheap because they reuse the prepared season. Run by
-.github/workflows/backtest.yml as a matrix; also runnable locally.
+`--prep` entries change the forecast: a simulator constant (DECAY, HORIZON), the
+model seed (SEED), the minutes model (MINUTES: {"params": {...}, "rounds": n}) or
+the feature set (DROP_FEATURES: [...]). Each costs 38 trainings, so the result is
+kept beside `--out` and reused. `--grid` entries are simulate_season arguments
+and are cheap. The first of each is the live app, the one the others must beat.
 
-Remember ROADMAP §2.4-2.5: tune on 2023-24/2024-25, validate on 2025-26 once,
-and +-60 season points is noise -- read paired per-GW differences, not totals.
+Read the result with scripts/backtest_report.py. Setups being compared must come
+from ONE run: LightGBM repeats bit for bit only on identical hardware, and a
+0.001 change in one input moves a single season path by 60 points.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
+import pickle
 import time
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import duckdb
 
 from fplscout.backtest import simulator as sim
-from fplscout.backtest.strategies import load_history, make_rules
+from fplscout.backtest.averages import average_scores
 from fplscout.models import dataset, minutes, points
 
 SEASONS = ["2021-22", "2022-23", "2023-24", "2024-25", "2025-26", "2026-27"]
 
 
-def _apply_prep(prep_over: dict, defaults: tuple) -> None:
-    """Reset every override to its default, then apply this prep's."""
-    (sim_defaults, lgb_defaults, rounds_default, cond_defaults,
-     feat_defaults, all_feat_defaults) = defaults
-    for k, v in sim_defaults.items():
-        setattr(sim, k, v)
-    minutes.LGB_PARAMS.clear()
-    minutes.LGB_PARAMS.update(lgb_defaults)
-    minutes.NUM_BOOST_ROUND = rounds_default
-    points.COND_PARAMS.clear()
-    points.COND_PARAMS.update(cond_defaults)
-    # in place: minutes/points hold references to these very lists
-    dataset.FEATURE_COLUMNS[:] = feat_defaults
-    points.ALL_FEATURE_COLUMNS[:] = all_feat_defaults
-    for k, v in prep_over.items():
-        if k == "SEED":          # model bagging seed, for multi-seed evaluation
+def _apply_prep(prep: dict) -> None:
+    """Change this process's modules for one prep; workers and preps start clean."""
+    for k, v in prep.items():
+        if k == "SEED":
             points.set_seed(int(v))
-            continue
-        if k == "DROP_FEATURES":  # ablation: train every model without these columns
+        elif k == "DROP_FEATURES":  # in place: the models hold these very lists
             for cols in (dataset.FEATURE_COLUMNS, points.ALL_FEATURE_COLUMNS):
                 cols[:] = [c for c in cols if c not in v]
-            continue
-        if k == "MINUTES":       # minutes-model overrides {"params": {...}, "rounds": n}
+        elif k == "MINUTES":
             minutes.LGB_PARAMS.update(v.get("params", {}))
-            if "rounds" in v:
-                minutes.NUM_BOOST_ROUND = int(v["rounds"])
+            minutes.NUM_BOOST_ROUND = int(v.get("rounds", minutes.NUM_BOOST_ROUND))
         else:
             setattr(sim, k, v)
 
 
-def _run(con, season, train, prepared, rules_by_name, prep_over, cfg) -> dict:
-    kw = {k: v for k, v in cfg.items() if k != "rules"}
-    if cfg.get("rules"):
-        kw["rules"] = tuple(rules_by_name[n] for n in cfg["rules"])
-    r = sim.simulate_season(con, season, train, prepared=prepared, **kw)
-    cap = 0
-    for g in r.gw_results:
-        act = prepared.actual.get(g.gw)
-        if act is not None and g.effective_captain is not None:
-            cap += int(act.loc[act["code"] == g.effective_captain, "total_points"].sum())
-    print(season, prep_over, cfg, r.total_points, flush=True)
+def prepare(db: str, season: str, prep: dict, path: Path) -> None:
+    if path.exists():
+        return
+    _apply_prep(prep)
+    t0 = time.time()
+    con = duckdb.connect(db, read_only=True)
+    prepared = sim.prepare_season(con, season, SEASONS[: SEASONS.index(season)])
+    path.write_bytes(pickle.dumps(prepared))
+    print(season, prep, f"prepared in {time.time() - t0:.0f}s", flush=True)
+
+
+def replay(db: str, prep: dict, path: Path, cfg: dict, n: int, squad: set[int]) -> dict:
+    _apply_prep(prep)
+    prepared = pickle.loads(path.read_bytes())
+    r = sim.simulate_season(duckdb.connect(db, read_only=True), prepared, squad, **cfg)
+    points_by_gw = {gw: dict(zip(d["code"], d["total_points"], strict=True))
+                    for gw, d in prepared.actual.items()}
+    print(r.season, prep, cfg, "squad", n, r.total_points, flush=True)
     return {
-        "prep": prep_over, "cfg": cfg, "total": r.total_points,
+        "prep": prep, "cfg": cfg, "squad": n,
+        "gw_scores": [g.gw_score for g in r.gw_results],
         "hits": sum(g.hits for g in r.gw_results),
-        "transfers": sum(len(g.transfers_in) for g in r.gw_results[1:]),
-        "captain_pts": cap, "gw_scores": [g.gw_score for g in r.gw_results],
+        "transfers": sum(len(g.transfers_in) for g in r.gw_results
+                         if g.chip_used not in ("wildcard", "freehit")),
+        "captain_points": sum(int(points_by_gw.get(g.gw, {}).get(g.captain, 0))
+                              for g in r.gw_results),
+        "chips": {f"{g.chip_used} GW{g.gw}": g.gw_score for g in r.gw_results if g.chip_used},
+        "held": [g.gw for g in r.gw_results if g.held],
     }
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--season", required=True)
-    ap.add_argument("--prep", default="{}")
+    ap.add_argument("--season", required=True, choices=SEASONS[1:])
+    ap.add_argument("--prep", default="[{}]")
     ap.add_argument("--grid", default="[{}]")
+    ap.add_argument("--squads", type=int, default=5)
     ap.add_argument("--db", default="data/fpl.duckdb")
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--workers", type=int, default=os.cpu_count() or 1)
+    ap.add_argument("--out", required=True, type=Path)
     a = ap.parse_args()
-    # One prep object, or a list of them run one after another in this process
-    # -- on the same machine, which is what makes their per-GW diffs paired:
-    # LightGBM is only bit-reproducible on identical hardware, and CI runners
-    # differ (identical configs diverged from GW1 across jobs, 2026-10-13).
-    preps = json.loads(a.prep)
-    preps = preps if isinstance(preps, list) else [preps]
-    defaults = ({k: getattr(sim, k) for k in dir(sim) if k.isupper()},
-                dict(minutes.LGB_PARAMS), minutes.NUM_BOOST_ROUND,
-                dict(points.COND_PARAMS),
-                list(dataset.FEATURE_COLUMNS), list(points.ALL_FEATURE_COLUMNS))
-    t0 = time.time()
+    a.out.parent.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect(a.db, read_only=True)
-    train = SEASONS[: SEASONS.index(a.season)]
-    rules_by_name = make_rules(load_history(con, a.season))
-    results = []
-    for prep_over in preps:
-        _apply_prep(prep_over, defaults)
-        prepared = sim.prepare_season(con, a.season, train)
-        for cfg in json.loads(a.grid):
-            results.append(_run(con, a.season, train, prepared, rules_by_name,
-                                prep_over, cfg))
-    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(a.out).write_text(json.dumps({"season": a.season, "secs": time.time() - t0,
-                                       "results": results}))
+    squads = sim.starting_squads(con, a.season, a.squads)
+    average = average_scores(con, a.season)
+    con.close()
+
+    preps = [(prep, a.out.with_name(f"{a.out.stem}_prep{i}.pkl"))
+             for i, prep in enumerate(json.loads(a.prep))]
+    # a fresh process per prep, so one prep's overrides never reach the next
+    with ProcessPoolExecutor(1, max_tasks_per_child=1) as one:
+        list(one.map(prepare, *zip(*[(a.db, a.season, *p) for p in preps], strict=True)))
+    jobs = [(a.db, *p, cfg, n, s) for p in preps for cfg in json.loads(a.grid)
+            for n, s in enumerate(squads)]
+    with ProcessPoolExecutor(a.workers, max_tasks_per_child=1) as pool:
+        results = list(pool.map(replay, *zip(*jobs, strict=True)))
+    a.out.write_text(json.dumps(
+        {"season": a.season, "average": average, "results": results}))
 
 
 if __name__ == "__main__":

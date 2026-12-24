@@ -29,9 +29,9 @@ import pandas as pd
 
 from fplscout.gameweek import decision_gameweek
 from fplscout.ingest import lineups
-from fplscout.models import horizon, minutes, points, team_goals
-from fplscout.models.dataset import load_dataset
-from fplscout.models.train import _team_goals_lookup, project_gw
+from fplscout.models import horizon, team_goals
+from fplscout.models.dataset import decision_rows, load_dataset
+from fplscout.models.train import fit_models, project_gw
 
 ALL_SEASONS = ["2021-22", "2022-23", "2023-24", "2024-25", "2025-26"]
 HORIZON = 8
@@ -67,16 +67,9 @@ def train_production(con: duckdb.DuckDBPyConnection, models_dir: Path) -> Produc
         ).fetchall()
     ]
     train_df = load_dataset(con, seasons)
-    minutes_model = minutes.train(train_df)
-
     fixtures = con.execute("SELECT * FROM fixtures").df()
     teams = con.execute("SELECT season, team_id, code FROM teams").df()
-    dc_model = team_goals.fit(fixtures, teams)
-
-    mins_proba = minutes.predict_proba(minutes_model, train_df)
-    tg_lookup = _team_goals_lookup(dc_model, train_df, teams)
-    train_full = points.add_model_features(train_df, mins_proba, tg_lookup)
-    points_models = points.train(train_full)
+    minutes_model, dc_model, points_models = fit_models(train_df, fixtures, teams)
 
     version = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     models_dir.mkdir(parents=True, exist_ok=True)
@@ -135,7 +128,7 @@ def latest_reference_point(con: duckdb.DuckDBPyConnection) -> tuple[str, int]:
     return row[0], row[1]
 
 
-# Explicit preference for starters (backtest/strategies.py::starts_weight):
+# Explicit preference for starters (a season replay sweeps it as `starts_w`):
 # EV x ((1 - w) + w * start share over the player's last 5 club gameweeks).
 # The manager's call ("the guy who starts beats a couple more expected
 # minutes"), then tested: tuning seasons 2022-23..2024-25 +0.55/GW (±1.15) at
@@ -150,10 +143,9 @@ def starts_multiplier(
 ) -> dict[int, float]:
     """code -> EV multiplier favouring players who actually start.
 
-    Same rule as the backtest's starts_weight: start share over each player's
-    last STARTS_WINDOW gameweeks before `gw` (this season), 0.5 for a player
-    with none (unknown is not nailed). Empty (no change) when w is 0 or the
-    season has no played gameweek yet."""
+    Start share over each player's last STARTS_WINDOW gameweeks before `gw`
+    (this season), 0.5 for a player with none (unknown is not nailed). Empty
+    (no change) when w is 0 or the season has no played gameweek yet."""
     if w <= 0:
         return {}
     hist = con.execute(
@@ -570,7 +562,7 @@ def live_horizon_ev(
     if max_gw is None or max_gw <= gw:
         return None
     season_df = load_dataset(con, [season], require_targets=False)
-    base_rows = season_df[season_df["gw"] == gw]
+    base_rows = decision_rows(con, season_df, season, gw)
     fixtures = con.execute("SELECT * FROM fixtures WHERE season = ?", [season]).df()
     teams = con.execute(
         "SELECT season, team_id, code, strength FROM teams WHERE season = ?", [season]

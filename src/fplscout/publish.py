@@ -17,7 +17,6 @@ from __future__ import annotations
 
 import json
 import subprocess
-from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -29,7 +28,6 @@ from fplscout.decide import chip_planner
 from fplscout.decide.optimizer import (
     DEFAULT_HIT_COST,
     OptimizerInput,
-    optimize,
     top_alternative_moves,
 )
 from fplscout.decide.squad_state import load_state
@@ -598,14 +596,11 @@ def _chip_plan_by_id(
         max_hits=MAX_HITS_PER_GW,
     )
     candidate_windows = list(window_by_id.values())
-    ev_by_chip_gw = chip_planner.evaluate_chip_windows(
+    static = ref[["code", "position", "team_id", "price"]]
+    recs, verdicts = chip_planner.decide_chips(
         candidate_windows, projections_by_gw, base_input, decay=pipeline.DECAY,
-        static=ref[["code", "position", "team_id", "price"]], lookahead=pipeline.HORIZON,
+        static=static, lookahead=pipeline.HORIZON,
     )
-    recs = chip_planner.plan_chips(candidate_windows, ev_by_chip_gw)
-    current_gw = min(projections_by_gw) if projections_by_gw else None
-    verdicts = (chip_planner.chip_verdicts(current_gw, candidate_windows, ev_by_chip_gw, recs)
-                if current_gw is not None else {})
     plan_by_id, verdict_by_id = {}, {}
     for chip_id, window in window_by_id.items():
         for rec in recs:
@@ -620,9 +615,10 @@ def _chip_plan_by_id(
     if any(chip == "freehit" and v["advice"] == "play"
            for (chip, *_), v in verdicts.items()):
         # picked on the lineup score, like the weekly XI
-        week = projections_by_gw[current_gw].merge(ref[["code", "ev_points", "xi_ev"]], on="code")
-        week["total_ev"] *= (week["xi_ev"] / week["ev_points"]).fillna(1.0)
-        fh = optimize(replace(base_input, projections=week, chip_mode="free_hit"))
+        week = projections_by_gw[min(projections_by_gw)]
+        share = week["code"].map(ref.set_index("code").eval("xi_ev / ev_points")).fillna(1.0)
+        week = week.assign(total_ev=week["total_ev"] * share)
+        fh = chip_planner.free_hit_team(week, base_input, static)
         team = {"squad": sorted(fh.squad), "starting_xi": sorted(fh.starting_xi),
                 "captain_code": fh.captain, "vice_captain_code": fh.vice_captain}
     return plan_by_id, verdict_by_id, team

@@ -1,32 +1,29 @@
 name: Backtest sweep
 
-# On demand: replay seasons under a grid of decision configs, one matrix job
-# per season (all preps on the same runner, the default) or per (season,
-# prep), in parallel, then aggregate into one markdown table on
-# the `backtest-results` branch (results/<run_id>.md + raw JSON). See
-# scripts/backtest_grid.py / backtest_report.py. Tuning discipline: sweep on
-# 2023-24/2024-25; run 2025-26 once for the chosen config.
+# On demand: replay seasons under a grid of setups, one job per season, then
+# write the verdict table to the `backtest-results` branch
+# (results/<run_id>.md + raw JSON). See scripts/backtest_grid.py and
+# backtest_report.py. A change ships only on a SHIP verdict over the four
+# default seasons. The prepared forecasts are kept as artifacts for two weeks:
+# download them to replay decision-only changes without training again.
 on:
   workflow_dispatch:
     inputs:
       seasons:
         description: JSON list of seasons
-        default: '["2023-24", "2024-25"]'
+        default: '["2022-23", "2023-24", "2024-25", "2025-26"]'
       preps:
-        description: JSON list of simulator constant overrides (one job each)
+        description: JSON list of forecast overrides (38 trainings each)
         default: '[{}]'
       grid:
-        description: JSON list of simulate_season overrides (all run per job)
+        description: JSON list of simulate_season overrides (cheap)
         default: '[{}]'
+      squads:
+        description: starting squads per season
+        default: "5"
       label:
         description: short name for this sweep
         default: sweep
-      pair_on_runner:
-        description: >-
-          run every prep of a season in ONE job (same machine, so per-GW diffs
-          are truly paired; slower). LightGBM is only bit-reproducible on
-          identical hardware and runners differ.
-        default: "true"
 
 permissions:
   contents: write
@@ -39,9 +36,6 @@ jobs:
       max-parallel: 20
       matrix:
         season: ${{ fromJSON(inputs.seasons) }}
-        # paired: one entry holding the whole list (backtest_grid.py runs a
-        # list of preps one after another); unpaired: one job per prep
-        prep: ${{ inputs.pair_on_runner == 'true' && fromJSON(format('[{0}]', inputs.preps)) || fromJSON(inputs.preps) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -61,16 +55,21 @@ jobs:
         run: fplscout refresh > /dev/null
       - name: Replay
         env:
-          PREP: ${{ toJSON(matrix.prep) }}
+          PREP: ${{ inputs.preps }}
           GRID: ${{ inputs.grid }}
         run: |
           python scripts/backtest_grid.py --season "${{ matrix.season }}" \
-            --prep "$PREP" --grid "$GRID" \
-            --out "out/${{ matrix.season }}_${{ strategy.job-index }}.json"
+            --prep "$PREP" --grid "$GRID" --squads "${{ inputs.squads }}" \
+            --out "out/${{ matrix.season }}.json"
       - uses: actions/upload-artifact@v4
         with:
-          name: bt-${{ matrix.season }}-${{ strategy.job-index }}
-          path: out/
+          name: bt-${{ matrix.season }}
+          path: out/*.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prep-${{ matrix.season }}
+          path: out/*.pkl
+          retention-days: 14
 
   report:
     needs: replay
@@ -84,6 +83,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: out
+          pattern: bt-*
       - name: Aggregate and push to backtest-results
         run: |
           url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"

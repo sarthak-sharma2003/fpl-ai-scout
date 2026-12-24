@@ -118,6 +118,31 @@ def load_dataset(
     return df
 
 
+def decision_rows(
+    con: duckdb.DuckDBPyConnection, season_df: pd.DataFrame, season: str, gw: int
+) -> pd.DataFrame:
+    """The form each player takes into a decision at `gw`: this gameweek's rows,
+    plus the latest earlier row of everyone whose club has no match this week.
+    Those players have no row at `gw`, and without one a blank week reads as
+    zero points for the whole horizon and sells them (Salah, 2024-25 GW29).
+    Their availability is refreshed to this deadline's."""
+    now = season_df[season_df["gw"] == gw]
+    before = season_df[season_df["gw"] < gw]
+    blank = before[~before["team_id"].isin(now["team_id"]) & ~before["code"].isin(now["code"])]
+    blank = blank.drop_duplicates("code", keep="last")
+    if blank.empty:
+        return now
+    signals = con.execute(
+        "SELECT code, status_risk AS pd_status_risk, chance_playing AS pd_chance, "
+        "has_news AS pd_has_news, ep_next AS pd_ep_next "
+        "FROM predeadline_signals WHERE season = ? AND gw = ?",
+        [season, gw],
+    ).df().set_index("code").astype("float64").fillna(-1.0)
+    fresh = signals.reindex(blank["code"]).set_axis(blank.index)
+    blank[signals.columns] = fresh.fillna(blank[signals.columns])
+    return pd.concat([now, blank], ignore_index=True)
+
+
 def minutes_class(minutes: pd.Series) -> pd.Series:
     """0 = didn't play, 1 = played 1-59, 2 = played 60+."""
     return pd.cut(

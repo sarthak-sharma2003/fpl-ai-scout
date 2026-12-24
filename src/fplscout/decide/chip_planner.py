@@ -34,13 +34,6 @@ from fplscout.decide.optimizer import (
     optimize,
 )
 
-# A wildcard's value is the squad you keep afterwards, so it is scored over this
-# many weeks from the candidate GW. Fixed, so every candidate is judged on the
-# same span (a truncated span would favour early weeks by construction).
-# Kept for the single-solve comparator `wildcard_ev`; evaluate_chip_windows now
-# prices the wildcard by simulating both paths (simulate_wildcard_gains).
-WILDCARD_LOOKAHEAD = 4
-
 # FPL since 2024-25: free transfers bank up to five, and a wildcard or free hit
 # keeps the ones you had banked.
 MAX_BANKED_FT = 5
@@ -229,6 +222,9 @@ def evaluate_chip_windows(
     """
     ev_by_chip_gw: dict[tuple[str, int], float] = {}
     wc_gains: dict[int, float] | None = None
+    if static is None and projections_by_gw:
+        static = pd.concat([f[_STATIC] for f in projections_by_gw.values()])
+    normal: dict[int, OptimizationResult] = {}  # the no-chip week, shared by the chips
     for window in chip_windows:
         if window.chip == "wildcard":
             if wc_gains is None:
@@ -242,14 +238,18 @@ def evaluate_chip_windows(
         for gw in range(window.start_gw, window.stop_gw + 1):
             if gw not in projections_by_gw:
                 continue
-            gw_projections = projections_by_gw[gw]
+            # owned players whose club blanks that week stay in at zero EV: absent,
+            # they would leave for free and take their sale value with them
+            gw_projections = with_owned(projections_by_gw[gw], base_input.current_squad, static)
             ev_by_code = dict(
                 zip(gw_projections["code"], gw_projections["total_ev"], strict=True)
             )
             # the caller's transfer rules (hit cost, penalty, hit cap) carry
             # through, so chip and no-chip weeks are judged the same way
             normal_input = replace(base_input, projections=gw_projections, chip_mode=None)
-            normal_result = optimize(normal_input)
+            if gw not in normal:
+                normal[gw] = optimize(normal_input)
+            normal_result = normal[gw]
             if normal_result.status != "Optimal":
                 continue
 
@@ -268,27 +268,6 @@ def evaluate_chip_windows(
                 if fh_result.status != "Optimal":
                     continue
                 ev = free_hit_ev(fh_result, normal_result, gw_projections)
-            elif window.chip == "wildcard":
-                # Same like-for-like comparison as cli.optimize: the rebuild vs
-                # the weekly free transfers you'd get anyway over the same span,
-                # neither paying the churn penalty. Scoring it on one week made
-                # it a free hit (identical EV, same GW).
-                span = [projections_by_gw.get(w) for w in range(gw, gw + WILDCARD_LOOKAHEAD)]
-                if any(f is None for f in span):
-                    continue
-                span_input = replace(
-                    normal_input,
-                    projections=pd.concat(span)
-                    .groupby(["code", "position", "team_id", "price"], as_index=False)["total_ev"]
-                    .sum(),
-                )
-                wc_result = optimize(replace(span_input, chip_mode="wildcard"))
-                rolling = optimize(
-                    replace(span_input, free_transfers=WILDCARD_LOOKAHEAD, transfer_penalty=0.0)
-                )
-                if wc_result.status != "Optimal" or rolling.status != "Optimal":
-                    continue
-                ev = wildcard_ev(wc_result, rolling)
             else:
                 continue
             ev_by_chip_gw[(window.chip, gw)] = ev
@@ -311,6 +290,15 @@ def evaluate_chip_windows(
 _STATIC = ["code", "position", "team_id", "price"]
 
 
+def with_owned(frame: pd.DataFrame, owned: set[int], static: pd.DataFrame) -> pd.DataFrame:
+    """`frame` plus the owned players it has no projection for, at zero EV. A
+    player absent from the MILP is dropped for free instead of being sold."""
+    fill = static[static["code"].isin(owned - set(frame["code"]))].drop_duplicates("code")
+    if fill.empty:
+        return frame
+    return pd.concat([frame, fill[_STATIC].assign(total_ev=0.0)], ignore_index=True)
+
+
 def _decision_frame(projections_by_gw: dict[int, pd.DataFrame], gws: list[int],
                     k: int, decay: float, owned: set[int],
                     static: pd.DataFrame, lookahead: int | None = None) -> pd.DataFrame:
@@ -328,12 +316,7 @@ def _decision_frame(projections_by_gw: dict[int, pd.DataFrame], gws: list[int],
     frame = (pd.concat(parts)
              .groupby(_STATIC, as_index=False)["total_ev"]
              .sum())
-    missing = owned - set(frame["code"])
-    if missing:
-        fill = static[static["code"].isin(missing)].drop_duplicates("code").copy()
-        fill["total_ev"] = 0.0
-        frame = pd.concat([frame, fill[[*_STATIC, "total_ev"]]], ignore_index=True)
-    return frame
+    return with_owned(frame, owned, static)
 
 
 def week_points(frame: pd.DataFrame, squad: set[int]) -> float:
@@ -512,3 +495,29 @@ def chip_verdicts(
             v["advice"] = "hold"
         out[(w.chip, w.start_gw, w.stop_gw)] = v
     return out
+
+
+def decide_chips(
+    windows: list[ChipWindow],
+    projections_by_gw: dict[int, pd.DataFrame],
+    base_input: OptimizerInput,
+    decay: float,
+    static: pd.DataFrame,
+    lookahead: int,
+) -> tuple[list[ChipRecommendation], dict[tuple[str, int, int], dict]]:
+    """(plan, this week's verdicts) for the unused `windows`. The site publishes
+    this answer and the season replay plays it."""
+    ev = evaluate_chip_windows(windows, projections_by_gw, base_input, decay=decay,
+                               static=static, lookahead=lookahead)
+    plan = plan_chips(windows, ev)
+    if not projections_by_gw:
+        return plan, {}
+    return plan, chip_verdicts(min(projections_by_gw), windows, ev, plan)
+
+
+def free_hit_team(week: pd.DataFrame, base_input: OptimizerInput,
+                  static: pd.DataFrame) -> OptimizationResult:
+    """The free hit's one-week team; `week`'s total_ev is the lineup score."""
+    return optimize(replace(
+        base_input, chip_mode="free_hit",
+        projections=with_owned(week, base_input.current_squad, static)))
