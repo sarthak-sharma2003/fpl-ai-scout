@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-24T13:01:30.794258+00:00",
+ "generatedAt": "2026-12-24T13:06:38.671265+00:00",
  "season": "2026-27",
  "tour": 90,
  "matchday": 7,
@@ -17,12 +17,9 @@
  ],
  "subsAllowed": 2,
  "checklist": [
-  "WARNING: wait for the last 12 hours before the deadline to make your moves. The predicted line-ups are only reliable by then, and this advice changes with them.",
-  "Captain K. Mbapp\u00e9 (Tue). If he scores 6 or fewer, switch the armband to Vitinha before Wed's kick-offs \u2014 the switch is one-way.",
-  "MD7 spans 2 days (2027-01-19, 2027-01-20) \u2014 up to 2 manual subs allowed.",
-  "After day 1, reassess: move the armband to an unstarted player if your captain blanked. Top-5000 do this 44.6% of the time; average 6.1%.",
-  "Sub out anyone who did not play, before the next day kicks off.",
-  "WARNING: any manual change \u2014 a sub, a captain switch, even reordering the bench \u2014 disables auto-subs for this whole matchday, and reverting does not restore them."
+  "K. Mbapp\u00e9 is captain on Tuesday. On 6 points or fewer, give the armband to Vitinha before Wednesday's first match. You cannot switch back.",
+  "If one of your eleven does not play, bring on a substitute before the next day's first match. You can make up to 2.",
+  "Any change by hand, even to the bench order, turns automatic substitutions off for the whole matchday. You cannot turn them back on."
  ],
  "lineups": {
   "sources": [],
@@ -34,18 +31,21 @@
   "matchRate": 0.0,
   "note": "MD7: no club kicks off within 40h; not fetched"
  },
+ "wait": "Make your moves in the last 12 hours. The predicted line-ups are only reliable by then, and this advice changes with them.",
  "totalProjected": 518.0,
  "planNote": "",
  "chips": {
   "wildcard": {
    "advice": "play",
    "matchday": 7,
-   "gain": 0.0
+   "gain": 0.0,
+   "say": "Wildcard. Play it this matchday. It adds little, but it is worth even less later."
   },
   "limitless": {
    "advice": "planned",
    "matchday": 8,
-   "gain": 0.1
+   "gain": 0.1,
+   "say": "Limitless. Play it on matchday 8. It adds 0.1 points."
   }
  },
  "actions": [
@@ -337,7 +337,7 @@
      "priorPoints": 20
     }
    ],
-   "summary": "MD7: PLAY WILDCARD",
+   "summary": "MD7: play the Wildcard",
    "xi": [
     250076574,
     250063940,
@@ -386,7 +386,7 @@
    },
    "buys": [],
    "sells": [],
-   "summary": "MD8: PLAY LIMITLESS",
+   "summary": "MD8: play the Limitless",
    "xi": [
     250076574,
     250101444,
@@ -773,7 +773,7 @@
      "priorPoints": 37
     }
    ],
-   "summary": "MD9: rebuild with unlimited transfers, 8 changes (bracket not drawn)",
+   "summary": "MD9: 8 transfers, all free (not drawn yet, so a guess)",
    "xi": [
     250224345,
     250103758,
@@ -822,7 +822,7 @@
    },
    "buys": [],
    "sells": [],
-   "summary": "MD10: bank (2 free available) (bracket not drawn)",
+   "summary": "MD10: no transfers (not drawn yet, so a guess)",
    "xi": [
     250224345,
     250103758,
@@ -1503,7 +1503,7 @@
      "priorPoints": 23
     }
    ],
-   "summary": "MD11: rebuild with unlimited transfers, 15 changes (bracket not drawn)",
+   "summary": "MD11: 15 transfers, all free (not drawn yet, so a guess)",
    "xi": [
     250076574,
     250101444,
@@ -1552,7 +1552,7 @@
    },
    "buys": [],
    "sells": [],
-   "summary": "MD12: bank (3 free available) (bracket not drawn)",
+   "summary": "MD12: no transfers (not drawn yet, so a guess)",
    "xi": [
     250076574,
     250101444,
@@ -1771,7 +1771,7 @@
      "priorPoints": 40
     }
    ],
-   "summary": "MD13: D. Raya -> M. Safonov, Jo\u00e3o Cancelo -> Gerard Mart\u00edn, N. Paz -> Jude Bellingham, T. Douvikas -> V. Gy\u00f6keres (bracket not drawn)",
+   "summary": "MD13: D. Raya -> M. Safonov, Jo\u00e3o Cancelo -> Gerard Mart\u00edn, N. Paz -> Jude Bellingham, T. Douvikas -> V. Gy\u00f6keres (not drawn yet, so a guess)",
    "xi": [
     250076574,
     250101444,
@@ -1906,7 +1906,7 @@
      "priorPoints": 35
     }
    ],
-   "summary": "MD14: J. Ram\u00f3n -> Jo\u00e3o Cancelo, S. Guirassy -> Troy Parrott (bracket not drawn)",
+   "summary": "MD14: J. Ram\u00f3n -> Jo\u00e3o Cancelo, S. Guirassy -> Troy Parrott (not drawn yet, so a guess)",
    "xi": [
     250076574,
     250101444,
@@ -1955,7 +1955,7 @@
    },
    "buys": [],
    "sells": [],
-   "summary": "MD15: bank (5 free available) (bracket not drawn)",
+   "summary": "MD15: no transfers (not drawn yet, so a guess)",
    "xi": [
     250076574,
     250101444,
@@ -2004,7 +2004,7 @@
    },
    "buys": [],
    "sells": [],
-   "summary": "MD16: bank (3 free available) (bracket not drawn)",
+   "summary": "MD16: no transfers (not drawn yet, so a guess)",
    "xi": [
     250076574,
     250101444,
@@ -2097,7 +2097,7 @@
      "priorPoints": 27
     }
    ],
-   "summary": "MD17: Jo\u00e3o Cancelo -> I. Zabarnyi (bracket not drawn)",
+   "summary": "MD17: Jo\u00e3o Cancelo -> I. Zabarnyi (not drawn yet, so a guess)",
    "xi": [
     250076574,
     250101444,
