@@ -76,6 +76,9 @@ The live app replayed again after the team goals fix, all chips, four seeds and 
 | Over the average manager, old fit | +2.7 | +6.6 | +11.2 | +6.8 | +6.8 |
 | Change | -1.1 | +1.3 | +2.1 | -2.1 | 0.0 |
 
-The fix changes forecasts by almost nothing, so this shows the noise of the replay. The five squads move together and
-the seeds do not. One seed moves a season by about 1.5 a week. With four seeds a side, a season is good to about 1.1
-and the four-season mean to about 0.5. A single season being ahead says little.
+Only the team goals fit differs between the two (8409b7b3 against b2ac670a). It moves single forecasts, by up to 0.65
+points, in no expected direction. So the change row shows what a change with no real value can do to a replay.
+
+- Measured from the four season changes, the error of the mean is about 1.0 a week.
+- Worked out from the spread between seeds alone (about 1.5 a week for one seed in one season), it would be about 0.5.
+- The truth is somewhere in that range, and the +1 pass mark is at the top of it. A single season ahead says little.
