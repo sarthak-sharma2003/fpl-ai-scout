@@ -1,15 +1,7 @@
 import { useState } from 'react';
-import { kitFor } from '../lib/clubColours';
 import type { FixtureTick, PlayerCard } from '../types';
 import { PlayerDialog } from './RecentForm';
 import { FlagMark, PkMark, Roundel } from './ui';
-
-const POS_STRIPE: Record<string, string> = {
-  GKP: 'bg-gkp',
-  DEF: 'bg-def',
-  MID: 'bg-mid',
-  FWD: 'bg-fwd',
-};
 
 /** club -> its matches this gameweek, "BOU (H)"; two in a double, none in a blank */
 export type Opponents = Map<string, FixtureTick[]>;
@@ -24,16 +16,25 @@ function opponent(p: PlayerCard, opps?: Opponents): string {
 }
 
 /** The Premier League's own headshot, by the same code we use. It is linked, not
- * copied; without one the card keeps its plain look. */
+ * copied; without one the card shows an outline. */
 const photoOf = (code: number) =>
   `https://resources.premierleague.com/premierleague25/photos/players/110x140/${code}.png`;
+
+const LIGHT = 'radial-gradient(circle at 50% 45%, #57538a, #262a3f 50%, #0e1518 85%)';
+const GOLD_LIGHT = 'radial-gradient(circle at 50% 45%, #8f7230, #3a2f17 50%, #0e1518 85%)';
+const OUTLINE =
+  'radial-gradient(circle at 50% 38%, #5d5a86 19%, transparent 20%), radial-gradient(ellipse 42% 40% at 50% 100%, #5d5a86 98%, transparent)';
+const FILL = 'linear-gradient(#0e1518, #0e1518) padding-box';
+const EDGE = 'linear-gradient(160deg, #a29bd6, #3a3a52 45%, #2c3436) border-box';
+const GOLD_EDGE = 'linear-gradient(160deg, #ffe9a3, #b8892b 45%, #ffe08a) border-box';
 
 /** One player on the pitch. The colours are fixed because the turf is dark in
  * both themes. */
 function PitchCard({ player, badge, opps }: { player: PlayerCard; badge?: 'C' | 'V'; opps?: Opponents }) {
   const [open, setOpen] = useState(false);
   const [noPhoto, setNoPhoto] = useState(false);
-  const [primary, secondary] = kitFor(player.team);
+  const captain = badge === 'C';
+  const light = captain ? GOLD_LIGHT : LIGHT;
   const points = player.ev != null ? (player.xi_ev ?? player.ev) : null;
   return (
     <div className="relative w-[19%] max-w-[112px]">
@@ -47,30 +48,26 @@ function PitchCard({ player, badge, opps }: { player: PlayerCard; badge?: 'C' | 
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`${player.name}: recent matches`}
-        className={`flex h-full w-full flex-col overflow-hidden rounded-md bg-[rgba(7,20,16,0.85)] text-center transition-colors hover:bg-[rgba(16,38,29,0.95)] ${
-          badge === 'C'
-            ? 'shadow-[0_0_20px_rgba(255,210,74,0.45)] ring-2 ring-[#ffd24a]'
-            : 'ring-1 ring-white/10'
+        style={{ background: `${FILL}, ${captain ? GOLD_EDGE : EDGE}` }}
+        className={`block h-full w-full overflow-hidden rounded-[10px] border-[1.5px] border-transparent text-center transition hover:brightness-125 md:rounded-[14px] ${
+          captain ? 'shadow-[0_0_24px_rgba(255,210,74,0.35)]' : ''
         }`}
       >
-        <span className={`block h-[3px] w-full ${POS_STRIPE[player.position] ?? 'bg-ink-500'}`} />
-        {!noPhoto && (
-          <span
-            className="block h-[62px] w-full overflow-hidden md:h-[92px]"
-            style={{
-              background: `radial-gradient(ellipse 55% 75% at 50% 55%, #fff 35%, transparent), linear-gradient(100deg, ${primary} 40%, ${secondary} 60%)`,
-            }}
-          >
+        <span
+          className="block h-[76px] w-full overflow-hidden [mask-image:linear-gradient(#000_74%,transparent_99%)] md:h-[112px]"
+          style={{ background: noPhoto ? `${OUTLINE}, ${light}` : light }}
+        >
+          {!noPhoto && (
             <img
               src={photoOf(player.code)}
               alt=""
               onError={() => setNoPhoto(true)}
               className="h-full w-full origin-top scale-[1.15] object-cover object-top"
             />
-          </span>
-        )}
-        <span className="my-auto block w-full px-0.5 pb-1.5 pt-1.5">
-          <span className="block truncate font-display text-[13px] font-semibold leading-tight sm:text-[15px] text-[#edf5ef] md:text-[17px]">
+          )}
+        </span>
+        <span className="relative -mt-2.5 block w-full pb-2">
+          <span className="block truncate font-display text-[13px] font-semibold leading-tight text-[#edf5ef] [text-shadow:0_1px_4px_#0e1518] sm:text-[15px] md:text-[17px]">
             {player.name}
           </span>
           <span className="mt-0.5 block truncate text-[11px] leading-tight text-[#93ad9d]">
