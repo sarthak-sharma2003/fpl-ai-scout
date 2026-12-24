@@ -5,7 +5,7 @@ from datetime import UTC, datetime
 
 import pandas as pd
 
-from fplscout.record import record_advice
+from fplscout.record import record_advice, record_player_odds
 
 DEADLINE = "2026-12-26T11:00:00Z"
 BEFORE = datetime(2026, 12, 26, 10, tzinfo=UTC)
@@ -45,3 +45,29 @@ def test_the_last_advice_before_the_deadline_is_what_stays(tmp_path):
     assert saved["transfers"] == [[9, 1]]
     forecast = pd.DataFrame(saved["forecast"]["data"], columns=saved["forecast"]["columns"])
     assert forecast.set_index("code")["horizon_ev"].to_dict() == {1: 30.0, 2: 28.0}
+
+
+def test_player_odds_cover_only_this_gameweek_and_freeze_at_the_deadline(tmp_path):
+    def price(criterion, player, odds):
+        return {"criterion": {"id": criterion},
+                "outcomes": [{"participant": player, "line": 1000, "odds": odds},
+                             {"participant": player, "line": 1000}]}  # suspended: no price
+
+    feed = {
+        "listView/football/england/premier_league.json": {"events": [
+            {"event": {"id": 1, "name": "A - B", "start": "2026-12-26T15:00:00Z"}},
+            {"event": {"id": 2, "name": "B - A", "start": "2026-12-29T19:30:00Z"}},
+        ]},
+        "betoffer/event/1.json": {"betOffers": [
+            price(1001159886, "Haaland", 1600), price(999, "Haaland", 5000)]},
+    }
+    deadline = datetime(2026, 12, 26, 11, tzinfo=UTC)
+    following = datetime(2026, 12, 29, 18, tzinfo=UTC)
+    args = (tmp_path, "2026-27", 17, deadline, following)
+
+    path = record_player_odds(*args, get=feed.__getitem__, now=BEFORE)
+    assert json.loads(path.read_text())["data"] == [["A - B", "Haaland", "score", 1.0, 1.6]]
+    empty = {"listView/football/england/premier_league.json": {"events": []}}
+    assert record_player_odds(*args, get=empty.__getitem__, now=BEFORE) is None
+    assert record_player_odds(*args, get=feed.__getitem__, now=AFTER) is None
+    assert "Haaland" in path.read_text()

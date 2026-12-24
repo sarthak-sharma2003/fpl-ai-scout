@@ -786,9 +786,12 @@ def publish(
     `optimize` to have run first. Refuses to publish a recommendation that
     fails preflight unless --force.
     """
+    from datetime import UTC
+
     from fplscout import pipeline
     from fplscout.preflight import render_findings, run_preflight
     from fplscout.publish import publish_all
+    from fplscout.record import record_player_odds
 
     settings = load_settings(settings_path)
     duckdb_path = REPO_ROOT / settings["paths"]["duckdb"]
@@ -828,7 +831,17 @@ def publish(
         models_dir=REPO_ROOT / "data" / "models",
         record_dir=REPO_ROOT / "data" / "record",
     )
+    deadline, following = (d and d.replace(tzinfo=UTC) for d in con.execute(
+        "SELECT MAX(deadline_time) FILTER (event = ?), MAX(deadline_time) FILTER (event = ?) "
+        "FROM gameweeks WHERE season = ?", [gw, gw + 1, season]).fetchone())
     con.close()
+    try:
+        prices = deadline and record_player_odds(
+            REPO_ROOT / "data" / "record", season, gw, deadline, following)
+        if prices:
+            written[prices.name] = prices.stat().st_size
+    except Exception as e:  # noqa: BLE001 -- a price feed must never stop a deploy
+        typer.echo(f"  WARNING: player prices not saved: {e}")
 
     for name, size in written.items():
         typer.echo(f"  {name}: {size}")
