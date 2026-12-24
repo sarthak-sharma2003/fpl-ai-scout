@@ -320,3 +320,25 @@ def test_a_club_with_no_match_keeps_its_players():
     now = decision_rows(con, rows, "2026-27", 29).set_index("code")
     assert now.loc[2, "roll5_points"] == 5.0 and now.loc[2, "pd_chance"] == 75.0
     assert now.loc[1, "roll5_points"].tolist() == [3.0, 3.0]
+
+
+def test_a_player_with_no_match_is_forecast_zero_not_missing(monkeypatch):
+    con = db.connect(":memory:")
+    db.init_schema(con)
+    con.execute(
+        "INSERT INTO player_season (season, element_id, code, team_id, position, value) VALUES "
+        "('2026-27', 1, 1, 10, 'MID', 80), ('2026-27', 2, 2, 20, 'MID', 90)")
+    con.execute(
+        "INSERT INTO features (season, gw, fixture_id, code, team_id, position, value) VALUES "
+        "('2026-27', 29, 281, 1, 10, 'MID', 80)")
+    preds = pd.DataFrame({"code": [1], "ev_points": 5.0, "q10_points": 1.0, "q90_points": 9.0})
+    feat = pd.DataFrame({"expected_minutes": [80.0], "mins_p60_plus": 0.9, "mins_p0": 0.05,
+                         "clean_sheet_prob": 0.3})
+    monkeypatch.setattr(pipeline, "load_dataset", lambda *a, **k: pd.DataFrame({"gw": [29]}))
+    monkeypatch.setattr(pipeline, "project_gw", lambda *a, **k: (preds, feat))
+    models = pipeline.ProductionModels(None, None, {}, "v", [])
+    pipeline.generate_projections(con, models, "2026-27", 29)
+    stored = con.execute(
+        "SELECT code, ev_points, q90_points, p_appearance FROM projections ORDER BY code"
+    ).fetchall()
+    assert stored == [(1, 5.0, 9.0, 0.95), (2, 0.0, 0.0, 0.0)]

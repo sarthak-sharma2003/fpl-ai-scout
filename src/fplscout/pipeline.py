@@ -372,6 +372,16 @@ def generate_projections(
         mins_p0=("mins_p0", "min"),
         clean_sheet_prob=("clean_sheet_prob", "max"),
     )
+    # no match this week is a forecast too: no minutes, no points
+    idle = con.execute(
+        "SELECT code FROM roster WHERE season = ? AND gw = ? AND code NOT IN "
+        "(SELECT unnest(?))",
+        [season, gw, out["code"].tolist()],
+    ).df()
+    if len(idle):
+        out = pd.concat([out, idle.assign(mins_p0=1.0)], ignore_index=True).fillna(
+            dict.fromkeys(out.columns.drop("code"), 0.0)
+        )
 
     generated_at = datetime.now(UTC)
     rows_df = pd.DataFrame(
