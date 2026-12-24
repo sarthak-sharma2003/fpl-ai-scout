@@ -114,6 +114,9 @@ def _ucl_body(squad: dict, plan: dict) -> str:
                        f"({i['team']}, €{i['value']}m)")
         if moves.get("hits"):
             out.append(f"- ⚠ {moves['hits']} hit(s) = -{4 * moves['hits']}")
+    elif moves.get("chip") == "limitless":
+        out.append("**No transfers.** Pick the 15 below for this matchday only, with "
+                   "no budget limit. Your own squad comes back afterwards.")
     elif s.get("held"):
         out.append(f"**No transfers — bank** ({moves.get('freeAvailable', '?')} free "
                    "available).")
@@ -185,14 +188,6 @@ def _ucl_chips(plan: dict) -> list[str]:
         else:
             out.append(f"- {name}: hold. Best use MD{md}: +{gain} pts {basis} "
                        f"(bar to play: +{bar}).")
-    lsq = plan.get("limitlessSquad")
-    if (chips.get("limitless") or {}).get("advice") == "play" and lsq:
-        cap = lsq.get("captainId")
-        out.append("\n**Limitless squad** (unlimited budget, this matchday only):")
-        out += [f"- {p['pos']} {p['name']} ({p['team']}) {p['points']:.1f}"
-                + (" (C)" if p["id"] == cap else "")
-                + ("" if p.get("starting") else " — bench")
-                for p in lsq.get("picks", [])]
     return out
 
 

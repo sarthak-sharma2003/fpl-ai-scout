@@ -58,6 +58,7 @@ class Context:
     # it could not be estimated: the horizon then stops at the last published
     # fixtures, exactly as it did before the knockouts were modelled.
     survival: knockout.Survival | None = None
+    now: datetime | None = None         # set by a replay; None is the clock
 
     @property
     def team_by_id(self) -> dict[int, feeds.Team]:
@@ -329,7 +330,7 @@ def next_open_matchday(ctx: Context, now: datetime | None = None) -> int:
     you can no longer change. Planning it again would re-advise moves that are
     already locked in.
     """
-    now = now or datetime.now(UTC)
+    now = now or ctx.now or datetime.now(UTC)
     md = ctx.constraints.matchday
     by_id = {m.id: m for m in ctx.matchdays}
     while md in by_id and by_id[md].transfer_deadline <= now:
@@ -351,7 +352,8 @@ def live_matchday(ctx: Context, now: datetime | None = None
     return None
 
 
-def horizon(ctx: Context, upto: int | None = None, **kw
+def horizon(ctx: Context, upto: int | None = None,
+            start: int | None = None, **kw
             ) -> dict[int, list[project.Projection]]:
     """Projections for every remaining matchday to the final.
 
@@ -360,7 +362,7 @@ def horizon(ctx: Context, upto: int | None = None, **kw
     (`project_undrawn`). Without a survival estimate the horizon stops at the
     last published fixtures, as it always did.
     """
-    start = next_open_matchday(ctx)
+    start = start or next_open_matchday(ctx)
     ends = [m.id for m in ctx.matchdays if m.matches]
     if ctx.survival is not None:
         ends.append(min(knockout.FINAL_MD, ctx.constraints.last_matchday))
@@ -412,7 +414,7 @@ def segments(mds: list[int]) -> list[list[int]]:
     Everyone gets unlimited transfers there, and prices are held flat inside
     the plan, so no squad choice before a rebuild constrains one after it:
     each stretch can be solved on its own. Only the wildcard (one a season)
-    couples them, and `build_plan` prices that coupling explicitly. Three
+    couples them, and it is only planned in the stretch under way. Three
     7-matchday solves instead of one 16-matchday MILP is what keeps the whole
     season tractable inside a publish.
     """
@@ -439,33 +441,19 @@ def rules_for(ctx: Context, mds: list[int], funds: float, funds_md: int
     return budgets, clubs
 
 
-# The knockout stretches get this share of the solver time each (two solves
-# per stretch: with and without the wildcard).
+# The knockout stretches get this share of the solver time each.
 TAIL_TIME_SHARE = 0.25
 
 
 def _plan_tail(h, tail: list[list[int]], budgets, clubs, *,
-               allow_wildcard: bool, decay_from: int, time_limit: int):
-    """Plan each post-rebuild stretch fresh, with and without the wildcard.
-
-    Returns [(plan without, plan with or None, wildcard gain)] -- the gain is
-    the solver objective's difference, so it is already net of the residual
-    `plan.WILDCARD_HOLD_VALUE` charged inside the "with" solve.
-    """
-    out = []
-    t = max(10, int(time_limit * TAIL_TIME_SHARE))
-    for seg in tail:
-        hh = {md: h[md] for md in seg}
-        kw = {"budget": budgets, "max_per_club": clubs, "decay_from": decay_from,
-              "time_limit": t}
-        base = plan.plan_horizon(hh, allow_wildcard=False, **kw)
-        with_wc = (plan.plan_horizon(hh, allow_wildcard=True, **kw)
-                   if allow_wildcard and len(seg) > 1 else None)
-        gain = (with_wc.objective - base.objective
-                if with_wc is not None
-                and any(a.chip == "wildcard" for a in with_wc.actions) else 0.0)
-        out.append((base, with_wc, gain))
-    return out
+               decay_from: int, time_limit: int) -> list[plan.Plan]:
+    """Plan each post-rebuild stretch fresh. No wildcard: in 140 replayed
+    knockout matchdays it never gained more than 3.9 (`plan.CHIP_BAR` is 10)."""
+    return [plan.plan_horizon({md: h[md] for md in seg}, allow_wildcard=False,
+                              budget=budgets, max_per_club=clubs,
+                              decay_from=decay_from,
+                              time_limit=max(10, int(time_limit * TAIL_TIME_SHARE)))
+            for seg in tail]
 
 
 def _join(head: plan.Plan, tails: list[plan.Plan]) -> None:
@@ -503,20 +491,12 @@ def build_plan(ctx: Context, *, current_squad: set[int] | None = None,
     segs = segments(sorted(h))
     head_mds, tail = segs[0], segs[1:]
 
-    # The knockout stretches first, so the league plan knows what holding the
-    # wildcard is worth: spending it now must beat its best knockout use, and
-    # never clears a lower bar than the old fixed WILDCARD_HOLD_VALUE.
     tail_plans, tail_note = [], ""
-    hold = plan.WILDCARD_HOLD_VALUE
     if tail:
         try:
             tail_plans = _plan_tail(h, tail, budgets, clubs,
-                                    allow_wildcard=not wildcard_used,
                                     decay_from=first_md, time_limit=time_limit)
-            hold = max(hold, plan.WILDCARD_HOLD_VALUE
-                       + max(g for *_, g in tail_plans))
         except Exception as e:                               # noqa: BLE001
-            tail_plans = []
             tail_note = f"knockout outlook unavailable ({type(e).__name__})"
 
     # A publish that dies leaves the site on stale advice right before a
@@ -543,7 +523,7 @@ def build_plan(ctx: Context, *, current_squad: set[int] | None = None,
             **kw2,
         )
         try:
-            p = plan.plan_horizon(hh, wildcard_hold=hold, **head_kw)
+            p = plan.plan_horizon(hh, wildcard_hold=plan.CHIP_BAR, **head_kw)
             p.note = note
             break
         except RuntimeError as e:
@@ -551,15 +531,11 @@ def build_plan(ctx: Context, *, current_squad: set[int] | None = None,
     else:
         raise RuntimeError(f"no feasible plan after fallbacks: {last_err}")
     p.chip_check["wildcard"] = wildcard_check(
-        p, hh, head_kw, hold=hold, used=wildcard_used,
-        fresh=not current_squad, only_first=only_first)
+        p, hh, head_kw, used=wildcard_used, fresh=not current_squad,
+        only_first=only_first)
 
     if tail_plans and not only_first:
-        wc_spent = wildcard_used or any(a.chip == "wildcard" for a in p.actions)
-        best = max(range(len(tail_plans)), key=lambda k: tail_plans[k][2])
-        chosen = [w if (not wc_spent and k == best and g > 0 and w) else b
-                  for k, (b, w, g) in enumerate(tail_plans)]
-        _join(p, chosen)
+        _join(p, tail_plans)
     p.note = "; ".join(filter(None, [p.note, tail_note]))
     published = {m.id for m in ctx.matchdays if m.matches}
     for a in p.actions:
@@ -577,19 +553,17 @@ def build_plan(ctx: Context, *, current_squad: set[int] | None = None,
                 s.player.id for s in a.sells}
         squads[a.matchday] = set(owned)
     p.limitless = None
-    bar = plan.LIMITLESS_HOLD_VALUE
+    bar = plan.CHIP_BAR
     if limitless_used:
         p.chip_check["limitless"] = {"advice": "used", "bar": bar}
         return p
-    planned = {a.matchday for a in p.actions}
+    planned = {a.matchday for a in p.actions if not a.chip}
     gains = plan.limitless_gains(
         {md: v for md, v in h.items() if md in planned}, squads,
         budget=budgets, max_per_club=clubs)
     p.limitless = plan.best_limitless(gains, decay_from=first_md, min_gain=bar)
     top = plan.best_limitless(gains, decay_from=first_md,
                               min_gain=float("-inf"))
-    if p.limitless and p.limitless[0] == first_md:
-        p.limitless_squad = gains[first_md][1]
     p.chip_check["limitless"] = {
         "advice": ("hold" if p.limitless is None
                    else "play" if p.limitless[0] == first_md else "planned"),
@@ -599,6 +573,27 @@ def build_plan(ctx: Context, *, current_squad: set[int] | None = None,
         "bar": bar,
         "checked": sorted(gains),
     }
+    if current_squad and p.chip_check["limitless"]["advice"] == "play":
+        # UEFA cancels this matchday's transfers and gives the squad back
+        # afterwards, so the rest is planned off the squad held now.
+        rich = gains[first_md][1]
+        p.actions = [plan.MatchdayAction(
+            matchday=first_md, chip="limitless", captain=rich.captain,
+            free_available=p.actions[0].free_available,
+            xi_points=rich.total_points, xi=rich.xi, squad=rich.picks)]
+        nxt = min((md for md in h if md > first_md), default=None)
+        if nxt:
+            rest = build_plan(
+                ctx, current_squad=current_squad,
+                bank=bank + budgets[nxt] - budgets[first_md],
+                wildcard_used=wildcard_used, limitless_used=True,
+                time_limit=time_limit, **{**kw, "start": nxt})
+            p.actions += rest.actions
+            p.note = p.note or rest.note
+            p.chip_check["wildcard"] = rest.chip_check["wildcard"]
+            if rest.chip_check["wildcard"]["advice"] == "play":
+                rest.chip_check["wildcard"]["advice"] = "planned"
+        p.total_points = sum(a.xi_points for a in p.actions)
     return p
 
 
@@ -606,16 +601,16 @@ def _r1(x: float | None) -> float | None:
     return None if x is None else round(float(x), 1)
 
 
-def wildcard_check(p: plan.Plan, hh: dict, head_kw: dict, *, hold: float,
-                   used: bool, fresh: bool, only_first: bool) -> dict:
+def wildcard_check(p: plan.Plan, hh: dict, head_kw: dict, *, used: bool,
+                   fresh: bool, only_first: bool) -> dict:
     """The wildcard's verdict for this run, published whatever it says.
 
-    The plan spends the wildcard only where it beats holding it by `hold`
-    (WILDCARD_HOLD_VALUE, raised to its best knockout use). When it does not,
-    a second solve with no hold value says what the best use inside the
-    planned stretch WOULD gain -- the number the manager compares to the bar.
+    The plan spends the wildcard only where it gains `plan.CHIP_BAR` over
+    holding it. When it does not, a second solve with no hold value says what
+    the best use inside the planned stretch WOULD gain -- the number the
+    manager compares to the bar.
     """
-    out: dict = {"bar": round(hold, 1)}
+    out: dict = {"bar": plan.CHIP_BAR}
     if used:
         return {**out, "advice": "used"}
     if fresh:

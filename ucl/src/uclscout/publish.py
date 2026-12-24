@@ -84,7 +84,8 @@ def _held_squad(a: planning.MatchdayAction, held: HeldSquad,
                       p.player.id not in xi, -p.points))],
         "held": True,
         "budget": budget,
-        "bankAfter": round(budget - cost, 1),
+        "bankAfter": (None if a.chip == "limitless"
+                      else round(budget - cost, 1)),
         "moves": {
             "buys": [_player(x) for x in a.buys],
             "sells": [_player(x) for x in a.sells],
@@ -204,9 +205,6 @@ def build(ctx: pipeline.Context, out_dir: Path, *,
         # every chip's verdict for this run, "hold" included (see
         # pipeline.build_plan): the page and the alert show it was checked
         "chips": the_plan.chip_check,
-        # what to pick if Limitless is advised for THIS matchday
-        "limitlessSquad": (_squad(the_plan.limitless_squad)
-                           if the_plan.limitless_squad else None),
         "actions": [
             {
                 "matchday": a.matchday,

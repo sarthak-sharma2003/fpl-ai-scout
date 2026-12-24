@@ -1320,6 +1320,11 @@ table {
   min-width: 0;
 }
 
+/* the cards on the Now page have no matchday number, so the text takes the row */
+.plan-row__body:first-child {
+  grid-column: 1 / -1;
+}
+
 .plan-row__headline {
   display: flex;
   flex-wrap: wrap;

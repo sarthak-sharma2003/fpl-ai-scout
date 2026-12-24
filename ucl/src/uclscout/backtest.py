@@ -21,10 +21,10 @@ import json
 from collections import Counter, defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass, replace
-from datetime import timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
 
-from . import feeds, knockout, pipeline, strength
+from . import feeds, knockout, pipeline, plan, squadfile, strength
 from .optimize import Squad, optimize
 from .project import Projection
 
@@ -126,9 +126,11 @@ def context_at(s: Season, md: int, lineup_data: dict | None = None
         teams, matchdays, players,
         strength.fit_elo(sorted(results, key=lambda r: r.date),
                          {t.id: t.pot for t in teams}),
-        moved, pipeline.prior_season_stats(players, s.previous, moved))
+        moved, pipeline.prior_season_stats(players, s.previous, moved),
+        now=deadline - LINEUP_LEAD)
+    ctx.survival = pipeline.estimate_survival(ctx)
     if lineup_data:
-        pipeline.attach_lineups(ctx, now=deadline - LINEUP_LEAD, data=lineup_data)
+        pipeline.attach_lineups(ctx, now=ctx.now, data=lineup_data)
     return ctx
 
 
@@ -153,6 +155,46 @@ def replay(s: Season, forecast: Forecast = pipeline.project_matchday,
     for md in sorted(m for m in s.players if m > 1):
         ctx = context_at(s, md, (lineup_data or {}).get(md))
         out[md] = score(pick(ctx, forecast(ctx, md), **kw), s.points[md])
+    return out
+
+
+def carry(s: Season, lineup_data: dict[int, dict] | None = None, **kw
+          ) -> dict[int, tuple[int, plan.MatchdayAction]]:
+    """One squad carried from MD2 to the last matchday, as the site would.
+
+    Every matchday `build_plan` runs on what was known then, its first move is
+    applied with the site's own `squadfile.advance`, and the XI and captain get
+    their real points minus 4 a hit. `kw` goes to `build_plan`. Matchdays are
+    not independent here, so compare several squads (data/reports/ucl_chips_*).
+    """
+    held, out = None, {}
+    for md in sorted(m for m in s.players if m > 1):
+        ctx = context_at(s, md, (lineup_data or {}).get(md))
+        # nothing before a free rebuild depends on what comes after it
+        kw["upto"] = next(end for end in (8, 10, knockout.FINAL_MD) if md <= end)
+        opening = held is None
+        p = pipeline.build_plan(ctx, **kw) if opening else pipeline.build_plan(
+            ctx, current_squad=set(held.ids), bank=held.bank,
+            free_transfers=held.free_transfers, wildcard_used=held.wildcard_used,
+            limitless_used=held.limitless_used, **kw)
+        a = p.actions[0]
+        real = sum(s.points[md].get(x.player.id, 0) for x in [*a.xi, a.captain])
+        out[md] = real - int(plan.HIT_COST) * a.hits, a
+        if opening:         # an opening build banks no free transfer
+            picks = p.opening_squad.picks
+            held = squadfile.HeldSquad(
+                frozenset(x.player.id for x in picks), md + 1,
+                round(p.budget - sum(x.player.value for x in picks), 1))
+            continue
+        rows = {k: [{"id": x.player.id, "value": x.player.value,
+                     "name": x.player.name} for x in getattr(a, k)]
+                for k in ("buys", "sells")}
+        held, _ = squadfile.advance(
+            held, {"matchday": md, "generatedAt": "2026-01-01T00:00:00+00:00",
+                   "deadline": "2026-01-02T00:00:00+00:00",
+                   "actions": [{"matchday": md, "chip": a.chip, **rows}]},
+            now=datetime.fromisoformat("2026-01-03T00:00:00+00:00"),
+            next_matchday=md + 1)
     return out
 
 
@@ -202,6 +244,15 @@ def demo():
     good, bad = replay(s), replay(s, upside_down)
     assert sorted(good) == [2, 3, 4]
     assert all(good[md] > bad[md] for md in good), (good, bad)
+
+    kept = carry(s, time_limit=20)
+    assert sorted(kept) == [2, 3, 4]
+    assert kept[3][1].free_available == 2, "the opening build banked a transfer"
+    own = {p.player.id for p in kept[2][1].squad}
+    for md in (3, 4):
+        a = kept[md][1]
+        own = (own - {p.player.id for p in a.sells}) | {p.player.id for p in a.buys}
+        assert a.chip or own == {p.player.id for p in a.squad}, "the squad did not carry"
     print(f"backtest.py self-check OK — no leak; forecast {sum(good.values())} "
           f"> reversed {sum(bad.values())}")
 

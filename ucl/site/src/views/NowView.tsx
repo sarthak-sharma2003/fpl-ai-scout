@@ -28,7 +28,8 @@ export function NowView({ squad }: { squad: SquadData }) {
   const starters = s.picks.filter((p) => p.starting);
   const bench = s.picks.filter((p) => !p.starting).sort((a, b) => b.points - a.points);
   const captain = s.picks.find((p) => p.captain);
-  const over = s.cost > squad.budget;
+  const limitless = s.moves?.chip === "limitless";
+  const over = !limitless && s.cost > squad.budget;
 
   return (
     <div>
@@ -63,7 +64,7 @@ export function NowView({ squad }: { squad: SquadData }) {
         </div>
         <div className="summary-cell">
           <p className="summary-cell__label">Budget</p>
-          <p className="summary-cell__value">{formatMoney(squad.budget)}</p>
+          <p className="summary-cell__value">{limitless ? "No limit" : formatMoney(squad.budget)}</p>
         </div>
         <div className="summary-cell">
           <p className="summary-cell__label">XI projected</p>
@@ -154,7 +155,7 @@ function MovesCard({
   live = false,
 }: {
   moves: NonNullable<NonNullable<SquadData["squad"]>["moves"]>;
-  bankAfter?: number;
+  bankAfter?: number | null;
   live?: boolean;
 }) {
   const transfer = moves.buys.length > 0 || moves.sells.length > 0;
@@ -168,7 +169,12 @@ function MovesCard({
           </span>
           {moves.hits > 0 && <span className="badge badge--warning">−{moves.hits * 4} hit</span>}
         </div>
-        {transfer ? (
+        {moves.chip === "limitless" ? (
+          <div className="plan-row__meta">
+            Pick the 15 below for this matchday only. There is no budget limit. Make no transfers: your own squad
+            comes back afterwards.
+          </div>
+        ) : transfer ? (
           <ul className="plan-row__transfer-detail">
             {moves.sells.map((out, i) => (
               <li key={out.id}>

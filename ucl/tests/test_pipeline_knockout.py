@@ -5,7 +5,7 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from uclscout import feeds, knockout, pipeline, plan
+from uclscout import feeds, knockout, pipeline, plan, squadfile
 from uclscout.feeds import Constraints, Match, Matchday, Player, Team
 
 TEAMS = list(range(1, 37))
@@ -168,3 +168,33 @@ def test_quarter_final_plan_respects_round_rules():
         assert a.generic == (a.matchday >= 15)
         assert sum(x.player.value for x in a.squad) <= 105.0 + 1e-6
     assert plan.UNLIMITED_MATCHDAYS == knockout.UNLIMITED_MATCHDAYS
+
+
+def test_playing_limitless_makes_no_transfers_and_keeps_your_squad(monkeypatch):
+    """UEFA cancels the matchday's transfers and gives the squad back, so MD9
+    is planned from the squad held now, with the knockout budget on top."""
+    monkeypatch.setattr(plan, "CHIP_BAR", 1.0)
+    ctx = _ctx(8, _league(played_upto=7))
+    slots = [pos for pos, n in SHAPE for _ in range(n)]
+    held = {next(p.id for p in ctx.players if (p.team_id, p.pos) == (t, pos))
+            for t, pos in zip(range(22, 37), slots, strict=True)}
+    worth = sum(p.value for p in ctx.players if p.id in held)
+    p = pipeline.build_plan(ctx, current_squad=held, bank=20.0,
+                            wildcard_used=True, time_limit=20)
+    today, md9 = p.actions[:2]
+    assert not p.note
+    assert today.chip == "limitless" and not today.buys and not today.sells
+    assert len(today.squad) == 15 and len(today.xi) == 11
+    assert [a.matchday for a in p.actions] == list(range(8, 18))
+    assert {s.player.id for s in md9.sells} <= held and md9.unlimited
+    spent = sum(x.player.value for x in md9.squad)
+    assert worth + 20.0 < spent <= worth + 20.0 + knockout.KO_BUDGET_RISE + 1e-6
+
+    before = squadfile.HeldSquad(frozenset(held), 8, 20.0, wildcard_used=True)
+    published = {"matchday": 8, "deadline": "2027-01-27T20:00:00+00:00",
+                 "generatedAt": "2027-01-27T14:00:00+00:00",
+                 "actions": [{"matchday": 8, "chip": today.chip,
+                              "buys": [], "sells": []}]}
+    after, _ = squadfile.advance(
+        before, published, now=datetime(2027, 1, 28, tzinfo=UTC), next_matchday=9)
+    assert after.ids == before.ids and after.limitless_used

@@ -73,7 +73,7 @@ export interface SquadData extends Meta {
      * from-scratch build: the moves to make before this deadline. */
     held?: boolean;
     budget?: number;
-    bankAfter?: number;
+    bankAfter?: number | null;
     trackedSince?: string;
     moves?: {
       buys: Player[];

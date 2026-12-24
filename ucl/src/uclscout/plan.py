@@ -71,32 +71,17 @@ SIMULTANEOUS_MATCHDAYS = frozenset({8, 17})
 # Raised from 0.35 (2026-10-13): planning the real MD2 squad at 0.35 sold Kane
 # at MD3 and bought him back at MD5, chasing opponent-strength swings.
 CHURN_PENALTY = 1.0
-# What holding the wildcard is worth beyond anything the plan can see.
-#
-# Until 2026-10 the horizon ended at the last PUBLISHED fixtures (MD8 until the
-# knockout draw), so this number stood in for everything after it. On the real
-# MD2 squad the wildcard bought only +6.5 projected points over MD2-8 vs two
-# free transfers, and 10 kept it in hand.
-#
-# The horizon now runs to the final, with the undrawn knockouts projected at
-# P(club still in) x a generic opponent (`pipeline.horizon`), and
-# `pipeline.build_plan` prices the wildcard's best knockout use explicitly: the
-# bar for spending it earlier is max(WILDCARD_HOLD_VALUE, that gain). So this
-# is now only the RESIDUAL a deterministic plan cannot see, and it stays at 10
-# rather than shrinking, because the computed knockout gain is biased LOW:
-#   (1) before the draw a knockout matchday is P(alive) x a generic opponent,
-#       so every club's players move together from round to round and the
-#       free rebuilds at MD9/MD11 already buy the best squad for the rest.
-#       Measured on the real MD2 squad, from MD2 and again from MD8: the
-#       wildcard's best knockout use gains exactly 0.0 points. Its real value
-#       -- the round after a draw, when half the squad is out and 3-5 free
-#       transfers cannot replace them -- only becomes visible once that
-#       round is drawn, and then this bar is computed, not assumed;
-#   (2) it is insurance against injuries and suspensions, which no point
-#       projection contains.
-# So the bar in the league phase is unchanged at 10. Not tuned on the replay:
-# the replay has no chips.
-WILDCARD_HOLD_VALUE = 10.0
+# The bench scores nothing in the plan, so squads tied exactly and the solver
+# picked the last players at random (Raya or Stanek, MD8 2025-26). These only
+# break those ties: the better bench first, then more money left.
+BENCH_TIE_BREAK = 0.01
+MONEY_TIE_BREAK = 0.001
+# What a chip must gain to be played. Tested on squads replayed through 2024-25
+# and 2025-26 (data/reports/ucl_chips_2026-12-24.md): lower bars that fall
+# through the season failed in 2024-25, so this stays. A Wildcard clears it
+# when line-up news breaks the squad. No Limitless gain did in 260 replayed
+# matchdays (highest 6.0), so that chip is in effect kept for a wrecked squad.
+CHIP_BAR = 10.0
 
 
 @dataclass
@@ -153,8 +138,6 @@ class Plan:
     # it missed. chip -> {advice, matchday, gain, bar, ...}; see
     # `pipeline.build_plan`.
     chip_check: dict[str, dict] = field(default_factory=dict)
-    # the squad to pick when Limitless is advised for the plan's first matchday
-    limitless_squad: Squad | None = None
 
     def summary(self) -> str:
         lines = [a.describe() for a in self.actions]
@@ -240,7 +223,7 @@ def plan_horizon(
     pool_size: int = POOL_SIZE,
     time_limit: int = 120,
     decay_from: int | None = None,
-    wildcard_hold: float = WILDCARD_HOLD_VALUE,
+    wildcard_hold: float = CHIP_BAR,    # bound at import; build_plan passes it
 ) -> Plan:
     """Solve the squad path across the horizon.
 
@@ -292,6 +275,9 @@ def plan_horizon(
                    for i in pool_ids for md in mds)
         - pulp.lpSum(hit_cost * hits[md] for md in mds)
         - pulp.lpSum(wildcard_hold * wc[md] for md in mds)
+        + pulp.lpSum((BENCH_TIE_BREAK * pts(i, md)
+                      - MONEY_TIE_BREAK * meta[i].player.value) * own[i][md]
+                     for i in pool_ids for md in mds)
         # every transfer pays the churn bar, including "free" ones (the opening
         # build of a fresh squad is not a transfer)
         - pulp.lpSum(CHURN_PENALTY * buy[i][md]
@@ -500,14 +486,6 @@ def held_xi_points(owned: list[Projection], min_start: float = 70.0) -> float:
 
 
 LIMITLESS_CANDIDATES = 40     # per position; a Limitless 15 never needs more
-# Limitless is not advised below this gain. It used to be advised wherever the
-# gain was largest, however small -- but Limitless is once a season, and the
-# P(alive)-weighted knockout projection is flat (a fresh rebuild at MD9/MD11
-# IS the unlimited squad there, gain ~0), so it cannot see the drawn-bracket
-# matchdays where the chip pays. Same bar, same reasoning as
-# WILDCARD_HOLD_VALUE. On the real MD2 squad the best league-phase gain is
-# +4.2 (MD2): below the bar, so the advice is to hold it.
-LIMITLESS_HOLD_VALUE = WILDCARD_HOLD_VALUE
 
 
 def limitless_gains(
@@ -549,7 +527,7 @@ def limitless_gains(
 
 def best_limitless(gains: dict[int, tuple[float, Squad]], *,
                    decay_from: int | None = None,
-                   min_gain: float = LIMITLESS_HOLD_VALUE
+                   min_gain: float,
                    ) -> tuple[int, float] | None:
     """The matchday to play Limitless on, or None to hold it.
 
@@ -569,31 +547,6 @@ def best_limitless(gains: dict[int, tuple[float, Squad]], *,
         if best is None or score > best[0]:
             best = (score, md, gain)
     return None if best is None else (best[1], best[2])
-
-
-def limitless_matchday(
-    horizon: dict[int, list[Projection]],
-    squad_by_md: dict[int, set[int]],
-    *,
-    budget: float | Mapping[int, float] = 100.0,
-    max_per_club: int | Mapping[int, int] = 3,
-    min_start: float = 70.0,
-    decay_from: int | None = None,
-    min_gain: float = LIMITLESS_HOLD_VALUE,
-) -> tuple[int, float]:
-    """Best matchday to play Limitless, and what it gains there (see
-    `limitless_gains`, `best_limitless`). Raises ValueError when no matchday
-    gains `min_gain`: hold the chip.
-    """
-    if not horizon:
-        raise ValueError("no legal Limitless matchday")
-    gains = limitless_gains(horizon, squad_by_md, budget=budget,
-                            max_per_club=max_per_club, min_start=min_start)
-    best = best_limitless(gains, decay_from=min(horizon) if decay_from is None
-                          else decay_from, min_gain=min_gain)
-    if best is None:
-        raise ValueError("no legal Limitless matchday")
-    return best
 
 
 def rotation_pairs(
@@ -712,13 +665,10 @@ def demo():
 
     squads = {md: legal_15(horizon[md]) for md in mds}
     assert all(len(v) == SQUAD_SIZE for v in squads.values())
-    md, gain = limitless_matchday(horizon, squads, budget=100.0, min_gain=0.0)
+    gains = limitless_gains(horizon, squads, budget=100.0)
+    md, gain = best_limitless(gains, min_gain=0.0)
     assert md in mds and gain >= 0, (md, gain)
-    try:                                   # below the bar: hold the chip
-        limitless_matchday(horizon, squads, budget=100.0, min_gain=gain + 1)
-        raise AssertionError("Limitless advised below its bar")
-    except ValueError:
-        pass
+    assert best_limitless(gains, min_gain=gain + 1) is None   # below the bar
 
     pairs = rotation_pairs(horizon, "GK", top_n=3)
     assert pairs and all(v >= 0 for *_, v in pairs)

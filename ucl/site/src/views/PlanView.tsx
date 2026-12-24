@@ -17,7 +17,7 @@ export function PlanView({ plan }: { plan: PlanData }) {
           <div>
             <div className="limitless-banner__title">Play Limitless at MD{plan.limitless.matchday}</div>
             <div className="limitless-banner__detail">
-              Projected gain: +{plan.limitless.gain.toFixed(1)} pts over holding the current squad
+              Projected gain: +{plan.limitless.gain.toFixed(1)} pts over your best XI
             </div>
           </div>
         </div>
@@ -36,7 +36,8 @@ export function PlanView({ plan }: { plan: PlanData }) {
 function PlanRow({ action }: { action: PlanAction }) {
   const isTransfer = action.sells.length > 0 || action.buys.length > 0;
   const rowClass = isTransfer ? "plan-row plan-row--transfer" : "plan-row plan-row--bank";
-  const label = action.unlimited ? "Rebuild" : isTransfer ? "Transfer" : "Bank";
+  const limitless = action.chip === "limitless";
+  const label = limitless ? "Chip" : action.unlimited ? "Rebuild" : isTransfer ? "Transfer" : "Bank";
 
   return (
     <div className={rowClass}>
@@ -64,7 +65,9 @@ function PlanRow({ action }: { action: PlanAction }) {
           </div>
         ) : (
           <div className="plan-row__meta">
-            {action.freeAvailable} free transfer{action.freeAvailable === 1 ? "" : "s"} available
+            {limitless
+              ? "This matchday only, then your own squad comes back"
+              : `${action.freeAvailable} free transfer${action.freeAvailable === 1 ? "" : "s"} available`}
           </div>
         )}
         <div className="plan-row__meta">Captain: {action.captain?.name ?? "—"}</div>

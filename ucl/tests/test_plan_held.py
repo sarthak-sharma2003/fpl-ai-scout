@@ -158,6 +158,24 @@ def test_limitless_is_checked_on_every_matchday_and_held_below_its_bar():
     assert best_limitless(flat, min_gain=0.0) == (2, 5.0)
 
 
+def test_equal_teams_are_split_by_the_better_bench_then_by_money():
+    """Two spare forwards never start. The plan's score ignores them, so
+    without a tie-break the solver keeps either."""
+    base = _pool()
+    fwd = [p for p in base if p.pos == "FWD"]
+    for worse in ({"points": 0.5}, {"value": 6.0}):
+        a, b = fwd[0], fwd[1]
+        players = [p for p in base if p.pos != "FWD"] + fwd[2:4] + [
+            replace(a, value=worse.get("value", 5.0)), replace(b, value=5.0)]
+        h = _horizon(players, [2])
+        h[2] = [p if p.player.id not in (a.id, b.id) else
+                replace(p, points=worse.get("points", 1.0) if p.player.id == a.id
+                        else 1.0) for p in h[2]]
+        plan = plan_horizon(h, budget=200.0, time_limit=20)
+        ids = {p.player.id for p in plan.actions[0].squad}
+        assert b.id in ids and a.id not in ids, worse
+
+
 def test_sales_pair_with_purchases_in_the_same_position():
     from uclscout.plan import by_position
     players = _pool()

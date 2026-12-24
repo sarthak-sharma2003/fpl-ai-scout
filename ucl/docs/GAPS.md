@@ -157,22 +157,15 @@ cannot be computed until the bracket exists.
 **Fixed 2026-10-13.** `pipeline.horizon` runs to MD17: drawn matchdays as
 before, undrawn knockout ones P(alive)-weighted (#5). The plan is solved in
 stretches split at the free rebuilds (MD2-8 | MD9-10 | MD11-17): unlimited
-transfers at MD9 and MD11 make the stretches independent except for the one
-wildcard, which `build_plan` prices explicitly -- spending it in the league
-phase must beat `max(WILDCARD_HOLD_VALUE, its best knockout gain)`. A full
-season plan for the real squad solves in ~6 s.
+transfers at MD9 and MD11 make the stretches independent, and the wildcard is
+only planned in the one under way. A full season plan for the real squad solves in a
+few seconds.
 
-What it showed, honestly: before the draw the knockout wildcard is worth
-**0.0** projected points (from MD2 and from MD8). A P(alive)-weighted generic
-projection moves every club's players together round to round, so the free
-rebuilds already buy the best squad. The wildcard's knockout value is real but
-only becomes visible once a round is drawn; so `WILDCARD_HOLD_VALUE` stays at
-10 as the residual for what a deterministic plan cannot see (documented in
-`plan.py`, not tuned). Limitless had the same problem in reverse: once it was
-computed at all (an injured bench player made every matchday "illegal", so it
-was always `None`), the best use for the MD2 squad was +4.2 at MD2. It now
-needs `LIMITLESS_HOLD_VALUE` (= 10) to be advised; below that the advice is to
-hold it. League-phase advice for MD2 and MD3 is unchanged move for move.
+**Tested 2026-12-24** (`data/reports/ucl_chips_2026-12-24.md`). Both chips are
+worth almost nothing after MD8, because two free rebuilds and 3-5 free transfers
+a round leave them little to fix. Bars below 10 failed on 2024-25 and 2025-26, so
+`plan.CHIP_BAR` stays at 10 for both. No Limitless gain reached it in 260
+replayed matchdays (highest 6.0). Retest with 2026-27 as a third season.
 
 ### 7. Per-round rules are not modelled
 
