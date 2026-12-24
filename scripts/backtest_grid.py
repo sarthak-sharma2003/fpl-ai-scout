@@ -52,11 +52,15 @@ def _apply_prep(prep: dict) -> None:
 
 def prepare(db: str, season: str, prep: dict, path: Path) -> None:
     if path.exists():
+        saved = getattr(pickle.loads(path.read_bytes()), "prep", prep)
+        if saved != prep:
+            raise SystemExit(f"{path} was prepared with {saved}, not {prep}")
         return
     _apply_prep(prep)
     t0 = time.time()
     con = duckdb.connect(db, read_only=True)
     prepared = sim.prepare_season(con, season, SEASONS[: SEASONS.index(season)])
+    prepared.prep = prep  # so a rerun cannot pass these off as another prep's
     path.write_bytes(pickle.dumps(prepared))
     print(season, prep, f"prepared in {time.time() - t0:.0f}s", flush=True)
 

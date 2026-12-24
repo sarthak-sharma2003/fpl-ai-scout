@@ -20,7 +20,7 @@ on:
         description: JSON list of simulate_season overrides (cheap)
         default: '[{}]'
       prep_run:
-        description: reuse the prepared forecasts of this run id
+        description: reuse the forecasts of this run id (give the same preps as that run)
         default: ""
       squads:
         description: starting squads per season

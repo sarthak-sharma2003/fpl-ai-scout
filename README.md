@@ -94,6 +94,7 @@ python scripts/backtest_report.py data/reports/bt
 - Use at least two seeds a side. A new seed changes nothing real, yet with one
   seed a side it moves the four-season gain by about 0.7 a week (one standard
   deviation, from four seeds). Two seeds bring that to about 0.5, four to 0.4.
+  With chips off it is a little worse, 0.6 with two seeds.
 - Judge a forecast, captain or transfer change with chips off (`"chips": []`) as
   well. A Wildcard rebuilds different starting squads into nearly the same team.
 - A change to decisions only needs no training. Pass an earlier run's id as
@@ -101,16 +102,21 @@ python scripts/backtest_report.py data/reports/bt
 - Never quote a single season total. Tiny input changes have moved one by more
   than 60 points.
 
-Baseline on 2026-12-24, four seeds and five squads a season (runs
-[1](https://github.com/sarthak-sharma2003/fpl-ai-scout/blob/backtest-results/results/51495224843.md),
-[2](https://github.com/sarthak-sharma2003/fpl-ai-scout/blob/backtest-results/results/51498042238.md)),
-in points a week over the average manager:
+Baseline on 2026-12-24, in points a week over the average manager. Four seeds and
+five squads a season, from runs
+[1](https://github.com/sarthak-sharma2003/fpl-ai-scout/blob/backtest-results/results/51495224843.md) and
+[2](https://github.com/sarthak-sharma2003/fpl-ai-scout/blob/backtest-results/results/51498042238.md)
+combined:
 
 | Setup | 2022-23 | 2023-24 | 2024-25 | 2025-26 | Mean |
 |---|---|---|---|---|---|
 | Live app | +2.7 | +6.6 | +11.2 | +6.8 | +6.8 |
 | No Wildcard | +4.0 | +7.1 | +7.5 | +4.7 | +5.8 |
 | No chips | +2.1 | +5.6 | +6.1 | +3.0 | +4.2 |
+
+The replay plays 2026-27's eight chips in every season. Real managers had fewer
+before 2025-26, so only the 2025-26 column compares like with like. The three
+rows can always be compared with each other.
 
 ## Monorepo layout
 
