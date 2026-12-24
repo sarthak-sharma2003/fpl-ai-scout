@@ -269,7 +269,7 @@ function ManualPicker({ proj, onSaved }: { proj: Projections; onSaved: (s: Saved
       </div>
 
       <Card className="overflow-x-auto">
-        <table className="w-full min-w-[560px] text-sm">
+        <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-line text-left text-xs text-ink-500">
               <th className="py-2.5 pl-3 pr-2 font-bold md:pl-4">Player</th>
@@ -289,7 +289,7 @@ function ManualPicker({ proj, onSaved }: { proj: Projections; onSaved: (s: Saved
               return (
                 <tr key={p.code} className="border-b border-line/50">
                   <td className="py-2 pl-3 pr-2 md:pl-4">
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex flex-wrap items-center gap-x-1.5">
                       <PosBadge pos={p.position} />
                       <span className="font-semibold text-ink-100">{p.name}</span>
                       <span className="text-xs text-ink-500">{p.team ?? '–'}</span>
@@ -380,26 +380,28 @@ function Results({
         )}
       </section>
 
-      <section>
-        <Heading note="The points each swap adds to your best eleven over the next eight gameweeks.">Best transfers</Heading>
-        {transfers.length === 0 ? (
-          <p className="text-[15px] text-ink-300">No single swap beats keeping this team.</p>
-        ) : (
-          <Card className="divide-y divide-line/60">
-            {transfers.map((t) => (
-              <div key={`${t.out.code}-${t.in.code}`} className="flex items-center gap-3 px-3 py-2.5 md:px-4">
-                <PosBadge pos={t.out.position} />
-                <p className="min-w-0 flex-1 text-[15px]">
-                  <span className="text-ink-500">{t.out.name}</span>
-                  <span className="px-1.5 text-ink-500">→</span>
-                  <span className="font-semibold text-ink-100">{t.in.name}</span>
-                </p>
-                <span className="font-semibold tabular-nums text-ink-100">{signed(t.gain)}</span>
-              </div>
-            ))}
-          </Card>
-        )}
-      </section>
+      {xi.length > 0 && (
+        <section>
+          <Heading note="The points each swap adds to your best eleven over the next eight gameweeks.">Best transfers</Heading>
+          {transfers.length === 0 ? (
+            <p className="text-[15px] text-ink-300">No single swap beats keeping this team.</p>
+          ) : (
+            <Card className="divide-y divide-line/60">
+              {transfers.map((t) => (
+                <div key={`${t.out.code}-${t.in.code}`} className="flex items-center gap-3 px-3 py-2.5 md:px-4">
+                  <PosBadge pos={t.out.position} />
+                  <p className="min-w-0 flex-1 text-[15px]">
+                    <span className="text-ink-500">{t.out.name}</span>
+                    <span className="px-1.5 text-ink-500">→</span>
+                    <span className="font-semibold text-ink-100">{t.in.name}</span>
+                  </p>
+                  <span className="font-semibold tabular-nums text-ink-100">{signed(t.gain)}</span>
+                </div>
+              ))}
+            </Card>
+          )}
+        </section>
+      )}
     </div>
   );
 }
