@@ -22,7 +22,7 @@ from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
-from scipy.optimize import minimize
+from scipy.optimize import minimize, root
 from scipy.stats import poisson
 
 XI = 0.0018  # time-decay rate (~1 season half-life ≈ 385 days)
@@ -37,19 +37,6 @@ XI = 0.0018  # time-decay rate (~1 season half-life ≈ 385 days)
 # relegation-zone fallback it already used before it had played at all.
 PARAM_BOUND = 3.0  # exp(3) = 20x the league goal rate; no real club is near it
 MIN_FIXTURES_FOR_OWN_PARAMS = 10
-
-
-def _tau(x: int, y: int, lam: float, mu: float, rho: float) -> float:
-    """Dixon-Coles low-score correlation adjustment."""
-    if x == 0 and y == 0:
-        return 1 - lam * mu * rho
-    if x == 0 and y == 1:
-        return 1 + lam * rho
-    if x == 1 and y == 0:
-        return 1 + mu * rho
-    if x == 1 and y == 1:
-        return 1 - rho
-    return 1.0
 
 
 @dataclass
@@ -83,37 +70,33 @@ class DixonColesModel:
 
 def _neg_log_likelihood(
     params: np.ndarray,
-    codes: list[int],
     home_idx: np.ndarray,
     away_idx: np.ndarray,
-    home_goals: np.ndarray,
-    away_goals: np.ndarray,
+    x: np.ndarray,
+    y: np.ndarray,
     weights: np.ndarray,
-) -> float:
-    n = len(codes)
-    attack = params[:n]
-    defense = params[n : 2 * n]
-    home_adv = params[2 * n]
-    rho = params[2 * n + 1]
+) -> tuple[float, np.ndarray]:
+    """Weighted Dixon-Coles likelihood of the scores x-y, and its exact gradient."""
+    n = (len(params) - 2) // 2
+    attack, defense, (home_adv, rho) = params[:n], params[n : 2 * n], params[2 * n :]
+    log_lam = attack[home_idx] + defense[away_idx] + home_adv
+    log_mu = attack[away_idx] + defense[home_idx]
+    lam, mu = np.exp(log_lam), np.exp(log_mu)
 
-    a_home = attack[home_idx]
-    d_home = defense[home_idx]
-    a_away = attack[away_idx]
-    d_away = defense[away_idx]
+    # Low-score correction tau = 1 + rho * k, with k set by the four low scores
+    low = [(x == 0) & (y == 0), (x == 0) & (y == 1), (x == 1) & (y == 0), (x == 1) & (y == 1)]
+    k = np.select(low, [-lam * mu, lam, mu, -1.0], 0.0)
+    tau = np.maximum(1 + rho * k, 1e-10)
+    ll = x * log_lam - lam + y * log_mu - mu + np.log(tau)
 
-    lam = np.exp(a_home + d_away + home_adv)
-    mu = np.exp(a_away + d_home)
-
-    ll = poisson.logpmf(home_goals, lam) + poisson.logpmf(away_goals, mu)
-    tau_adj = np.array(
-        [
-            _tau(int(x), int(y), lam_i, mu_i, rho)
-            for x, y, lam_i, mu_i in zip(home_goals, away_goals, lam, mu, strict=True)
-        ]
-    )
-    tau_adj = np.clip(tau_adj, 1e-10, None)
-    ll = ll + np.log(tau_adj)
-    return -float(np.sum(ll * weights))
+    d_lam = weights * (x - lam + (low[0] | low[1]) * rho * k / tau)
+    d_mu = weights * (y - mu + (low[0] | low[2]) * rho * k / tau)
+    gradient = np.concatenate([
+        np.bincount(home_idx, d_lam, n) + np.bincount(away_idx, d_mu, n),
+        np.bincount(away_idx, d_lam, n) + np.bincount(home_idx, d_mu, n),
+        [d_lam.sum(), (weights * k / tau).sum()],
+    ])
+    return -float(ll @ weights), -gradient
 
 
 def fit(
@@ -146,19 +129,24 @@ def fit(
     n = len(codes)
     x0 = np.concatenate([np.zeros(n), np.zeros(n), [0.3], [0.0]])
     bounds = [(-PARAM_BOUND, PARAM_BOUND)] * (2 * n) + [(-1.0, 1.0), (-0.2, 0.2)]
-    result = minimize(
-        _neg_log_likelihood,
-        x0,
-        args=(codes, home_idx, away_idx, home_goals, away_goals, weights),
-        method="L-BFGS-B",
-        bounds=bounds,
-        options={"maxiter": 300},
-    )
-    params = result.x
+    args = (home_idx, away_idx, home_goals, away_goals, weights)
+    params = minimize(
+        _neg_log_likelihood, x0, args=args, method="L-BFGS-B", jac=True, bounds=bounds,
+        options={"maxiter": 2000, "ftol": 1e-15, "gtol": 1e-9},
+    ).x
+    # That stops about 1e-7 short, where rounding hides any further gain in the
+    # likelihood. Solving gradient = 0 from there removes the rest. A club held
+    # at its bound has no such point and stays where it is.
+    inside = np.abs(params) < [high for _, high in bounds]
+
+    def slope(free: np.ndarray) -> np.ndarray:
+        trial = params.copy()
+        trial[inside] = free
+        return _neg_log_likelihood(trial, *args)[1][inside]
+
+    params[inside] = root(slope, params[inside], method="lm").x
     attack = dict(zip(codes, params[:n], strict=True))
     defense = dict(zip(codes, params[n : 2 * n], strict=True))
-    home_adv = float(params[2 * n])
-    rho = float(np.clip(params[2 * n + 1], -0.2, 0.2))
 
     # Too few matches to identify a club's own parameters: drop it so predict()
     # takes the fallback branch, and drop it before the fallback is computed so
@@ -170,17 +158,23 @@ def fit(
             attack.pop(code, None)
             defense.pop(code, None)
 
-    attack_values = np.array(list(attack.values()))
-    bottom_quartile_cutoff = np.quantile(attack_values, 0.25)
-    bottom_codes = [c for c, a in attack.items() if a <= bottom_quartile_cutoff]
-    fallback_attack = float(np.mean([attack[c] for c in bottom_codes]))
-    fallback_defense = float(np.mean([defense[c] for c in bottom_codes]))
+    # The points models magnify any difference in their inputs. When GitHub's
+    # machines disagreed by 0.002 here, a player's forecast moved by up to 0.65
+    # and the advice depended on which machine ran (2026-12-24). Rounding far
+    # above the solver's error gives one answer everywhere. Attack + c with
+    # defense - c is the same model, so fix c first.
+    c = np.mean(list(attack.values()))
+    attack = {code: round(float(a - c), 5) for code, a in attack.items()}
+    defense = {code: round(float(d + c), 5) for code, d in defense.items()}
+
+    bottom_quartile_cutoff = np.quantile(list(attack.values()), 0.25)
+    bottom_codes = [code for code, a in attack.items() if a <= bottom_quartile_cutoff]
 
     return DixonColesModel(
         attack=attack,
         defense=defense,
-        home_advantage=home_adv,
-        rho=rho,
-        fallback_attack=fallback_attack,
-        fallback_defense=fallback_defense,
+        home_advantage=round(float(params[2 * n]), 5),
+        rho=round(float(params[2 * n + 1]), 5),
+        fallback_attack=float(np.mean([attack[code] for code in bottom_codes])),
+        fallback_defense=float(np.mean([defense[code] for code in bottom_codes])),
     )

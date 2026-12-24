@@ -116,3 +116,13 @@ def test_a_club_with_a_shutout_only_record_does_not_get_an_unbounded_defense():
     # and the fallback it now takes is a sane relegation-zone prior
     lam, mu = model.expected_goals(home_code=1, away_code=99)
     assert 0.05 < mu < 5.0
+
+
+def test_the_fit_does_not_depend_on_the_last_digit_of_a_sum():
+    """Adding the matches up in another order changes only rounding error, as a
+    different machine does. The fit used to stop 1e-3 away, and the advice
+    changed between deploys with the same data (2026-12-24)."""
+    fixtures, teams = _make_fixtures(), _make_teams()
+    model = fit(fixtures, teams)
+    for seed in range(5):
+        assert fit(fixtures.sample(frac=1, random_state=seed), teams) == model
