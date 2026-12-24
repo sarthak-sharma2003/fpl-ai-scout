@@ -64,14 +64,33 @@ src/fplscout/
   features/       feature store (Phase 2)
   models/         minutes / team_goals / points models (Phase 3)
   decide/         optimizer.py, rules_engine.py, chip_planner.py (Phase 4-5)
-  backtest/       season replay simulator (Phase 6)
+  backtest/       season replay: the test a change must pass (see "Shipping a change")
   api/            FastAPI backend (Phase 7)
   report/         weekly "DO THIS" report generator (Phase 8)
   preflight.py    sanity gate: FPL legality, availability flags, EV sanity, freshness
-  cli.py          fplscout refresh|train|backtest|project|optimize|preflight|publish|report|kickoff
+  cli.py          fplscout refresh|train|project|optimize|preflight|publish|report|kickoff
 site/             our React app (Vite + Tailwind), fully static, GitHub Pages
 tests/            pytest suite; tests/fixtures/ holds recorded API payloads for offline tests
 ```
+
+## Shipping a change
+
+A change to the FPL app's forecast, transfers, captaincy or chips goes live only
+if it wins a season replay. The replay (`backtest/simulator.py`) runs the live
+app's own code: it refits the models before every gameweek, sees only the
+fixtures and injury news known at that deadline, and plays all four chips.
+
+```bash
+python scripts/backtest_grid.py --season 2024-25 --grid '[{}, {"captain_q90_weight": 0.0}]' --out data/reports/bt/2024-25.json
+python scripts/backtest_report.py data/reports/bt
+```
+
+Or run all four judged seasons at once with the `Backtest sweep` workflow. The
+first setup is the live app. The others start from the same five squads and are
+compared with it week for week. The table says SHIP only for a gain of at least
+one point a week across 2022-23 to 2025-26 that is positive in at least three of
+those seasons. Never quote a single season total: a 0.001 change in one input
+has moved one by more than 60 points.
 
 ## Monorepo layout
 
@@ -178,8 +197,8 @@ the same `deploy.yml`, served at `/fpl-ai-scout/ucl/`.
   four chips. DGW/BGW detection is a plain fixture-count groupby per plan §6.7.
   Split into pure EV/scheduling functions (fully unit-tested, no solver calls)
   and `evaluate_chip_windows()`, which does drive the optimizer across
-  candidate gameweeks — expensive, so Phase 6's backtest calls it once per GW
-  using projections it already has rather than a standalone horizon scan.
+  candidate gameweeks. `decide_chips()` wraps both; the site publishes its answer
+  and the season replay plays it.
 - **`backtest/simulator.py`'s horizon-EV computation went through three
   versions**, the first two caught by concrete evidence, not review-by-inspection:
   1. Summed each *future* gameweek's own row from the features table into the
@@ -226,9 +245,7 @@ the same `deploy.yml`, served at `/fpl-ai-scout/ucl/`.
     `average_entry_score` across all 38 finished gameweeks, notably below the
     plan's own estimated ~2,200-2,300). That target assumed a legitimate
     `ep_next` feature the historical replay no longer has; per review, judge
-    these totals against the real benchmarks the report prints, not the
-    single 2,400 scalar. `fplscout backtest` regenerates
-    `data/reports/phase6_backtest_*.md` with the full GW-by-GW breakdown.
+    these totals against the real benchmarks, not the single 2,400 scalar.
     Weekly transfer churn (regularly 2-8 buys/week even with the margin) is a
     concrete, unresolved lead for further model-error analysis — most likely
     the points model's week-to-week predictions for an unchanged player still

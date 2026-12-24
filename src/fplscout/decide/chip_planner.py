@@ -226,6 +226,8 @@ def evaluate_chip_windows(
         static = pd.concat([f[_STATIC] for f in projections_by_gw.values()])
     normal: dict[int, OptimizationResult] = {}  # the no-chip week, shared by the chips
     for window in chip_windows:
+        if not any(window.start_gw <= gw <= window.stop_gw for gw in projections_by_gw):
+            continue  # opens beyond the projected weeks
         if window.chip == "wildcard":
             if wc_gains is None:
                 wc_gains = simulate_wildcard_gains(projections_by_gw, base_input,
