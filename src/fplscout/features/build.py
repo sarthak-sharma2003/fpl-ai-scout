@@ -154,44 +154,6 @@ def _build_team_rolling(fixtures: pd.DataFrame) -> pd.DataFrame:
                  "team_roll5_goals_against"]]
 
 
-EURO_WINDOW_DAYS = 8.0
-
-
-def add_euro_gaps(features: pd.DataFrame, euro: pd.DataFrame) -> pd.DataFrame:
-    """Adds euro_days_before / euro_days_after: days from each league kickoff
-    back to the club's last European tie and forward to its next one, NaN when
-    there is none within EURO_WINDOW_DAYS. `rest_days` only knows league
-    fixtures, so a club three days off a Thursday in Europe looks fully rested;
-    the tie AFTER matters too, a manager rests players for it. Both are known
-    before the deadline: the tie is on the calendar. `euro` is the
-    european_fixtures table (season, team_id, kickoff_time)."""
-    out = features.copy()
-    out["euro_days_before"] = np.nan
-    out["euro_days_after"] = np.nan
-    if euro.empty:
-        return out
-    left = pd.DataFrame({
-        "season": features["season"].astype(str).to_numpy(),
-        "team_id": features["team_id"].astype("int64").to_numpy(),
-        "kickoff_time": pd.to_datetime(features["kickoff_time"]).to_numpy(),
-        "row": np.arange(len(features)),
-    }).dropna(subset=["kickoff_time"]).sort_values("kickoff_time")
-    right = pd.DataFrame({
-        "season": euro["season"].astype(str).to_numpy(),
-        "team_id": euro["team_id"].astype("int64").to_numpy(),
-        "kickoff_time": pd.to_datetime(euro["kickoff_time"]).to_numpy(),
-    }).dropna().sort_values("kickoff_time")
-    right["euro_kickoff"] = right["kickoff_time"]
-    for col, direction in (("euro_days_before", "backward"), ("euro_days_after", "forward")):
-        hit = pd.merge_asof(
-            left, right, on="kickoff_time", by=["season", "team_id"], direction=direction,
-            allow_exact_matches=False, tolerance=pd.Timedelta(days=EURO_WINDOW_DAYS),
-        )
-        gap = (hit["kickoff_time"] - hit["euro_kickoff"]).abs().dt.total_seconds() / 86400
-        out.iloc[hit["row"].to_numpy(), out.columns.get_loc(col)] = gap.to_numpy()
-    return out
-
-
 def _price_band(value: pd.Series) -> pd.Series:
     # value is price * 10 (e.g. 55 == £5.5m)
     bins = [-np.inf, 45, 55, 70, 90, np.inf]
@@ -312,45 +274,6 @@ def build_features(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
     )
     features = features.merge(opp_strength, on=["season", "opponent_team_id"], how="left")
 
-    # market odds (ingest/odds.py), re-oriented from the market's home/away
-    # frame into this row's own-team frame. Leak-safe without any shifting:
-    # odds are priced strictly before kickoff. NULL wherever odds are missing
-    # (a season we don't cover, or a fixture the book hasn't priced yet) —
-    # LightGBM splits on NaN natively, so absence degrades rather than breaks.
-    odds = con.execute(
-        "SELECT season, home_team_id, away_team_id, p_home_win, p_away_win, "
-        "exp_goals_home, exp_goals_away FROM match_odds"
-    ).df()
-    if len(odds) > 0:
-        home_view = odds.rename(
-            columns={
-                "home_team_id": "team_id", "away_team_id": "opponent_team_id",
-                "p_home_win": "odds_win_prob", "exp_goals_home": "odds_exp_goals_for",
-                "exp_goals_away": "odds_exp_goals_against",
-            }
-        ).drop(columns=["p_away_win"])
-        home_view["was_home"] = True
-        away_view = odds.rename(
-            columns={
-                "away_team_id": "team_id", "home_team_id": "opponent_team_id",
-                "p_away_win": "odds_win_prob", "exp_goals_away": "odds_exp_goals_for",
-                "exp_goals_home": "odds_exp_goals_against",
-            }
-        ).drop(columns=["p_home_win"])
-        away_view["was_home"] = False
-        team_odds = pd.concat([home_view, away_view], ignore_index=True)
-        # `was_home` MUST be part of the key: two clubs meet twice a season, so
-        # (season, team, opponent) alone matches both legs and silently doubles
-        # every feature row (caught by the features PK, not by any assertion).
-        features = features.merge(
-            team_odds,
-            on=["season", "team_id", "opponent_team_id", "was_home"],
-            how="left",
-        )
-    else:
-        for col in ("odds_win_prob", "odds_exp_goals_for", "odds_exp_goals_against"):
-            features[col] = np.nan
-
     # rest days: days since this player's previous fixture, this season
     grouped = features.sort_values(
         ["code", "season", "kickoff_time", "fixture_id"]
@@ -437,7 +360,6 @@ def build_features(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
         "roll5_xg_per90", "roll5_xa_per90", "roll5_xgi_per90", "roll5_bps_per90",
         "roll5_xg_share", "roll5_xa_share", "roll5_xgi_share",
         "fdr", "opponent_strength", "rest_days", "is_dgw",
-        "odds_win_prob", "odds_exp_goals_for", "odds_exp_goals_against",
         "team_roll5_goals_for", "team_roll5_goals_against",
         "roll5_started_share",
         "prev_season_minutes", "prev_season_points_per90", "prev_season_xgi_per90",

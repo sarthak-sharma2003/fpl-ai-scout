@@ -1,8 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import { useJson } from '../lib/useJson';
-import Xabi from './Xabi';
-import type { Analytics, Meta } from '../types';
+import type { Meta } from '../types';
 
 const UCL_SCOUT_URL = '/fpl-ai-scout/ucl/';
 
@@ -17,9 +16,6 @@ const NAV = [
   { to: '/chips', label: 'Chips' },
   { to: '/league', label: 'League' },
   { to: '/transfers', label: 'Transfers' },
-  { to: '/signals', label: 'Signals' },
-  { to: '/analytics', label: 'Analytics' },
-  { to: '/rules', label: 'Rules' },
   { to: UCL_SCOUT_URL, label: 'UCL', external: true },
 ];
 
@@ -134,6 +130,8 @@ function BuildStamp() {
   const age = hours < 1 ? 'under an hour ago' : `${Math.round(hours)}h ago`;
   return (
     <>
+      <span>model {meta.data.model_version ?? '—'}</span>
+      <span aria-hidden>·</span>
       <span className={hours > 16 ? 'font-bold text-danger' : undefined}>
         {hours > 16 ? `stale: last update ${age}` : `updated ${age}`}
       </span>
@@ -146,16 +144,10 @@ function BuildStamp() {
 }
 
 function Footer() {
-  // One fetch per session (Layout persists across routes); powers the
-  // "model vX" stamp without every page threading it through.
-  const analytics = useJson<Analytics>('analytics.json');
-  const version = analytics.status === 'ready' ? analytics.data.model_version : null;
   return (
     <footer className="border-t border-line px-4 py-4 md:px-8">
       <p className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-500">
         <span className="text-ink-300">Xabi's Long-Xo</span>
-        <span aria-hidden>·</span>
-        <span>model {version ?? '—'}</span>
         <span aria-hidden>·</span>
         <BuildStamp />
         <span aria-hidden>·</span>
@@ -198,9 +190,6 @@ export default function Layout() {
       </main>
 
       <Footer />
-      {/* Mounted in the layout, not a page: the manager should be reachable from
-          whatever screen prompted the question. */}
-      <Xabi />
     </div>
   );
 }

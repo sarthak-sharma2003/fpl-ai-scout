@@ -19,13 +19,10 @@ from fplscout.features.build import write_features
 from fplscout.gameweek import decision_gameweek
 from fplscout.ingest import (
     entry,
-    european,
     league,
     lineups,
     live_gw,
-    odds,
     predeadline,
-    summer,
     vaastav,
 )
 from fplscout.ingest.fpl_api import FplApiClient
@@ -47,10 +44,8 @@ DEFAULT_SETTINGS_PATH = REPO_ROOT / "config" / "settings.yaml"
 WILDCARD_MIN_GAIN = 4.0
 
 # Earliest gameweek the first wildcard may be recommended in. Not a tuned
-# number — it is config/rules.yaml's own `chip-hold-discipline` rule ("the one
-# defensible early chip is the first wildcard around GW4-9 when your draft has
-# genuinely broken"), which until now lived only as prose on the Rules page
-# while the optimizer happily ignored it. Two gameweeks is far too thin a
+# number: the one defensible early chip is the first wildcard around GW4-9, when
+# your draft has genuinely broken. Two gameweeks is far too thin a
 # sample to tell a broken squad from model churn: at 26/27 GW3 the solver
 # wanted to sell the league's top scorer to buy a 0.1%-owned midfielder with 72
 # minutes, and priced that rebuild at +41 horizon EV.
@@ -292,35 +287,6 @@ def refresh(
     n_status = _sync_player_status(con, bootstrap)
     typer.echo(f"  synced live status for {n_status} players")
 
-    # after the historical load (needs `teams` populated to map names -> ids)
-    # and before the feature build, which joins these in.
-    typer.echo("Loading market odds (football-data.co.uk)...")
-    odds_seasons = [
-        r[0] for r in con.execute("SELECT DISTINCT season FROM teams ORDER BY season").fetchall()
-    ]
-    odds_written = odds.sync_odds(con, cache_dir=raw_cache_dir / "odds", seasons=odds_seasons)
-    typer.echo(
-        "  " + ", ".join(f"{k}: {v}" for k, v in odds_written.items()) + " fixtures priced"
-    )
-
-    typer.echo("Loading European results (ESPN)...")
-    european_written = european.sync_european(
-        con, cache_dir=raw_cache_dir / "european", season=current_season
-    )
-    typer.echo(
-        "  " + ", ".join(f"{k}: {v}" for k, v in european_written.items()) + " fixtures"
-    )
-
-    # Needs `player_season` populated to resolve scorer names -> codes. Not a
-    # feature-store input (see ingest/summer.py) — pipeline.py reads the table
-    # directly at projection time — so its position relative to the build below
-    # is cosmetic.
-    typer.echo("Loading summer form (World Cup 2026 + pre-season friendlies)...")
-    summer_written = summer.sync_summer(
-        con, cache_dir=raw_cache_dir / "summer", season=current_season
-    )
-    typer.echo("  " + ", ".join(f"{k}: {v}" for k, v in summer_written.items()))
-
     # Pre-deadline availability/ep_next history (model features, see
     # ingest/predeadline.py). Network; a failure only leaves rows missing,
     # which the models read as -1, so it must never fail the refresh.
@@ -367,9 +333,7 @@ def train(settings_path: Path = typer.Option(DEFAULT_SETTINGS_PATH, "--settings"
     Writes model pickles to data/models/ and a markdown validation report to
     data/reports/.
     """
-    import json
-
-    from fplscout.models.train import render_report, run, to_summary_dict
+    from fplscout.models.train import render_report, run
 
     settings = load_settings(settings_path)
     duckdb_path = REPO_ROOT / settings["paths"]["duckdb"]
@@ -384,9 +348,6 @@ def train(settings_path: Path = typer.Option(DEFAULT_SETTINGS_PATH, "--settings"
     reports_dir.mkdir(parents=True, exist_ok=True)
     report_path = reports_dir / f"phase3_validation_{result['primary']['version']}.md"
     report_path.write_text(report)
-    (reports_dir / "phase3_validation_latest.json").write_text(
-        json.dumps(to_summary_dict(result), indent=2)
-    )
 
     typer.echo(report)
     typer.echo(f"Report written to {report_path}")
@@ -410,9 +371,7 @@ def backtest(settings_path: Path = typer.Option(DEFAULT_SETTINGS_PATH, "--settin
     data doesn't have (see models/points.py); judge the totals against the
     real benchmarks the report prints instead.
     """
-    import json
-
-    from fplscout.backtest.report import render_report, to_summary_dict
+    from fplscout.backtest.report import render_report
     from fplscout.backtest.simulator import simulate_season
 
     settings = load_settings(settings_path)
@@ -442,9 +401,6 @@ def backtest(settings_path: Path = typer.Option(DEFAULT_SETTINGS_PATH, "--settin
     version = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     report_path = reports_dir / f"phase6_backtest_{version}.md"
     report_path.write_text(report_text)
-    (reports_dir / "phase6_backtest_latest.json").write_text(
-        json.dumps(to_summary_dict([primary, secondary]), indent=2)
-    )
     typer.echo(f"Report written to {report_path}")
 
 
@@ -660,7 +616,7 @@ def optimize(settings_path: Path = typer.Option(DEFAULT_SETTINGS_PATH, "--settin
     if mode == "transfer" and wildcard_ok and gw < WILDCARD_EARLIEST_GW:
         typer.echo(
             f"  wildcard not considered before GW{WILDCARD_EARLIEST_GW} "
-            "(rules.yaml chip-hold-discipline)"
+            "(too early to tell a broken squad from noise)"
         )
     elif mode == "transfer" and wildcard_ok and ev_by_gw is not None:
         # Both paths simulated week by week -- the wildcard now, or one free
@@ -868,8 +824,6 @@ def publish(
         # build — so public/data/dashboard.json is reachable at /data/dashboard.json
         # either way, no separate copy step needed.
         site_data_dir=REPO_ROOT / "site" / "public" / "data",
-        reports_dir=REPO_ROOT / "data" / "reports",
-        rules_path=REPO_ROOT / "config" / "rules.yaml",
         our_entry_id=settings.get("team_id"),
         models_dir=REPO_ROOT / "data" / "models",
         record_dir=REPO_ROOT / "data" / "record",

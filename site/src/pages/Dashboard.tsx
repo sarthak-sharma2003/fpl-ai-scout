@@ -295,26 +295,11 @@ export default function Dashboard() {
                   </div>
                   <Countdown deadline={d.deadline} generatedAt={d.generated_at} />
                 </div>
-                <div className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-4 sm:grid-cols-4">
+                <div className="mt-5 border-t border-line pt-4">
                   <StatTile
                     label="Projected XI pts"
                     value={d.our_points != null ? d.our_points.toFixed(1) : '—'}
                     hint="Sum of the starting XI's expected points, captain doubled"
-                  />
-                  <StatTile
-                    label="Avg manager"
-                    value={d.avg_points != null ? d.avg_points : '—'}
-                    hint="The live average manager score — the benchmark to beat"
-                  />
-                  <StatTile
-                    label="Confidence"
-                    value={t ? `${t.confidence.toFixed(0)}%` : '—'}
-                    hint="Quantile-spread confidence in this week's plan — details on Transfers"
-                  />
-                  <StatTile
-                    label="Mini-league"
-                    value={d.mini_league ? `${d.mini_league.pos}/${d.mini_league.size}` : '—'}
-                    hint="Our rank in the 8-manager league once it syncs"
                   />
                 </div>
                 <div className="mt-5 rounded-r-md border-l-2 border-volt bg-volt/[0.05] px-4 py-3">

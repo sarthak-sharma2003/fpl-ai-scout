@@ -399,57 +399,6 @@ CREATE TABLE IF NOT EXISTS ep_next_archive (
     PRIMARY KEY (snapshot_time, code)
 );
 
--- Market odds per fixture (ingest/odds.py). Keyed on the team pairing rather
--- than a date or fixture_id: a league plays each ordered pairing exactly once
--- per season, and that key survives postponements, which a date join does not.
-CREATE TABLE IF NOT EXISTS match_odds (
-    season TEXT NOT NULL,
-    home_team_id INTEGER NOT NULL,
-    away_team_id INTEGER NOT NULL,
-    p_home_win DOUBLE,
-    p_draw DOUBLE,
-    p_away_win DOUBLE,
-    exp_total_goals DOUBLE,
-    exp_goals_home DOUBLE,
-    exp_goals_away DOUBLE,
-    PRIMARY KEY (season, home_team_id, away_team_id)
-);
-
--- Midweek European results per PL club (ingest/european.py): UCL/UEL/UECL
--- fixtures from ESPN's public scoreboard. One row per (club, fixture) rather
--- than per fixture pair, unlike match_odds — the opponent is usually a
--- foreign club with no team_id of its own, so it's stored as a name.
-CREATE TABLE IF NOT EXISTS european_fixtures (
-    season TEXT NOT NULL,
-    competition TEXT NOT NULL,
-    espn_event_id TEXT NOT NULL,
-    team_id INTEGER NOT NULL,
-    opponent TEXT,
-    was_home BOOLEAN,
-    kickoff_time TIMESTAMP,
-    goals_for INTEGER,
-    goals_against INTEGER,
-    finished BOOLEAN,
-    PRIMARY KEY (season, competition, espn_event_id, team_id)
-);
-
--- Per-player summer form (ingest/summer.py): goals in the 2026 World Cup and in
--- club pre-season friendlies. Keyed on `code` alone, not (season, code): this is
--- a one-off snapshot of the 2026 close season, consumed only by pipeline.py's
--- inference-time EV boost, and is NEVER a training feature (see that module's
--- docstring for why a per-summer column can't be fit on).
-CREATE TABLE IF NOT EXISTS summer_form (
-    code BIGINT PRIMARY KEY,
-    player_name TEXT,
-    wc_goals DOUBLE,
-    preseason_goals DOUBLE,
-    -- from nextXI (Sportmonks): pre-season minutes/starts are a rotation signal
-    -- the goal columns can't carry. Stored, not yet scored — see summer_boost.
-    preseason_assists DOUBLE,
-    preseason_minutes DOUBLE,
-    preseason_starts DOUBLE,
-    preseason_apps DOUBLE
-);
 """
 
 TABLES = [
@@ -470,9 +419,6 @@ TABLES = [
     "rival_gw",
     "rival_picks",
     "ep_next_archive",
-    "match_odds",
-    "european_fixtures",
-    "summer_form",
     "predeadline_signals",
     "lineup_snapshots",
 ]
@@ -502,14 +448,8 @@ def init_schema(con: duckdb.DuckDBPyConnection) -> None:
         ("prev_season_xgi_per90", "DOUBLE"),
         ("prev_season_starts_share", "DOUBLE"),
         ("played_prev_season", "BOOLEAN"),
-        ("odds_win_prob", "DOUBLE"),
-        ("odds_exp_goals_for", "DOUBLE"),
-        ("odds_exp_goals_against", "DOUBLE"),
     ]:
         con.execute(f"ALTER TABLE features ADD COLUMN IF NOT EXISTS {name} {dtype}")
-    for name in ("preseason_assists", "preseason_minutes", "preseason_starts",
-                 "preseason_apps"):
-        con.execute(f"ALTER TABLE summer_form ADD COLUMN IF NOT EXISTS {name} DOUBLE")
     for name, dtype in [
         ("status", "TEXT"),
         ("news", "TEXT"),

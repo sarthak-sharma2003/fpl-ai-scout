@@ -53,7 +53,7 @@ ruff check src/ tests/
 ## Repo layout
 
 ```
-config/           settings.yaml (team_id, horizon, decay...), rules.yaml (UI rules)
+config/           settings.yaml (team_id, horizon, decay...)
 data/             fpl.duckdb + raw/ + models/ + reports/ — all gitignored, all
                    regenerable via `fplscout refresh` then `fplscout train`
 src/fplscout/

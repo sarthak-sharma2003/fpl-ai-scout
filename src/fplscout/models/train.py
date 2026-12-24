@@ -129,13 +129,6 @@ def project_gw(
     re-deriving them.
     """
     tg_lookup = _team_goals_lookup(dc_model, df, teams)
-    # unpriced fixtures (the next round is priced late, future ones never):
-    # Dixon-Coles stands in for the market rather than a NaN the models never
-    # trained on (team_goals.fill_missing_odds)
-    tg_rows = df[["season", "fixture_id", "code"]].merge(
-        tg_lookup, on=["season", "fixture_id", "code"], how="left")
-    df = team_goals.fill_missing_odds(df, tg_rows["team_xg_for"].to_numpy(),
-                                      tg_rows["team_xg_against"].to_numpy())
     mins_proba = minutes.predict_proba(minutes_model, df)
     if lineup is not None and lineup[0]:
         # predicted line-ups, live decision gameweek only (ingest/lineups.py)
@@ -306,30 +299,6 @@ def run(con: duckdb.DuckDBPyConnection, models_dir: Path) -> dict:
         "primary": primary,
         "secondary": secondary,
         "beats_naive_decision": primary["beats_naive"],
-    }
-
-
-def to_summary_dict(result: dict) -> dict:
-    """Structured counterpart to render_report(), for the static site's
-    analytics.json (publish.py)."""
-    def _split_summary(split: dict) -> dict:
-        overall = split["overall_decision"]
-        return {
-            "split_label": split["split_label"],
-            "version": split["version"],
-            "train_seasons": split["train_seasons"],
-            "holdout_season": split["holdout_season"],
-            "beats_naive": split["beats_naive"],
-            "model_mean_per_gw_spearman": overall["model"]["mean_per_gw_spearman"],
-            "naive_mean_per_gw_spearman": overall["naive"]["mean_per_gw_spearman"],
-            "model_rmse": overall["model"]["rmse"],
-            "naive_rmse": overall["naive"]["rmse"],
-        }
-
-    return {
-        "beats_naive_decision": result["beats_naive_decision"],
-        "primary": _split_summary(result["primary"]),
-        "secondary": _split_summary(result["secondary"]),
     }
 
 

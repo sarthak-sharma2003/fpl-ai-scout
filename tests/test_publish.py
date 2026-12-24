@@ -8,40 +8,15 @@ import pytest
 
 from fplscout import db
 from fplscout.publish import (
-    _confidence,
     _element_map,
-    _fatigue_note,
     _player_card,
     build_chips,
     build_dashboard,
     build_league,
     build_player_projections,
-    build_rules,
     build_transfers,
 )
 from fplscout.report.weekly import render_weekly
-
-
-def test_confidence_decays_smoothly_not_floored_at_zero():
-    # Real FPL quantile spreads routinely exceed EV itself (ev=6, q90-q10=10 is
-    # a normal starter) — the naive "1 - spread" formula floored at 0 for every
-    # player in practice; this checks the replacement formula differentiates.
-    tight = pd.DataFrame(
-        {"code": [1], "ev_points": [8.0], "q10_points": [6.0], "q90_points": [10.0]}
-    )
-    wide = pd.DataFrame(
-        {"code": [1], "ev_points": [8.0], "q10_points": [1.0], "q90_points": [16.0]}
-    )
-    c_tight = _confidence(tight, {1})
-    c_wide = _confidence(wide, {1})
-    assert c_tight > c_wide
-    assert 0 < c_wide < 100
-    assert 0 < c_tight < 100
-
-
-def test_confidence_empty_xi_is_zero():
-    ref = pd.DataFrame({"code": [1], "ev_points": [8.0], "q10_points": [6.0], "q90_points": [10.0]})
-    assert _confidence(ref, set()) == 0.0
 
 
 def test_player_card_rounds_price_to_tenths_of_a_million():
@@ -63,57 +38,6 @@ def test_player_card_handles_missing_ev(tmp_path):
     )
     card = _player_card(row)
     assert card["ev"] is None
-
-
-def test_fatigue_note_none_without_a_recent_european_fixture():
-    """No euro_kickoff_time column at all (most rows) and an explicit NaT
-    (outside the window, per _reference_frame's own filter) both mean nothing
-    to show — neither should raise."""
-    assert _fatigue_note(pd.Series({"code": 1})) is None
-    assert _fatigue_note(pd.Series({"code": 1, "euro_kickoff_time": pd.NaT})) is None
-
-
-def test_fatigue_note_reports_days_since_kickoff():
-    kickoff = datetime.now(UTC) - timedelta(days=2)
-    row = pd.Series({
-        "euro_kickoff_time": pd.Timestamp(kickoff),
-        "euro_competition": "UEL",
-        "euro_opponent": "Lech Poznan",
-    })
-    note = _fatigue_note(row)
-    assert note["competition"] == "UEL"
-    assert note["opponent"] == "Lech Poznan"
-    assert note["days_ago"] == pytest.approx(2.0, abs=0.05)
-
-
-def test_player_card_surfaces_fatigue_note_when_present():
-    row = pd.Series({
-        "code": 1, "web_name": "X", "team_short": "CRY", "position": "FWD",
-        "price": 70, "ev_points": 3.0,
-        "euro_kickoff_time": pd.Timestamp(datetime.now(UTC) - timedelta(days=1)),
-        "euro_competition": "UEL", "euro_opponent": "Real Sociedad",
-    })
-    card = _player_card(row)
-    assert card["european_fatigue"]["opponent"] == "Real Sociedad"
-
-
-def test_build_rules_reads_yaml_seed(tmp_path):
-    rules_path = tmp_path / "rules.yaml"
-    rules_path.write_text(
-        "rules:\n"
-        "  - id: r1\n"
-        "    title: Title\n"
-        "    body: \"  Some body text.  \"\n"
-        "    enabled: false\n"
-    )
-    rules = build_rules(rules_path)
-    assert rules == [{"id": "r1", "title": "Title", "body": "Some body text.", "enabled": False}]
-
-
-def test_build_rules_empty_file(tmp_path):
-    rules_path = tmp_path / "rules.yaml"
-    rules_path.write_text("rules: []\n")
-    assert build_rules(rules_path) == []
 
 
 def test_player_projections_carry_horizon_ev_without_overwriting_ev_points():
@@ -628,7 +552,7 @@ def test_deadline_is_published_as_an_explicit_utc_instant():
     """A bare "2026-09-04T17:30:00" is read by the browser's `new Date()` as
     LOCAL time, so the Dashboard countdown was off by the viewer's own UTC
     offset — in the one place on the site where being wrong costs a gameweek."""
-    from datetime import UTC, datetime, timedelta, timezone
+    from datetime import timezone
 
     from fplscout.publish import _deadline_iso
 
@@ -729,59 +653,6 @@ def test_wildcard_is_chip_advice_not_a_replacement_squad():
     con.close()
 
     assert out["chip_advice"] == {"chip": "wildcard", "gw": gw, "ev": 45.6}
-    assert out["rotations"] == []
-
-
-def test_rotations_come_off_the_squad_after_recommended_moves():
-    """We own 3; the recommendation sells him for 1. Pairing 3 would contradict
-    the move shown right above it, so rotations use the post-move squad: 1,
-    whose fixtures alternate with 2's."""
-    con = db.connect(":memory:")
-    db.init_schema(con)
-    season, gw = "2026-27", 4
-    for team in (1, 2, 3):
-        con.execute(
-            "INSERT INTO teams (season, team_id, code, name, short_name) "
-            "VALUES (?, ?, ?, ?, ?)",
-            [season, team, 900 + team, f"Team{team}", f"T{team}"],
-        )
-    for code in (1, 2, 3):
-        con.execute("INSERT INTO players (code, web_name) VALUES (?, ?)", [code, f"P{code}"])
-        con.execute(
-            "INSERT INTO features (season, gw, fixture_id, code, team_id, position, value) "
-            "VALUES (?, ?, ?, ?, ?, 'DEF', 45)",
-            [season, gw, code, code, code],
-        )
-        con.execute(
-            "INSERT INTO projections (season, gw, code, model_version, ev_points, "
-            "generated_at) VALUES (?, ?, ?, 'v1', 3.0, now())",
-            [season, gw, code],
-        )
-    con.execute(
-        "INSERT INTO our_entry (entry_id, name, bank, team_value, free_transfers, "
-        "last_synced_gw, event_transfers_cost) VALUES (1, 'Us', 0, 1000, 1, ?, 0)",
-        [gw - 1],
-    )
-    con.execute(
-        "INSERT INTO our_picks (gw, code, position, multiplier, is_captain, "
-        "is_vice_captain) VALUES (?, 3, 1, 1, true, false)",
-        [gw - 1],
-    )
-    con.execute(
-        "INSERT INTO recommendations (season, gw, generated_at, squad, starting_xi, "
-        "captain_code, vice_captain_code, transfers, hits, chip) "
-        "VALUES (?, ?, now(), '[1]', '[1]', 1, 1, '[]', 0, NULL)",
-        [season, gw],
-    )
-    ev_by_gw = pd.DataFrame(
-        {1: [5, 1, 5, 1], 2: [1, 5, 1, 5], 3: [1, 1, 1, 1]}, index=[4, 5, 6, 7]
-    ).T
-
-    out = build_transfers(con, season, gw, ev_by_gw=ev_by_gw)
-    con.close()
-
-    assert [(r["owned"]["code"], r["partner"]["code"]) for r in out["rotations"]] == [(1, 2)]
-    assert [w["start"] for w in out["rotations"][0]["weeks"]] == ["owned", "partner"] * 2
 
 
 def test_dashboard_publishes_when_it_was_built():
@@ -791,7 +662,6 @@ def test_dashboard_publishes_when_it_was_built():
     "gameweek in progress" apart from "the nightly deploy died". Shipped after
     the live site called a perfectly fresh GW3 stale 32 hours after kickoff."""
     import json as _json
-    from datetime import UTC, datetime
 
     con = db.connect(":memory:")
     db.init_schema(con)

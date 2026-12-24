@@ -1,4 +1,4 @@
-import { HashRouter, Routes, Route } from 'react-router-dom';
+import { HashRouter, Navigate, Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout';
 import Dashboard from './pages/Dashboard';
 import MyTeam from './pages/MyTeam';
@@ -7,9 +7,6 @@ import Fixtures from './pages/Fixtures';
 import Chips from './pages/Chips';
 import League from './pages/League';
 import Transfers from './pages/Transfers';
-import Signals from './pages/Signals';
-import Analytics from './pages/Analytics';
-import Rules from './pages/Rules';
 import Changelog from './pages/Changelog';
 
 // HashRouter (not BrowserRouter): on GitHub Pages there's no server-side
@@ -30,10 +27,8 @@ export default function App() {
           <Route path="chips" element={<Chips />} />
           <Route path="league" element={<League />} />
           <Route path="transfers" element={<Transfers />} />
-          <Route path="signals" element={<Signals />} />
-          <Route path="analytics" element={<Analytics />} />
-          <Route path="rules" element={<Rules />} />
           <Route path="changelog" element={<Changelog />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
     </HashRouter>

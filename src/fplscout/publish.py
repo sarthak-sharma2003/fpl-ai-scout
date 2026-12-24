@@ -23,7 +23,6 @@ from pathlib import Path
 
 import duckdb
 import pandas as pd
-import yaml
 
 from fplscout import pipeline
 from fplscout.decide import chip_planner
@@ -33,15 +32,8 @@ from fplscout.decide.optimizer import (
     optimize,
     top_alternative_moves,
 )
-from fplscout.decide.rotation import rotation_pairs
 from fplscout.decide.squad_state import load_state
 from fplscout.record import record_advice
-
-# A midweek European tie this close to "now" is still fatigue-relevant for the
-# next PL match — covers both the Tue/Wed UCL -> weekend gap and the Thu
-# UEL/UECL -> weekend gap. Informational only: ingest/european.py's docstring
-# is the reminder that this is NOT read by rest_days or any trained model.
-EUROPEAN_FATIGUE_WINDOW_DAYS = 4
 
 
 def _reference_frame(con: duckdb.DuckDBPyConnection, season: str, gw: int) -> pd.DataFrame:
@@ -52,31 +44,19 @@ def _reference_frame(con: duckdb.DuckDBPyConnection, season: str, gw: int) -> pd
     # issue #5 / provisional 26/27); equivalent for played gameweeks since
     # features derive from history.
     ref = con.execute(
-        f"""
+        """
         WITH latest AS (
             SELECT *, ROW_NUMBER() OVER (
                 PARTITION BY code ORDER BY generated_at DESC
             ) AS rn
             FROM projections
             WHERE season = ? AND gw = ?
-        ),
-        recent_european AS (
-            SELECT team_id, competition, opponent, kickoff_time, ROW_NUMBER() OVER (
-                PARTITION BY team_id ORDER BY kickoff_time DESC
-            ) AS rn
-            FROM european_fixtures
-            WHERE season = ? AND finished
-              AND kickoff_time BETWEEN
-                  CURRENT_TIMESTAMP - INTERVAL '{EUROPEAN_FATIGUE_WINDOW_DAYS} days'
-                  AND CURRENT_TIMESTAMP
         )
         SELECT
             r.code, p.web_name, r.position, r.team_id, t.short_name AS team_short,
             r.price, l.ev_points, l.q10_points, l.q90_points, l.ev_minutes,
             l.p_appearance, l.p_60_plus, l.p_clean_sheet, l.model_version,
-            p.status, p.news, p.chance_of_playing_next_round, p.penalties_order,
-            e.competition AS euro_competition, e.opponent AS euro_opponent,
-            e.kickoff_time AS euro_kickoff_time
+            p.status, p.news, p.chance_of_playing_next_round, p.penalties_order
         FROM (SELECT DISTINCT code, position, team_id, price FROM (
                 SELECT f.code, f.position, f.team_id, f.value AS price,
                        ROW_NUMBER() OVER (PARTITION BY f.code ORDER BY f.fixture_id) AS rn2
@@ -85,9 +65,9 @@ def _reference_frame(con: duckdb.DuckDBPyConnection, season: str, gw: int) -> pd
         JOIN players p ON p.code = r.code
         LEFT JOIN teams t ON t.season = ? AND t.team_id = r.team_id
         LEFT JOIN latest l ON l.code = r.code AND l.rn = 1
-        LEFT JOIN recent_european e ON e.team_id = r.team_id AND e.rn = 1
+        ORDER BY r.code
         """,
-        [season, gw, season, season, gw, season],
+        [season, gw, season, gw, season],
     ).df()
     # The score the lineup is actually picked on (cli.optimize: this week's EV
     # x the starts multiplier). Published next to the raw EV because a card
@@ -102,23 +82,6 @@ def _round_or_none(value, digits: int) -> float | None:
     """round(value, digits) unless it's NaN/None — FPL projection frames carry
     NaN for players with no valid projection, and JSON has no NaN."""
     return round(float(value), digits) if pd.notna(value) else None
-
-
-def _fatigue_note(row: pd.Series) -> dict | None:
-    """European fixture note for this player's team, or None. `euro_kickoff_time`
-    is already restricted to EUROPEAN_FATIGUE_WINDOW_DAYS by _reference_frame's
-    query, so any non-null row here is worth surfacing."""
-    kickoff = row.get("euro_kickoff_time")
-    if pd.isna(kickoff):
-        return None
-    if kickoff.tzinfo is None:
-        kickoff = kickoff.replace(tzinfo=UTC)
-    days_ago = (datetime.now(UTC) - kickoff).total_seconds() / 86400
-    return {
-        "competition": row["euro_competition"],
-        "opponent": row["euro_opponent"],
-        "days_ago": round(days_ago, 1),
-    }
 
 
 def _player_card(row: pd.Series) -> dict:
@@ -146,9 +109,6 @@ def _player_card(row: pd.Series) -> dict:
         }
     if pd.notna(row.get("penalties_order")) and row.get("penalties_order") == 1:
         card["pk"] = True
-    note = _fatigue_note(row)
-    if note:
-        card["european_fatigue"] = note
     return card
 
 
@@ -170,26 +130,6 @@ def _season_state(con: duckdb.DuckDBPyConnection, season: str, gw: int) -> str:
 STATE_TEXT = {
     "live": "Live recommendation for the upcoming gameweek.",
 }
-
-
-def _confidence(ref: pd.DataFrame, starting_xi: set[int]) -> float:
-    """0-100 display number, per plan §8's "document the formula, don't fake it".
-
-    confidence = 100 / (1 + mean relative quantile spread across the starting
-    XI), where relative spread = (q90 - q10) / max(ev, 1). Tighter quantile
-    bands (the model is more sure) -> higher confidence; wide bands -> lower.
-    A ratio-based decay, not a linear-then-clamp one: checked against real
-    output first (relative spread ~1.0-1.5 is normal for FPL's high-variance
-    scoring — a explosive haul and a blank are both plausible even for a
-    good EV), so a naive `1 - spread` formula floored at 0 for every single
-    player and never differentiated anything. This form stays in (0, 100]
-    and produces a real spread across squads/gameweeks instead.
-    """
-    xi = ref[ref["code"].isin(starting_xi)].dropna(subset=["ev_points", "q10_points", "q90_points"])
-    if len(xi) == 0:
-        return 0.0
-    spread = (xi["q90_points"] - xi["q10_points"]) / xi["ev_points"].clip(lower=1.0)
-    return round(100.0 / (1.0 + spread.mean()), 1)
 
 
 def _deadline_iso(deadline_row) -> str | None:
@@ -224,10 +164,6 @@ def build_dashboard(
     state = _season_state(con, season, gw)
     is_live = state == "live"
 
-    avg_points = con.execute(
-        "SELECT SUM(average_entry_score) FROM gameweeks WHERE season = ? AND event <= ?",
-        [season, gw],
-    ).fetchone()[0]
     deadline_row = con.execute(
         "SELECT deadline_time FROM gameweeks WHERE season = ? AND event = ?", [season, gw]
     ).fetchone()
@@ -252,7 +188,7 @@ def build_dashboard(
         captain_rows = picks.loc[picks["is_captain"], "code"]
         vice_rows = picks.loc[picks["is_vice_captain"], "code"]
         return _dashboard_payload(
-            season, gw, state, is_live, avg_points, deadline_row, ref,
+            season, gw, state, is_live, deadline_row, ref,
             squad=squad, xi=xi,
             captain_code=captain_rows.iloc[0] if len(captain_rows) else None,
             vice_code=vice_rows.iloc[0] if len(vice_rows) else None,
@@ -270,7 +206,7 @@ def build_dashboard(
     team = free_hit_team(chips)
     if team:
         return _dashboard_payload(
-            season, gw, state, is_live, avg_points, deadline_row, ref,
+            season, gw, state, is_live, deadline_row, ref,
             squad=set(team["squad"]), xi=set(team["starting_xi"]),
             captain_code=team["captain_code"], vice_code=team["vice_captain_code"], hits=0,
             insight_text=f"Free Hit team for GW{gw} only. Your own squad comes back "
@@ -281,8 +217,7 @@ def build_dashboard(
         return {
             "gw": gw, "season": season, "is_live": is_live, "state": state,
             "deadline": _deadline_iso(deadline_row),
-            "avg_points": avg_points, "our_points": None, "overall_rank": None,
-            "mini_league": None,
+            "our_points": None,
             "insight": {
                 "text": "No recommendation generated yet — run `fplscout optimize`.",
                 "transfer_summary": None, "captain": None,
@@ -291,7 +226,7 @@ def build_dashboard(
         }
 
     return _dashboard_payload(
-        season, gw, state, is_live, avg_points, deadline_row, ref,
+        season, gw, state, is_live, deadline_row, ref,
         squad=set(json.loads(rec["squad"][0])),
         xi=set(json.loads(rec["starting_xi"][0])),
         captain_code=rec["captain_code"][0],
@@ -301,7 +236,7 @@ def build_dashboard(
 
 
 def _dashboard_payload(
-    season, gw, state, is_live, avg_points, deadline_row, ref,
+    season, gw, state, is_live, deadline_row, ref,
     squad, xi, captain_code, vice_code, hits,
     insight_text=None,
 ) -> dict:
@@ -339,10 +274,7 @@ def _dashboard_payload(
         # timestamp lets the page tell "GW in progress" apart from "the nightly
         # deploy died again" instead of guessing from the deadline.
         "generated_at": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
-        "avg_points": avg_points,
         "our_points": round(float(our_points), 1) if pd.notna(our_points) else None,
-        "overall_rank": None,
-        "mini_league": None,
         "insight": {
             "text": insight_text or STATE_TEXT.get(
                 state,
@@ -360,52 +292,8 @@ def _dashboard_payload(
     }
 
 
-def _rotation_cards(
-    con: duckdb.DuckDBPyConnection, season: str, gw: int, ref: pd.DataFrame,
-    ev_by_gw: pd.DataFrame, squad: set[int],
-) -> list[dict]:
-    """rotation_pairs off the owned squad, dressed as cards carrying each week's
-    opponent so the page reads like a fixture-swap schedule."""
-    blocked = pipeline.unpickable(con, season, gw) - squad
-    universe = ref.loc[~ref["code"].isin(blocked), ["code", "position", "team_id"]]
-    pairs = rotation_pairs(
-        ev_by_gw, universe, squad, decay=pipeline.DECAY, hit_cost=DEFAULT_HIT_COST
-    )
-    if not pairs:
-        return []
-    short = dict(con.execute(
-        "SELECT team_id, short_name FROM teams WHERE season = ?", [season]
-    ).fetchall())
-    opponents: dict[tuple[int, int], list[str]] = {}
-    for event, home, away in con.execute(
-        "SELECT event, team_h, team_a FROM fixtures WHERE season = ?", [season]
-    ).fetchall():
-        opponents.setdefault((home, event), []).append(f"{short.get(away, '?')} (H)")
-        opponents.setdefault((away, event), []).append(f"{short.get(home, '?')} (A)")
-    by_code = ref.set_index("code", drop=False)
-
-    def opp(code: int, event: int) -> str:
-        return ", ".join(opponents.get((int(by_code.loc[code, "team_id"]), event), ["blank"]))
-
-    return [
-        {
-            "owned": _player_card(by_code.loc[p["owned"]]),
-            "partner": _player_card(by_code.loc[p["partner"]]),
-            "net_gain": p["net_gain"],
-            "weeks": [
-                {**w, "owned_opp": opp(p["owned"], w["gw"]),
-                 "partner_opp": opp(p["partner"], w["gw"])}
-                for w in p["weeks"]
-            ],
-        }
-        for p in pairs
-    ]
-
-
 def build_transfers(
-    con: duckdb.DuckDBPyConnection, season: str, gw: int,
-    ev_by_gw: pd.DataFrame | None = None,
-    chips: dict | None = None,
+    con: duckdb.DuckDBPyConnection, season: str, gw: int, chips: dict | None = None,
 ) -> dict:
     ref = _reference_frame(con, season, gw)
 
@@ -448,20 +336,17 @@ def build_transfers(
     if len(real_picks) and state:
         squad_source = "synced"
         squad = set(state.squad)
-        # a player transferred out cannot still be in the XI
-        xi = set(real_picks.loc[real_picks["multiplier"] > 0, "code"]) & squad
         bank, free_transfers = state.bank, state.free_transfers
         if len(rec):
             chip = rec["chip"][0]
     else:
         if len(rec) == 0:
             return {
-                "gw": gw, "confidence": 0.0, "bank": None, "free_transfers": None,
+                "gw": gw, "bank": None, "free_transfers": None,
                 "chip_advice": None, "moves": [], "alternatives": [],
                 "squad_source": squad_source,
             }
         squad = set(json.loads(rec["squad"][0]))
-        xi = set(json.loads(rec["starting_xi"][0]))
         chip = rec["chip"][0]
 
     # The actual recommendation: what `optimize` decided to change about the
@@ -548,24 +433,14 @@ def build_transfers(
                       for c in (chips or {}).get("chips", []))):
         chip_advice = {"chip": "wildcard", "gw": gw, "ev": float(rec["wildcard_gain"][0])}
 
-    # Off the squad AFTER this week's recommended moves: pairing a player the
-    # moves above are selling contradicts them.
-    rotations = []
-    if squad_source == "synced" and len(rec) and ev_by_gw is not None and len(ev_by_gw):
-        rotations = _rotation_cards(
-            con, season, gw, ref, ev_by_gw, set(json.loads(rec["squad"][0]))
-        )
-
     return {
         "gw": gw,
-        "confidence": _confidence(ref, xi),
         "bank": bank,
         "free_transfers": free_transfers,
         "chip_advice": chip_advice,
         "moves": moves,
         "alternatives": alternatives,
         "squad_source": squad_source,
-        "rotations": rotations,
     }
 
 
@@ -635,49 +510,6 @@ def build_fixtures(con: duckdb.DuckDBPyConnection, season: str, gw: int, horizon
             "live": None,
         }[state],
         "teams": out,
-    }
-
-
-def build_signals(con: duckdb.DuckDBPyConnection, season: str, gw: int) -> dict:
-    """Price-change risk and ownership swings from real historical transfer
-    data at (season, gw). Injury-news deltas need our own live ep_next_archive
-    accumulating over successive refreshes (see ingest/health.py) — there isn't
-    enough history yet, so that section is empty with a note rather than faked.
-    """
-    rows = con.execute(
-        """
-        SELECT h.code, p.web_name, h.value AS price, h.transfers_in, h.transfers_out,
-               h.transfers_balance, h.selected
-        FROM player_gw_history h JOIN players p ON p.code = h.code
-        WHERE h.season = ? AND h.gw = ?
-        QUALIFY ROW_NUMBER() OVER (PARTITION BY h.code ORDER BY h.fixture_id) = 1
-        """,
-        [season, gw],
-    ).df()
-    rows = rows.dropna(subset=["transfers_balance"])
-    risers = rows.sort_values("transfers_balance", ascending=False).head(10)
-    fallers = rows.sort_values("transfers_balance", ascending=True).head(10)
-
-    def _rows_to_cards(df: pd.DataFrame) -> list[dict]:
-        return [
-            {
-                "code": int(r["code"]), "name": r["web_name"],
-                "price": round(r["price"] / 10, 1) if pd.notna(r["price"]) else None,
-                "transfers_balance": int(r["transfers_balance"]),
-                "selected_by": int(r["selected"]) if pd.notna(r["selected"]) else None,
-            }
-            for _, r in df.iterrows()
-        ]
-
-    return {
-        "gw": gw, "is_live": _season_state(con, season, gw) == "live",
-        "price_risers": _rows_to_cards(risers),
-        "price_fallers": _rows_to_cards(fallers),
-        "injury_news": [],
-        "injury_news_note": (
-            "Injury-news deltas require our own accumulated ep_next_archive "
-            "history (see ingest/health.py) — not enough refreshes have run yet."
-        ),
     }
 
 
@@ -809,7 +641,7 @@ def build_chips(
     decisions actually hinge on. Wildcard/free-hit deltas need an in-season
     prior squad (squad_state) — until then they're presented as guidance only.
 
-    `ev_by_gw` (undecayed EV, code x gw — the same frame rotations already use)
+    `ev_by_gw` (undecayed EV, code x gw)
     additionally unlocks a real `planned_gw`/`planned_ev` per not-yet-used chip
     window, not just guidance text; see _chip_plan_by_id."""
     windows = con.execute(
@@ -1152,35 +984,6 @@ def build_league(
     }
 
 
-def build_rules(rules_path: Path) -> list[dict]:
-    data = yaml.safe_load(rules_path.read_text()) or {"rules": []}
-    out = []
-    for r in data.get("rules", []):
-        item = {
-            "id": r["id"], "title": r["title"], "body": r["body"].strip(),
-            "enabled": r.get("enabled", True),
-        }
-        for optional in ("source", "kind"):
-            if r.get(optional):
-                item[optional] = r[optional]
-        out.append(item)
-    return out
-
-
-def build_analytics(reports_dir: Path, model_version: str | None) -> dict:
-    def _load(name: str) -> dict | None:
-        path = reports_dir / name
-        if not path.exists():
-            return None
-        return json.loads(path.read_text())
-
-    return {
-        "model_version": model_version,
-        "validation": _load("phase3_validation_latest.json"),
-        "backtest": _load("phase6_backtest_latest.json"),
-    }
-
-
 def _element_map(con: duckdb.DuckDBPyConnection, season: str) -> dict[int, int]:
     """element_id -> code for this season, so the site can map FPL API picks
     (keyed by element_id) onto our published data (keyed by code)."""
@@ -1235,9 +1038,6 @@ def build_player_projections(
             }
         if pd.notna(r.get("penalties_order")) and r["penalties_order"] == 1:
             entry["pk"] = True
-        note = _fatigue_note(r)
-        if note:
-            entry["european_fatigue"] = note
         out[int(r["code"])] = entry
     return out
 
@@ -1297,8 +1097,6 @@ def build_meta(repo_dir: Path | None = None, n: int = 25) -> dict:
 def publish_all(
     con: duckdb.DuckDBPyConnection,
     site_data_dir: Path,
-    reports_dir: Path,
-    rules_path: Path,
     our_entry_id: int | None = None,
     models_dir: Path | None = None,
     record_dir: Path | None = None,
@@ -1324,9 +1122,8 @@ def publish_all(
     players_dir = site_data_dir / "players"
     players_dir.mkdir(parents=True, exist_ok=True)
 
-    # Rotation pairs need week-by-week EV, which only the trained models give
-    # (projections holds the decision gameweek alone). No models_dir, as in
-    # tests, just means no rotations section.
+    # Chip planning needs week-by-week EV, which only the trained models give
+    # (projections holds the decision gameweek alone).
     ev_by_gw = None
     horizon_ev = None
     if models_dir is not None and model_version is not None:
@@ -1344,14 +1141,11 @@ def publish_all(
     chips = build_chips(con, season, gw, our_entry_id=our_entry_id, ev_by_gw=ev_by_gw)
     files: dict[str, object] = {
         "dashboard.json": build_dashboard(con, season, gw, chips=chips),
-        "transfers.json": build_transfers(con, season, gw, ev_by_gw=ev_by_gw, chips=chips),
+        "transfers.json": build_transfers(con, season, gw, chips=chips),
         "fixtures.json": build_fixtures(con, season, gw),
-        "signals.json": build_signals(con, season, gw),
         "chips.json": chips,
         "league.json": build_league(con, season, gw, our_entry_id=our_entry_id),
-        "rules.json": build_rules(rules_path),
-        "analytics.json": build_analytics(reports_dir, model_version),
-        "meta.json": build_meta(),
+        "meta.json": build_meta() | {"model_version": model_version},
     }
 
     written = {}

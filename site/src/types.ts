@@ -31,10 +31,7 @@ export interface Dashboard {
   state: string;
   deadline: string | null;
   generated_at?: string | null;
-  avg_points: number | null;
   our_points: number | null;
-  overall_rank: number | null;
-  mini_league: { pos: number; size: number } | null;
   insight: {
     text: string;
     transfer_summary: string | null;
@@ -60,32 +57,12 @@ export interface TransferMove {
 
 export interface Transfers {
   gw: number;
-  confidence: number;
   bank: number | null;
   free_transfers: number | null;
   chip_advice: { chip: string; gw: number; ev: number | null } | null;
   moves: TransferMove[];
   alternatives: TransferMove[];
   squad_source?: 'synced' | 'recommended';
-  rotations?: Rotation[];
-}
-
-export interface RotationWeek {
-  gw: number;
-  start: 'owned' | 'partner';
-  owned_ev: number;
-  partner_ev: number;
-  owned_opp: string;
-  partner_opp: string;
-}
-
-/** Two keepers/defenders whose fixtures alternate: start whichever the model rates higher that week. */
-export interface Rotation {
-  owned: PlayerCard;
-  partner: PlayerCard;
-  /** decayed EV over always starting `owned`, net of the transfer's hit */
-  net_gain: number;
-  weeks: RotationWeek[];
 }
 
 export interface FixtureTick {
@@ -111,71 +88,9 @@ export interface FixturesResponse {
   }[];
 }
 
-export interface SignalCard {
-  code: number;
-  name: string;
-  price: number | null;
-  transfers_balance: number;
-  selected_by: number | null;
-}
-
-export interface Signals {
-  gw: number;
-  is_live: boolean;
-  price_risers: SignalCard[];
-  price_fallers: SignalCard[];
-  injury_news: unknown[];
-  injury_news_note: string | null;
-}
-
-export interface Rule {
-  id: string;
-  title: string;
-  body: string;
-  enabled: boolean;
-  /** absent = enforced by the pipeline; 'strategy' = playbook, not code */
-  kind?: string;
-  source?: string;
-}
-
-export interface SplitSummary {
-  split_label: string;
-  version: string;
-  train_seasons: string[];
-  holdout_season: string;
-  beats_naive: boolean;
-  model_mean_per_gw_spearman: number;
-  naive_mean_per_gw_spearman: number;
-  model_rmse: number;
-  naive_rmse: number;
-}
-
 export interface ChipUse {
   chip: string;
   gw: number;
-}
-
-export interface BacktestSeason {
-  season: string;
-  train_seasons: string[];
-  total_points: number;
-  total_hits: number;
-  chips_used: ChipUse[];
-  gw_scores: { gw: number; score: number; hits: number }[];
-}
-
-export interface Analytics {
-  model_version: string | null;
-  validation: {
-    beats_naive_decision: boolean;
-    primary: SplitSummary;
-    secondary: SplitSummary;
-  } | null;
-  backtest: {
-    seasons: BacktestSeason[];
-    plan_stated_target: number;
-    real_2025_26_average_manager: number;
-  } | null;
 }
 
 // ——— projections.json ———
@@ -334,5 +249,6 @@ export interface PlayerDetail extends PlayerProjection {
 export interface Meta {
   generated_at: string;
   commit: string | null;
+  model_version: string | null;
   changelog: { sha: string; date: string; subject: string }[];
 }

@@ -42,7 +42,7 @@ Known scope limitations, not oversights:
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 
 import duckdb
 import pandas as pd
@@ -282,16 +282,8 @@ def simulate_season(
             gw_universe["xi_ev"] = gw_universe["code"].map(cap_base["ev_points"]).fillna(0.0)
         gw_universe["price"] = gw_universe["price"].astype(int)
 
-        # Strategy rules (backtest/strategies.py): restrict who may be bought /
-        # started, or replace the EV. Owned players always stay in the pool --
-        # dropping one makes the squad-continuity constraint infeasible.
-        xi_excluded: set[int] = set()
-        for rule in rules:
+        for rule in rules:  # backtest/strategies.py
             gw_universe = rule(gw, gw_universe)
-        if "buy_ok" in gw_universe:
-            gw_universe = gw_universe[gw_universe["buy_ok"] | gw_universe["code"].isin(squad)]
-        if "start_ok" in gw_universe:
-            xi_excluded = set(gw_universe.loc[~gw_universe["start_ok"], "code"])
 
         is_initial_draft = gw == 1
 
@@ -321,12 +313,8 @@ def simulate_season(
             hit_cost=hit_cost,
             transfer_penalty=transfer_penalty,
             max_hits=max_hits,
-            xi_excluded=xi_excluded,
         )
         opt_result = optimize(opt_input)
-        if opt_result.status != "Optimal" and xi_excluded:
-            # too few eligible starters to field a legal XI: start anyone
-            opt_result = optimize(replace(opt_input, xi_excluded=set()))
         if opt_result.status != "Optimal":
             # infeasible (e.g. a player disappeared from the universe) -> keep
             # the existing squad untouched this GW rather than crash the replay
@@ -348,9 +336,6 @@ def simulate_season(
             hits = 0 if is_initial_draft else opt_result.hits
             buys = opt_result.transfers_in
             sells = opt_result.transfers_out
-            if "cap_rank" in gw_universe and len(starting_xi) >= 2:
-                rank = dict(zip(gw_universe["code"], gw_universe["cap_rank"], strict=False))
-                captain, vice_captain = sorted(starting_xi, key=lambda c: -rank.get(c, 0))[:2]
 
         price_lookup = dict(zip(gw_universe["code"], gw_universe["price"], strict=False))
         sale_value = sum(

@@ -1,7 +1,7 @@
 name: Dev data snapshot
 
 # On demand: build the full DuckDB exactly as the deploy does (vaastav history,
-# live FPL API, football-data.co.uk odds, ESPN Europe) and push it as parquet,
+# live FPL API) and push it as parquet,
 # plus the UEFA UCL fantasy archive and raw current feeds, to the `dev-db`
 # branch. Lets backtests run in environments that cannot reach those hosts,
 # on the same inputs CI uses. Restore locally with scripts/import_parquet.py.
@@ -37,7 +37,6 @@ jobs:
         run: |
           snap=$(mktemp -d)
           python scripts/export_live.py data/fpl.duckdb "$snap/db" --all
-          cp -r data/raw/odds "$snap/odds" 2>/dev/null || true
           mkdir -p "$snap/ucl/raw"
           cd ucl
           python -m uclscout.cli archive --out "$snap/ucl/archive_players.csv" --tours 30,40,50,60,70,80 || true

@@ -8,7 +8,7 @@ left out: they rebuild from vaastav anywhere.
 
 usage: python scripts/export_live.py data/fpl.duckdb OUT_DIR [--all]
   --all  every season, not just the live one (dev-snapshot.yml: a full dev DB
-         for environments that cannot reach football-data.co.uk / the FPL API)
+         for environments that cannot reach the FPL API)
 """
 
 from __future__ import annotations

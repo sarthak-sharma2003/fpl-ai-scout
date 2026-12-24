@@ -36,7 +36,6 @@ from scipy.stats import spearmanr
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
-from fplscout.features.build import add_euro_gaps  # noqa: E402
 from fplscout.models import minutes, points, team_goals  # noqa: E402
 from fplscout.models.dataset import (  # noqa: E402
     CATEGORICAL_COLUMNS,
@@ -99,9 +98,6 @@ DASTAN = Path("/tmp/claude-0/-home-user-fpl-ai-scout/004bd79f-9545-5705-a04e-df7
 PD_COLS = ["pd_status_risk", "pd_chance", "pd_has_news", "pd_ep_next"]
 
 
-EURO_COLS = ["euro_days_before", "euro_days_after"]
-
-
 def _predeadline() -> pd.DataFrame:
     """Dastan's provenance-checked pre-deadline snapshots (fplcache), keyed
     (season, gw, code). Missing is -1, never 0 (0 is a real ep_next/chance)."""
@@ -133,9 +129,6 @@ def load(con, seasons: list[str]) -> pd.DataFrame:
         pdl = _predeadline()
         df = df.merge(pdl, on=["season", "gw", "code"], how="left")
     df[PD_COLS] = df[PD_COLS].fillna(-1.0)
-    if not set(EURO_COLS) <= set(df.columns):   # not in the features table yet
-        df = add_euro_gaps(df, con.execute(
-            "SELECT season, team_id, kickoff_time FROM european_fixtures").df())
     return df
 
 
@@ -224,20 +217,9 @@ def _fit(X, y, params, rounds):
     return lgb.train(params, ds, num_boost_round=rounds)
 
 
-ODDS_COLUMNS = ["odds_win_prob", "odds_exp_goals_for", "odds_exp_goals_against"]
-
-
 def run_variant(name: str, opts: dict, train: pd.DataFrame, test: pd.DataFrame,
                 con, train_seasons: list[str]) -> pd.Series:
     """Returns EV predictions for `test` rows."""
-    if opts.get("no_odds"):
-        # ablation: blank the bookmaker-odds inputs everywhere (LightGBM reads
-        # an all-missing column as no information), for minutes AND points
-        train, test = train.copy(), test.copy()
-        train[ODDS_COLUMNS] = np.nan
-        test[ODDS_COLUMNS] = np.nan
-        return run_variant(name, {k: v for k, v in opts.items() if k != "no_odds"},
-                           train, test, con, train_seasons)
     if opts.get("calib"):
         # out-of-sample predictions for the LAST training season, from a model
         # trained on the seasons before it, fit a per-position isotonic map
@@ -256,11 +238,8 @@ def run_variant(name: str, opts: dict, train: pd.DataFrame, test: pd.DataFrame,
             kx, ky = pav(p_va.to_numpy()[mv], va["total_points"].to_numpy(float)[mv])
             out[mt] = np.interp(pred.to_numpy()[mt], kx, ky)
         return out
-    added = (PD_COLS if opts.get("pd") else []) + (EURO_COLS if opts.get("euro") else [])
-    mfeats = list(dict.fromkeys([c for c in FEATURE_COLUMNS
-                                 if opts.get("euro") is not False or c not in EURO_COLS]
-                                + added))
-    if added or opts.get("euro") is False:
+    mfeats = list(dict.fromkeys(FEATURE_COLUMNS + (PD_COLS if opts.get("pd") else [])))
+    if opts.get("pd"):
         y = minutes_class(train["actual_minutes"])
         ds = lgb.Dataset(train[mfeats], label=y, categorical_feature=CATEGORICAL_COLUMNS,
                          free_raw_data=False)
@@ -283,10 +262,6 @@ def run_variant(name: str, opts: dict, train: pd.DataFrame, test: pd.DataFrame,
         feats += ["own_rel_lag1", "tb_rel_lag1"]
     if opts.get("pd"):
         feats += PD_COLS
-    if opts.get("euro"):
-        feats += EURO_COLS
-    if opts.get("euro") is False:   # ablation, once they are production features
-        feats = [c for c in feats if c not in EURO_COLS]
     feats = list(dict.fromkeys(feats))
     target = xpts_target(tr) if opts.get("xpts") else tr["total_points"].astype(float)
     params = REG_PARAMS if opts.get("reg") else points.MEAN_PARAMS
@@ -332,7 +307,6 @@ VARIANTS = {
     "all": {"hurdle": True, "xpts": True, "reg": True, "crowd": True},
     "crowd+xpts+reg": {"crowd": True, "xpts": True, "reg": True},
     "pd": {"pd": True},
-    "euro": {"euro": True},
     # "he scored fewer points lately but the model likes his minutes": lean the
     # mean toward the last five matches' actual points and see if it ranks better
     "form20": {"blend_naive": 0.2},
@@ -340,11 +314,9 @@ VARIANTS = {
     "form50": {"blend_naive": 0.5},
     # the same questions asked of the PRODUCTION model (v2: hurdle+xpts+reg)
     "prod": {"hurdle": True, "xpts": True, "reg": True},
-    "prod+euro": {"hurdle": True, "xpts": True, "reg": True, "euro": True},
     "prod+form10": {"hurdle": True, "xpts": True, "reg": True, "blend_naive": 0.1},
     "prod+form20": {"hurdle": True, "xpts": True, "reg": True, "blend_naive": 0.2},
     "prod+form30": {"hurdle": True, "xpts": True, "reg": True, "blend_naive": 0.3},
-    "no_euro": {"euro": False},
     "pd+hurdle": {"pd": True, "hurdle": True},
     "pd+xpts+reg": {"pd": True, "xpts": True, "reg": True},
     "pd+hurdle+xpts+reg": {"pd": True, "hurdle": True, "xpts": True, "reg": True},
@@ -352,9 +324,6 @@ VARIANTS = {
     "pd+xpts+reg+calib": {"pd": True, "xpts": True, "reg": True, "calib": True},
     "pd+hurdle+xpts+reg+calib": {"pd": True, "hurdle": True, "xpts": True, "reg": True,
                                  "calib": True},
-    # production v2 without the bookmaker-odds features (odds ablation)
-    "pd+hurdle+xpts+reg-noodds": {"pd": True, "hurdle": True, "xpts": True, "reg": True,
-                                  "no_odds": True},
 }
 
 
