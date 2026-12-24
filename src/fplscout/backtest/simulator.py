@@ -20,6 +20,7 @@ the season-opening minutes floor. The live app has all three.
 
 from __future__ import annotations
 
+from collections.abc import Collection
 from dataclasses import dataclass, field, replace
 
 import duckdb
@@ -66,11 +67,12 @@ DECISION_HIT_COST = 6
 TRANSFER_PENALTY = 1.5
 MAX_HITS_PER_GW: int | None = 1
 
+CHIPS = ("wildcard", "freehit", "bboost", "3xc")
 # 2026-27's windows, from the API.
 CHIP_WINDOWS = [
     chip_planner.ChipWindow(chip, max(start, first), stop)
     for start, stop in ((1, 19), (20, 38))
-    for chip, first in (("wildcard", 2), ("freehit", 2), ("bboost", 1), ("3xc", 1))
+    for chip, first in zip(CHIPS, (2, 2, 1, 1), strict=True)
 ]
 
 # How many gameweeks ahead a moved match shows up in its new week. A guess: cup
@@ -306,7 +308,7 @@ def simulate_season(
     con: duckdb.DuckDBPyConnection,
     prepared: PreparedSeason,
     squad: set[int] | None = None,
-    use_chips: bool = True,
+    chips: Collection[str] = CHIPS,
     starts_w: float = pipeline.STARTS_PREFERENCE_W,
     transfer_penalty: float = TRANSFER_PENALTY,
     max_hits: int | None = MAX_HITS_PER_GW,
@@ -317,7 +319,7 @@ def simulate_season(
     decision taken by the live code."""
     result = SeasonResult(season=prepared.season)
     team = Team()
-    unused = list(CHIP_WINDOWS) if use_chips else []
+    unused = [w for w in CHIP_WINDOWS if w.chip in chips]
 
     for gw, forecast in sorted(prepared.forecasts.items()):
         universe = prepared.universe[gw]

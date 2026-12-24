@@ -2,7 +2,7 @@
 
     python scripts/backtest_grid.py --season 2024-25 \
         --prep '[{}, {"SEED": 1}]' \
-        --grid '[{}, {"use_chips": false}, {"starts_w": 0.0}]' \
+        --grid '[{}, {"chips": []}, {"starts_w": 0.0}]' \
         --out data/reports/bt/2024-25.json
 
 `--prep` entries change the forecast: a simulator constant (DECAY, HORIZON), the

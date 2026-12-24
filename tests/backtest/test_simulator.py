@@ -104,12 +104,12 @@ def test_an_absent_captain_hands_the_armband_and_his_place_on():
 
 def test_free_transfers_bank_to_five_and_a_move_spends_one(con):
     flat = {gw: {} for gw in range(1, 9)}
-    held = sim.simulate_season(con, _season(flat), SQUAD, use_chips=False)
+    held = sim.simulate_season(con, _season(flat), SQUAD, chips=())
     assert [g.free_transfers for g in held.gw_results] == [1, 2, 3, 4, 5, 5, 5, 5]
 
     star = _code(16, "MID")
     flat[4] = flat[5] = {star: 9.0}
-    moved = sim.simulate_season(con, _season(flat), SQUAD, use_chips=False)
+    moved = sim.simulate_season(con, _season(flat), SQUAD, chips=())
     week = moved.gw_results[0]  # he is worth a hit nowhere, and a free move from GW2
     assert not week.transfers_in and week.gw_score == 12
     buy = next(g for g in moved.gw_results if star in g.transfers_in)
@@ -124,7 +124,7 @@ def test_a_sale_returns_half_the_profit(con):
     ev = {1: {}, 2: {star: 9.0}, 3: {star: 9.0}}
     price = {(2, riser): 57, (3, riser): 57, (2, star): 60, (3, star): 60}
     season = _season({gw: {**w, riser: 0.0} for gw, w in ev.items()}, price)
-    r = sim.simulate_season(con, season, SQUAD, use_chips=False)
+    r = sim.simulate_season(con, season, SQUAD, chips=())
     assert r.gw_results[0].bank == 1000 - 15 * 50
     assert r.gw_results[1].transfers_out == {riser}
     assert r.gw_results[1].bank == 250 + 53 - 60
