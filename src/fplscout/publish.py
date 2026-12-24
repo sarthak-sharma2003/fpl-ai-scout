@@ -817,16 +817,23 @@ def build_league(
         "WHERE season = ? AND active_chip IS NOT NULL ORDER BY gw",
         [season],
     ).df()
+    # A Free Hit squad is borrowed, so both of these skip that gameweek.
     latest_state = con.execute(
-        "SELECT entry_id, bank, team_value FROM rival_gw WHERE season = ? AND gw = "
-        "(SELECT MAX(gw) FROM rival_gw WHERE season = ?)",
-        [season, season],
+        "SELECT entry_id, bank, team_value FROM rival_gw "
+        "WHERE season = ? AND active_chip IS DISTINCT FROM 'freehit' "
+        "QUALIFY gw = MAX(gw) OVER (PARTITION BY entry_id)",
+        [season],
     ).df().set_index("entry_id") if picks_gw else pd.DataFrame()
 
+    # positions 12 to 15 are the bench, though a Bench Boost gives them a multiplier
     picks = con.execute(
-        "SELECT entry_id, code, multiplier, is_captain FROM rival_picks "
-        "WHERE season = ? AND gw = ?",
-        [season, picks_gw],
+        "SELECT p.entry_id, p.code, p.is_captain, "
+        "CASE WHEN p.pick_position > 11 THEN 0 ELSE p.multiplier END AS multiplier "
+        "FROM rival_picks p LEFT JOIN rival_gw g USING (season, gw, entry_id) "
+        "WHERE p.season = ? AND g.active_chip IS DISTINCT FROM 'freehit' "
+        "AND p.entry_id IN (SELECT entry_id FROM league_standings) "
+        "QUALIFY p.gw = MAX(p.gw) OVER (PARTITION BY p.entry_id)",
+        [season],
     ).df() if picks_gw else pd.DataFrame(columns=["entry_id", "code", "multiplier", "is_captain"])
 
     # our squad: real synced picks when our entry is in the league; otherwise the

@@ -179,6 +179,29 @@ def test_build_league_ownership_and_differentials(league_con):
     assert edges == [7, 6]
 
 
+def test_build_league_after_a_free_hit_and_a_bench_boost(league_con):
+    """R2's Free Hit squad went back; R1's boosted bench will not score again."""
+    def picks(entry, chip, rows):
+        league_con.execute(
+            "INSERT INTO rival_gw (season, gw, entry_id, bank, team_value, active_chip) "
+            "VALUES (?, 2, ?, 90, 900, ?)", [SEASON, entry, chip])
+        for code, pos, cap in rows:
+            league_con.execute(
+                "INSERT INTO rival_picks (season, gw, entry_id, element_id, code, "
+                "pick_position, multiplier, is_captain, is_vice_captain) "
+                "VALUES (?, 2, ?, ?, ?, ?, ?, ?, false)",
+                [SEASON, entry, 500 + code, code, pos, 1 + cap, cap])
+
+    picks(R1, "bboost", [(3, 1, True), (4, 11, False), (12, 12, False)])
+    picks(R2, "freehit", [(11, 1, True), (12, 2, False)])
+    out = build_league(league_con, SEASON, PROJ_GW, our_entry_id=US)
+    by_name = {s["entry_name"]: s for s in out["standings"]}
+    assert by_name["Rival One"]["projected_next_ev"] == 5.0  # 1.5 * 2 + 2.0, no P12
+    assert {c["code"] for c in by_name["Rival Two"]["squad"]} == {2, 3, 5}
+    assert by_name["Rival Two"]["bank"] == 1.5
+    assert 11 not in {c["code"] for c in out["ownership"]}
+
+
 # --- build_chips -----------------------------------------------------------
 
 

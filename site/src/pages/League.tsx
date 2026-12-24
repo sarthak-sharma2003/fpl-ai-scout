@@ -189,7 +189,8 @@ function StandingsTable({ data }: { data: LeagueResponse }) {
       </Card>
       <p className="mt-2 text-xs text-ink-500">
         Expected next is our forecast for GW{data.projection_gw ?? '?'} with the teams they had in GW
-        {data.picks_gw ?? '?'}. Tap a team to see its players.
+        {data.picks_gw ?? '?'}. A Free Hit team only lasts a week, so the one before it is used. Tap a
+        team to see its players.
       </p>
     </div>
   );
