@@ -80,17 +80,25 @@ if it wins a season replay. The replay (`backtest/simulator.py`) runs the live
 app's own code: it refits the models before every gameweek, sees only the
 fixtures and injury news known at that deadline, and plays all four chips.
 
+Run the `Backtest sweep` workflow, or one season locally:
+
 ```bash
-python scripts/backtest_grid.py --season 2024-25 --grid '[{}, {"captain_q90_weight": 0.0}]' --out data/reports/bt/2024-25.json
+python scripts/backtest_grid.py --season 2024-25 --prep '[{}, {"SEED": 1}]' --grid '[{}, {"captain_q90_weight": 0.0}]' --out data/reports/bt/2024-25.json
 python scripts/backtest_report.py data/reports/bt
 ```
 
-Or run all four judged seasons at once with the `Backtest sweep` workflow. The
-first setup is the live app. The others start from the same five squads and are
-compared with it week for week. The table says SHIP only for a gain of at least
-one point a week across 2022-23 to 2025-26 that is positive in at least three of
-those seasons. Never quote a single season total: a 0.001 change in one input
-has moved one by more than 60 points.
+- The first setup is the live app. The others start from the same five squads and
+  model seeds and are compared with it pair by pair.
+- The table says SHIP only for a gain of at least one point a week across 2022-23
+  to 2025-26 that is positive in at least three of those seasons.
+- Use several seeds. A new seed changes nothing real, and the report prints how
+  far the live app lands from itself between seeds. A gain has to beat that.
+- Judge a forecast, captain or transfer change with chips off (`"chips": []`) as
+  well. A Wildcard rebuilds different starting squads into nearly the same team.
+- A change to decisions only needs no training. Pass an earlier run's id as
+  `prep_run`, with the same `preps`, to reuse its forecasts.
+- Never quote a single season total. Tiny input changes have moved one by more
+  than 60 points.
 
 ## Monorepo layout
 
