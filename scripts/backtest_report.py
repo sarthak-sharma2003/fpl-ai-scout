@@ -28,7 +28,7 @@ def _name(r: dict) -> str:
 
 
 def report(runs: list[dict]) -> str:
-    seasons = sorted(r["season"] for r in runs)
+    seasons = sorted({r["season"] for r in runs})
     # setup -> season -> (squad, seed) -> points a week
     weekly: dict[str, dict[str, dict[tuple[int, int], float]]] = {}
     rows: dict[str, list[dict]] = {}

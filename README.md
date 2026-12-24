@@ -91,8 +91,9 @@ python scripts/backtest_report.py data/reports/bt
   model seeds and are compared with it pair by pair.
 - The table says SHIP only for a gain of at least one point a week across 2022-23
   to 2025-26 that is positive in at least three of those seasons.
-- Use several seeds. A new seed changes nothing real, and the report prints how
-  far the live app lands from itself between seeds. A gain has to beat that.
+- Use at least two seeds a side. A new seed changes nothing real, yet one seed a
+  side moves the four-season gain by about 0.6 a week (one standard deviation,
+  four seeds measured). Two seeds bring that to about 0.4, four to 0.3.
 - Judge a forecast, captain or transfer change with chips off (`"chips": []`) as
   well. A Wildcard rebuilds different starting squads into nearly the same team.
 - A change to decisions only needs no training. Pass an earlier run's id as

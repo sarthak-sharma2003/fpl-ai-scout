@@ -15,7 +15,7 @@ on:
         default: '["2022-23", "2023-24", "2024-25", "2025-26"]'
       preps:
         description: JSON list of forecast overrides (38 trainings each)
-        default: '[{}]'
+        default: '[{}, {"SEED": 1}]'
       grid:
         description: JSON list of simulate_season overrides (cheap)
         default: '[{}]'
