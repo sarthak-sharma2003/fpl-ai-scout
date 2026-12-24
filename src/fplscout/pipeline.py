@@ -507,17 +507,14 @@ def unpickable(
 
 def roster_snapshot(con: duckdb.DuckDBPyConnection, season: str, gw: int) -> pd.DataFrame:
     """code, position, team_id, price, web_name as of (season, gw) — the
-    optimizer's player universe. Reads the `features` table rather than
-    player_gw_history so it also works for an UNPLAYED upcoming gameweek
-    (issue #5's synthetic rows, priced from live now_cost); for played
-    gameweeks the two are equivalent, since features derive from history."""
+    optimizer's player universe (the `roster` view, which also covers an
+    unplayed gameweek and clubs with no match in it)."""
     roster = con.execute(
         """
-        SELECT f.code, f.position, f.team_id, f.value AS price, p.web_name
-        FROM features f
-        JOIN players p ON p.code = f.code
-        WHERE f.season = ? AND f.gw = ?
-        QUALIFY ROW_NUMBER() OVER (PARTITION BY f.code ORDER BY f.fixture_id) = 1
+        SELECT r.code, r.position, r.team_id, r.price, p.web_name
+        FROM roster r JOIN players p ON p.code = r.code
+        WHERE r.season = ? AND r.gw = ?
+        ORDER BY r.code
         """,
         [season, gw],
     ).df()

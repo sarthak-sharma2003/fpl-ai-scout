@@ -437,6 +437,28 @@ def connect(db_path: Path | str) -> duckdb.DuckDBPyConnection:
     return con
 
 
+# Everyone who can be owned at a gameweek, once each. A club with no match in the
+# gameweek being decided has no feature rows for it; its players come from the
+# live player list, or they would vanish from the squad that owns them.
+ROSTER_VIEW = """
+CREATE OR REPLACE VIEW roster AS
+WITH playing AS (
+    SELECT season, gw, code, position, team_id, value AS price
+    FROM features
+    QUALIFY ROW_NUMBER() OVER (PARTITION BY season, gw, code ORDER BY fixture_id) = 1
+), deciding AS (
+    SELECT season, MAX(gw) AS gw FROM features GROUP BY season
+)
+SELECT * FROM playing
+UNION ALL
+SELECT s.season, d.gw, s.code, s.position, s.team_id, s.value
+FROM player_season s
+JOIN deciding d ON d.season = s.season
+ANTI JOIN playing p ON p.season = s.season AND p.gw = d.gw AND p.team_id = s.team_id
+WHERE s.value IS NOT NULL
+"""
+
+
 def init_schema(con: duckdb.DuckDBPyConnection) -> None:
     con.execute(SCHEMA_SQL)
     # migrations for DBs created before these columns existed (CREATE TABLE IF
@@ -461,6 +483,7 @@ def init_schema(con: duckdb.DuckDBPyConnection) -> None:
     con.execute("ALTER TABLE player_season ADD COLUMN IF NOT EXISTS start_value INTEGER")
     con.execute("ALTER TABLE our_entry ADD COLUMN IF NOT EXISTS event_transfers_cost INTEGER")
     con.execute("ALTER TABLE recommendations ADD COLUMN IF NOT EXISTS wildcard_gain DOUBLE")
+    con.execute(ROSTER_VIEW)
 
 
 def executemany(

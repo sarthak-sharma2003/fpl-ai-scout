@@ -26,7 +26,7 @@ def main(db_path: str, out_dir: str, everything: bool = False) -> None:
     season = con.execute("SELECT max(season) FROM fixtures").fetchone()[0]
     tables = [r[0] for r in con.execute(
         "SELECT table_name FROM information_schema.tables "
-        "WHERE table_schema = 'main' ORDER BY 1").fetchall()]
+        "WHERE table_schema = 'main' AND table_type = 'BASE TABLE' ORDER BY 1").fetchall()]
     for t in tables:
         cols = {r[0] for r in con.execute(
             "SELECT column_name FROM information_schema.columns WHERE table_name = ?",

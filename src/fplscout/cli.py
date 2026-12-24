@@ -483,11 +483,9 @@ def optimize(settings_path: Path = typer.Option(DEFAULT_SETTINGS_PATH, "--settin
     if state and state.squad:
         owned_rows = con.execute(
             """
-            SELECT f.code, f.position, f.team_id, f.value AS price, p.web_name
-            FROM features f
-            JOIN players p ON p.code = f.code
-            WHERE f.season = ? AND f.gw = ? AND f.code IN ?
-            QUALIFY ROW_NUMBER() OVER (PARTITION BY f.code ORDER BY f.fixture_id) = 1
+            SELECT r.code, r.position, r.team_id, r.price, p.web_name
+            FROM roster r JOIN players p ON p.code = r.code
+            WHERE r.season = ? AND r.gw = ? AND r.code IN ?
             """,
             [season, gw, list(state.squad)],
         ).df()

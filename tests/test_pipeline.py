@@ -3,6 +3,7 @@ from __future__ import annotations
 import pandas as pd
 
 from fplscout import db, pipeline
+from fplscout.models.dataset import decision_rows
 
 
 def test_chip_projection_frames_reshapes_per_gw_ev_for_the_optimizer():
@@ -290,3 +291,32 @@ def test_starts_multiplier_prefers_recent_starters():
     assert m[3] == 0.75                               # no history -> share 0.5
     assert pipeline.starts_multiplier(con, "2026-27", 7, w=0.0) == {}
     assert pipeline.starts_multiplier(con, "2026-27", 1, w=0.5) == {}
+
+
+def test_a_club_with_no_match_keeps_its_players():
+    """A blank gameweek must not make owned players vanish: the optimizer drops a
+    player it cannot see for free, and values him at nothing beyond this week."""
+    con = db.connect(":memory:")
+    db.init_schema(con)
+    con.execute("INSERT INTO players (code, web_name) VALUES (1, 'Plays'), (2, 'Blanks')")
+    con.execute(
+        "INSERT INTO player_season (season, element_id, code, team_id, position, value) VALUES "
+        "('2026-27', 1, 1, 10, 'MID', 80), ('2026-27', 2, 2, 20, 'MID', 90)")
+    con.execute(
+        "INSERT INTO features (season, gw, fixture_id, code, team_id, position, value) VALUES "
+        "('2026-27', 28, 271, 1, 10, 'MID', 80), ('2026-27', 28, 272, 2, 20, 'MID', 89), "
+        "('2026-27', 29, 281, 1, 10, 'MID', 80), ('2026-27', 29, 282, 1, 10, 'MID', 80)")
+    roster = pipeline.roster_snapshot(con, "2026-27", 29).set_index("web_name")
+    assert roster["price"].to_dict() == {"Plays": 80, "Blanks": 90}
+
+    con.execute(
+        "INSERT INTO predeadline_signals (season, gw, code, status_risk, chance_playing) VALUES "
+        "('2026-27', 29, 2, 1, 75)")
+    rows = pd.DataFrame({
+        "season": "2026-27", "gw": [28, 28, 29, 29], "code": [1, 2, 1, 1],
+        "team_id": [10, 20, 10, 10], "roll5_points": [2.0, 5.0, 3.0, 3.0],
+        "pd_status_risk": 0.0, "pd_chance": -1.0, "pd_has_news": 0.0, "pd_ep_next": 4.0,
+    })
+    now = decision_rows(con, rows, "2026-27", 29).set_index("code")
+    assert now.loc[2, "roll5_points"] == 5.0 and now.loc[2, "pd_chance"] == 75.0
+    assert now.loc[1, "roll5_points"].tolist() == [3.0, 3.0]

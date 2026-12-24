@@ -37,10 +37,6 @@ from fplscout.record import record_advice
 def _reference_frame(con: duckdb.DuckDBPyConnection, season: str, gw: int) -> pd.DataFrame:
     """One row per player with a projection at (season, gw): identity, price,
     team, and the latest model_version's EV/quantile/probability outputs."""
-    # identity/price come from `features` (not player_gw_history) so this also
-    # works for an UNPLAYED reference gameweek (upcoming-GW synthetic rows,
-    # issue #5 / provisional 26/27); equivalent for played gameweeks since
-    # features derive from history.
     ref = con.execute(
         """
         WITH latest AS (
@@ -55,11 +51,7 @@ def _reference_frame(con: duckdb.DuckDBPyConnection, season: str, gw: int) -> pd
             r.price, l.ev_points, l.q10_points, l.q90_points, l.ev_minutes,
             l.p_appearance, l.p_60_plus, l.p_clean_sheet, l.model_version,
             p.status, p.news, p.chance_of_playing_next_round, p.penalties_order
-        FROM (SELECT DISTINCT code, position, team_id, price FROM (
-                SELECT f.code, f.position, f.team_id, f.value AS price,
-                       ROW_NUMBER() OVER (PARTITION BY f.code ORDER BY f.fixture_id) AS rn2
-                FROM features f WHERE f.season = ? AND f.gw = ?
-              ) WHERE rn2 = 1) r
+        FROM (SELECT * FROM roster WHERE season = ? AND gw = ?) r
         JOIN players p ON p.code = r.code
         LEFT JOIN teams t ON t.season = ? AND t.team_id = r.team_id
         LEFT JOIN latest l ON l.code = r.code AND l.rn = 1
@@ -815,19 +807,12 @@ def build_league(
             SELECT *, ROW_NUMBER() OVER (PARTITION BY code ORDER BY generated_at DESC) AS rn
             FROM projections WHERE season = ? AND gw = ?
         )
-        SELECT l.code, l.ev_points, p.web_name, ps.position, ps.team_id, ps.value,
+        SELECT r.code, l.ev_points, p.web_name, r.position, r.team_id, r.price AS value,
                t.short_name AS team_short
-        FROM latest l
-        JOIN players p ON p.code = l.code
-        LEFT JOIN (
-            SELECT DISTINCT code, position, team_id, value FROM (
-                SELECT code, position, team_id, value,
-                       ROW_NUMBER() OVER (PARTITION BY code ORDER BY fixture_id) AS rn2
-                FROM features WHERE season = ? AND gw = ?
-            ) WHERE rn2 = 1
-        ) ps ON ps.code = l.code
-        LEFT JOIN teams t ON t.season = ? AND t.team_id = ps.team_id
-        WHERE l.rn = 1
+        FROM (SELECT * FROM roster WHERE season = ? AND gw = ?) r
+        JOIN players p ON p.code = r.code
+        LEFT JOIN latest l ON l.code = r.code AND l.rn = 1
+        LEFT JOIN teams t ON t.season = ? AND t.team_id = r.team_id
         """,
         [season, gw, season, gw, season],
     ).df().set_index("code", drop=False)

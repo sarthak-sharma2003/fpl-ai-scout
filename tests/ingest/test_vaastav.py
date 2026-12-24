@@ -207,6 +207,6 @@ def test_resolve_codes_raises_when_unresolvable():
 def test_schema_creates_all_tables():
     con = db.connect(":memory:")
     db.init_schema(con)
-    tables = {r[0] for r in con.execute("SHOW TABLES").fetchall()}
+    tables = {r[0] for r in con.execute("SELECT table_name FROM duckdb_tables()").fetchall()}
     assert tables == set(db.TABLES)
     con.close()
