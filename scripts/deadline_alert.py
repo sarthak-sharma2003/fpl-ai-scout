@@ -55,6 +55,8 @@ def _hours_left(deadline: datetime, now: datetime) -> float:
 def fpl_alert(now: datetime) -> Alert | None:
     import duckdb
 
+    from fplscout.record import LOCK_BEFORE
+
     db = REPO_ROOT / "data" / "fpl.duckdb"
     if not db.exists():
         return None
@@ -83,6 +85,10 @@ def fpl_alert(now: datetime) -> Alert | None:
                "The pipeline produced no sheet at all.")
             + " Check the deploy run."
         )
+        return Alert(key=f"FPL {season} GW{gw}", deadline=deadline, body=body)
+    if deadline - now <= LOCK_BEFORE:
+        body = ("**Final.** This stands until the deadline unless there is news about "
+                "one of these players.\n\n" + body)
     return Alert(key=f"FPL {season} GW{gw}", deadline=deadline, body=body)
 
 
@@ -256,7 +262,8 @@ def sync(alerts: list[Alert], now: datetime, dry_run: bool) -> None:
             print(f"unchanged: {a.key}")
             continue
         _gh("issue", "comment", str(mine["number"]), "--body",
-            f"@{OWNER} **UPDATED advice** ({_hours_left(a.deadline, now):.0f}h to "
+            f"@{OWNER} **{'FINAL' if a.body.startswith('**Final.**') else 'UPDATED'} "
+            f"advice** ({_hours_left(a.deadline, now):.0f}h to "
             f"deadline) — this replaces the version above.\n\n{a.body}{stamp}")
         print(f"updated: {a.key}")
     for i in issues:

@@ -1156,7 +1156,7 @@ def publish_all(
 
     if record_dir is not None:
         saved = record_advice(record_dir, files["dashboard.json"], files["transfers.json"],
-                              chips, ref, horizon_ev)
+                              chips, ref, horizon_ev, con=con)
         if saved:
             written[saved.name] = saved.stat().st_size
 

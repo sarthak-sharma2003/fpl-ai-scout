@@ -9,14 +9,23 @@ touches it after, so what is left is the last advice anyone could act on."""
 from __future__ import annotations
 
 import json
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+import duckdb
 import httpx
 import pandas as pd
 
+from fplscout.ingest import lineups
+
 FORECAST_COLUMNS = ["code", "ev_points", "xi_ev", "horizon_ev", "q90_points",
                     "ev_minutes", "price"]
+
+# Advice used to change up to the last run. In the ten gameweeks to GW16 the
+# version from 12 hours out scored no worse than the final one (+0.8 a week,
+# error 2.1), so from there on it stands unless what it rests on changes.
+LOCK_BEFORE = timedelta(hours=12)
+OLDEST_LOCKED = timedelta(hours=24)  # older than this, the runs have been failing
 
 # Kambi's public price feed (no key). It keeps no history, so a week not saved
 # here is gone. Nothing reads these yet: they are for testing whether player
@@ -29,6 +38,7 @@ ODDS_MARKETS = {1001159886: "score", 1001264082: "assist", 1002035662: "shots_on
 def record_advice(
     record_dir: Path, dashboard: dict, transfers: dict, chips: dict, ref: pd.DataFrame,
     horizon_ev: pd.Series | None = None, now: datetime | None = None,
+    con: duckdb.DuckDBPyConnection | None = None,
 ) -> Path | None:
     """Write this gameweek's advice, or None once its deadline has passed."""
     now = now or datetime.now(UTC)
@@ -55,10 +65,62 @@ def record_advice(
         "expected_points": dashboard["our_points"],
         "forecast": json.loads(forecast.round(2).to_json(orient="split", index=False)),
     }
+    if con is not None:
+        payload["news"] = team_news(con, payload)
     record_dir.mkdir(parents=True, exist_ok=True)
     path = record_dir / f"fpl_{payload['season']}_gw{payload['gw']:02d}.json"
     path.write_text(json.dumps(payload, separators=(",", ":")) + "\n")
     return path
+
+
+def team_news(con: duckdb.DuckDBPyConnection, advice: dict) -> dict:
+    """What the advice rests on: the fitness of everyone named, whether the
+    predicted line-ups leave out one of the eleven, the prices of the players
+    changing hands, and the matches of the gameweek."""
+    season, gw, xi = advice["season"], advice["gw"], set(advice["starting_xi"])
+    moved = {code for move in advice["transfers"] for code in move}
+    named = moved | xi | set(advice["bench"])
+    priced = named if advice["chip"] in ("wildcard", "freehit") else moved
+    levels, complete = lineups.lineup_inputs(con, season, gw)
+    rows = con.execute(
+        # an available player's chance is blank or 100, and both mean the same
+        "SELECT p.code, p.status, coalesce(p.chance_of_playing_next_round, "
+        "if(p.status = 'a', 100, 0)), s.team_id, s.value "
+        "FROM players p JOIN player_season s ON s.code = p.code AND s.season = ? "
+        "WHERE p.code IN (SELECT unnest(?)) ORDER BY p.code", [season, list(named)],
+    ).fetchall()
+    matches = con.execute(
+        "SELECT fixture_id FROM fixtures WHERE season = ? AND event = ? ORDER BY 1", [season, gw],
+    ).fetchall()
+    return {
+        "players": [
+            [code, status, chance,
+             code in xi and (levels[code] not in lineups.XI_LEVELS if code in levels
+                             else team in complete),
+             price if code in priced else None]
+            for code, status, chance, team, price in rows
+        ],
+        "matches": [m for (m,) in matches],
+    }
+
+
+def locked_advice(
+    con: duckdb.DuckDBPyConnection, record_dir: Path, now: datetime | None = None
+) -> dict | None:
+    """The saved advice if it is final: under 12 hours to its deadline, and
+    nothing it rests on has changed since it was saved."""
+    now = now or datetime.now(UTC)
+    upcoming = con.execute(
+        "SELECT season, event, deadline_time FROM gameweeks WHERE deadline_time > ? "
+        "ORDER BY deadline_time LIMIT 1", [now.replace(tzinfo=None)],
+    ).fetchone()
+    if upcoming is None or upcoming[2].replace(tzinfo=UTC) - now > LOCK_BEFORE:
+        return None
+    path = record_dir / f"fpl_{upcoming[0]}_gw{upcoming[1]:02d}.json"
+    advice = json.loads(path.read_text()) if path.exists() else {}
+    if "news" not in advice or now - datetime.fromisoformat(advice["saved_at"]) > OLDEST_LOCKED:
+        return None
+    return advice if advice["news"] == team_news(con, advice) else None
 
 
 def _get_odds(path: str) -> dict:

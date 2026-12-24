@@ -101,18 +101,34 @@ jobs:
             git push origin HEAD:main
           fi
 
+      # From 12 hours before a deadline the published advice stands, unless
+      # there is team news. A code push always makes new advice.
+      - name: Keep the final advice
+        id: lock
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        run: |
+          git clone -q --depth 1 --branch live-data \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" \
+            "$RUNNER_TEMP/live"
+          python scripts/advice_lock.py "$RUNNER_TEMP/live"
+
       - name: Project (train production models + write projections)
+        if: steps.lock.outputs.locked != 'true'
         run: fplscout project
 
       - name: Optimize (MILP → recommendation)
+        if: steps.lock.outputs.locked != 'true'
         run: fplscout optimize
 
       - name: Publish §8 JSON to site/public/data
+        if: steps.lock.outputs.locked != 'true'
         run: fplscout publish
 
       # The markdown DO THIS sheet the deadline alert embeds. Rendering only:
       # the pipeline above already wrote projections + the recommendation.
       - name: Render DO THIS sheet
+        if: steps.lock.outputs.locked != 'true'
         continue-on-error: true
         run: fplscout report --skip-pipeline > /dev/null
 

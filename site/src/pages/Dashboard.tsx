@@ -108,6 +108,12 @@ function Countdown({ deadline, generatedAt }: { deadline: string | null; generat
           </div>
         ))}
       </div>
+      {/* the same 12 hours as LOCK_BEFORE in record.py */}
+      {ms <= 12 * 3_600_000 && (
+        <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-volt-deep">
+          Final unless team news
+        </p>
+      )}
     </div>
   );
 }
