@@ -9,7 +9,8 @@ from fplscout.models.team_goals import DixonColesModel
 def _rows(**over):
     row = {"season": "s", "gw": 5, "fixture_id": 1, "code": 1, "team_id": 1, "position": "MID",
            "value": 80, "roll10_minutes": 90.0, "roll5_started_share": 1.0, "roll10_xgi": 0.5,
-           "roll10_points": 5.0, "pd_ep_next": 4.0, "pd_chance": 100.0, "pd_status_risk": 0.0}
+           "roll10_points": 5.0, "roll10_defensive_contribution": 8.0,
+           "pd_ep_next": 4.0, "pd_chance": 100.0, "pd_status_risk": 0.0}
     return pd.DataFrame([{**row, **o} for o in over["rows"]])
 
 

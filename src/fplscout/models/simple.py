@@ -21,7 +21,9 @@ from fplscout.models.horizon import (
 PENALTY = 10.0
 SEED = 0  # above 0: train on a resample of the rows, to measure the noise
 ABILITY = {"ep": "ep_per_match", "price": "value", "minutes": "roll10_minutes",
-           "starts": "roll5_started_share", "xgi": "roll10_xgi", "points": "roll10_points"}
+           "starts": "roll5_started_share", "xgi": "roll10_xgi", "points": "roll10_points",
+           # paid for since 2025-26 and blank before, so it also marks the rule change
+           "defence": "roll10_defensive_contribution"}
 MATCH = ["team_xg_for", "team_xg_against", "home"]
 
 
