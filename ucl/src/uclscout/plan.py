@@ -529,15 +529,15 @@ def matchday_checklist(matchday: int, gamedays: list[str],
         return []
     if matchday in SIMULTANEOUS_MATCHDAYS or len(gamedays) == 1:
         return [
-            "Every match kicks off at the same time, so you can change nothing "
-            "once it starts. Set the captain and the bench order before the "
-            "deadline.",
+            ("Every match kicks off at the same time, so you can change nothing "
+             "once it starts. Set the captain and the bench order before the "
+             "deadline."),
         ]
     return [
-        "If one of your eleven does not play, bring on a substitute before the "
-        f"next day's first match. You can make up to {subs_allowed}.",
-        "Any change by hand, even to the bench order, turns automatic "
-        "substitutions off for the whole matchday. You cannot turn them back on.",
+        ("If one of your eleven does not play, bring on a substitute before the "
+         f"next day's first match. You can make up to {subs_allowed}."),
+        ("Any change by hand, even to the bench order, turns automatic "
+         "substitutions off for the whole matchday. You cannot turn them back on."),
     ]
 
 
