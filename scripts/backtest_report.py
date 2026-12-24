@@ -6,17 +6,16 @@ Every number is paired: same season, starting squad, model seed and machine,
 setup minus the live app, in points a week. A setup ships only if it gains at
 least SHIP_GAIN a week over the four judged seasons and is ahead in at least three.
 
-A new seed changes nothing real, so how far the live app moves between seeds is
-the noise a gain has to beat.
+A new seed changes nothing real, so how far the live app moves between seeds
+gives the noise a gain has to beat.
 """
 
 from __future__ import annotations
 
 import json
 import sys
-from itertools import combinations
 from pathlib import Path
-from statistics import mean
+from statistics import mean, variance
 
 JUDGED = ["2022-23", "2023-24", "2024-25", "2025-26"]
 SHIP_GAIN = 1.0
@@ -64,12 +63,13 @@ def report(runs: list[dict]) -> str:
                    + f" | {mean(judged) if judged else 0:+.2f} | {ahead}/{total} | {verdict} |")
 
     seeds = sorted({seed for by in weekly[live].values() for _, seed in by})
-    gaps = [mean(mean(v - by[q, b] for (q, seed), v in by.items() if seed == a)
-                 for by in weekly[live].values()) for a, b in combinations(seeds, 2)]
-    if gaps:
-        out += ["", f"`{live}` against itself with another seed: "
-                + ", ".join(f"{abs(g):.2f}" for g in gaps)
-                + f" a week apart. These runs average {len(seeds)} seeds."]
+    if len(seeds) > 1:
+        per_seed = [[mean(v for (_, s), v in by.items() if s == seed)
+                     for seed in {s for _, s in by}] for by in weekly[live].values()]
+        spread = mean(variance(x) for x in per_seed if len(x) > 1)
+        noise = (2 * spread / len(per_seed) / len(seeds)) ** 0.5
+        out += ["", f"Noise in a gain with these {len(seeds)} seeds a side: {noise:.2f} a week, "
+                f"one standard deviation, from how far `{live}` moves between seeds."]
 
     out += ["", "Points a week over the average manager of that season.", "",
             "| setup | " + " | ".join(seasons) + " | spread between squads | hits | moves |",

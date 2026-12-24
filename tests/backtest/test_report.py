@@ -28,5 +28,5 @@ def test_a_setup_ships_only_on_size_and_on_three_seasons():
 
 def test_the_seed_is_a_repeat_and_reports_the_noise():
     text = bt.report(_runs([2, 2, 2, 2]))
-    assert "SEED" not in text and "another seed: 3.00 a week apart" in text
+    assert "SEED" not in text and "2 seeds a side: 1.06 a week" in text  # sqrt(2 x 4.5 / 8)
     assert "16/16" in text  # 4 seasons x 2 squads x 2 seeds, each against its own twin
