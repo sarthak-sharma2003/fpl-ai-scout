@@ -80,10 +80,11 @@ function toSquadPlayer(p: PlayerProjection): SquadPlayer {
   };
 }
 
-/** Ranks single-player swaps by EV gain: for each owned player, the best
- * replacement is the highest-EV affordable same-position player not already
- * owned that keeps every club at ≤3 players. Returns the top `limit` swaps
- * with gain > 0, best first.
+/** Ranks single-player swaps by what they add to the best eleven: for each
+ * owned player, the best replacement is the highest-EV affordable same-position
+ * player not already owned that keeps every club at ≤3 players. Swapping a bench
+ * player only counts for what the new one adds on the pitch. Returns the top
+ * `limit` swaps with gain > 0, best first.
  *
  * Ranks on horizon_ev (the decay-summed 8-GW forecast our own optimizer uses),
  * NOT the single-gameweek ev_points bestXI uses: you keep a transfer for weeks,
@@ -116,7 +117,8 @@ export function transferSuggestions(
   // it up by code; a player missing from the pool keeps their card's ev.
   const rank = (p: PlayerProjection) => p.horizon_ev ?? p.ev_points;
   const rankByCode = new Map(allPlayers.map((p) => [p.code, rank(p)]));
-  const rankOwned = (p: SquadPlayer) => rankByCode.get(p.code) ?? ev(p);
+  const ranked = squad.map((p) => ({ ...p, ev: rankByCode.get(p.code) ?? ev(p) }));
+  const now = sumEv(bestXI(ranked).xi);
 
   const suggestions: TransferSuggestion[] = [];
   for (const out of squad) {
@@ -136,10 +138,12 @@ export function transferSuggestions(
       if (!bestIn || rank(candidate) > rank(bestIn)) bestIn = candidate;
     }
 
-    const outRank = rankOwned(out);
-    if (bestIn && rank(bestIn) > outRank) {
-      suggestions.push({ out, in: toSquadPlayer(bestIn), gain: rank(bestIn) - outRank });
-    }
+    if (!bestIn) continue;
+    const swapped = ranked.map((p) =>
+      p.code === out.code ? { ...toSquadPlayer(bestIn), ev: rank(bestIn) } : p,
+    );
+    const gain = sumEv(bestXI(swapped).xi) - now;
+    if (gain > 0.05) suggestions.push({ out, in: toSquadPlayer(bestIn), gain });
   }
 
   return suggestions.sort((a, b) => b.gain - a.gain).slice(0, limit);

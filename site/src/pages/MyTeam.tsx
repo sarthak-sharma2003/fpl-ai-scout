@@ -381,7 +381,7 @@ function Results({
       </section>
 
       <section>
-        <Heading note="The points each swap adds over the next eight gameweeks.">Best transfers</Heading>
+        <Heading note="The points each swap adds to your best eleven over the next eight gameweeks.">Best transfers</Heading>
         {transfers.length === 0 ? (
           <p className="text-[15px] text-ink-300">No single swap beats keeping this team.</p>
         ) : (
