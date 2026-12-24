@@ -175,16 +175,16 @@ def test_a_free_hit_can_spend_the_money_in_players_whose_club_has_no_match(con, 
 
 
 def test_a_wildcard_rebuilds_for_good_and_keeps_the_banked_transfers(con, monkeypatch):
-    _only(monkeypatch, "wildcard", 3, 3)
+    _only(monkeypatch, "wildcard", 4, 4)
     stars = {_code(c, p) for p in ("DEF", "MID", "FWD") for c in (16, 17, 18)}
-    ev = {gw: dict.fromkeys(stars, 6.0 if gw >= 3 else 0.0) for gw in range(1, 7)}
+    ev = {gw: dict.fromkeys(stars, 6.0 if gw >= 4 else 0.0) for gw in range(1, 8)}
     season = _season(ev)
-    for gw in (1, 2):  # seen only on the day, or weekly transfers buy them early
+    for gw in (1, 2, 3):  # seen only on the day, or weekly transfers buy them early
         season.forecasts[gw].ahead.loc[list(stars)] = 0.0
     r = sim.simulate_season(con, season, SQUAD).gw_results
-    assert [g.chip_used for g in r] == [None, None, "wildcard", None, None, None]
-    assert stars <= r[2].squad == r[5].squad and r[2].hits == 0
-    assert [g.free_transfers for g in r] == [1, 2, 2, 3, 4, 5]
+    assert [g.chip_used for g in r] == [None] * 3 + ["wildcard"] + [None] * 3
+    assert stars <= r[3].squad == r[6].squad and r[3].hits == 0
+    assert [g.free_transfers for g in r] == [1, 2, 3, 3, 4, 5, 5]
 
 
 def test_each_chip_is_played_once_per_half(con):

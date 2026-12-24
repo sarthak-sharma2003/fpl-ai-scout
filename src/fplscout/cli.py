@@ -43,14 +43,6 @@ DEFAULT_SETTINGS_PATH = REPO_ROOT / "config" / "settings.yaml"
 # for why 15.0 was wrong).
 WILDCARD_MIN_GAIN = 4.0
 
-# Earliest gameweek the first wildcard may be recommended in. Not a tuned
-# number: the one defensible early chip is the first wildcard around GW4-9, when
-# your draft has genuinely broken. Two gameweeks is far too thin a
-# sample to tell a broken squad from model churn: at 26/27 GW3 the solver
-# wanted to sell the league's top scorer to buy a 0.1%-owned midfielder with 72
-# minutes, and priced that rebuild at +41 horizon EV.
-WILDCARD_EARLIEST_GW = 4
-
 
 def load_settings(path: Path = DEFAULT_SETTINGS_PATH) -> dict:
     return yaml.safe_load(path.read_text())
@@ -419,7 +411,11 @@ def optimize(settings_path: Path = typer.Option(DEFAULT_SETTINGS_PATH, "--settin
         MAX_HITS_PER_GW,
         TRANSFER_PENALTY,
     )
-    from fplscout.decide.chip_planner import simulate_wildcard_gains, wildcard_ev
+    from fplscout.decide.chip_planner import (
+        WILDCARD_EARLIEST_GW,
+        simulate_wildcard_gains,
+        wildcard_ev,
+    )
     from fplscout.decide.optimizer import CAPTAIN_Q90_WEIGHT, OptimizerInput
     from fplscout.decide.optimizer import optimize as run_optimizer
     from fplscout.decide.squad_state import chip_available, load_state

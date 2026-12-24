@@ -297,6 +297,13 @@ def test_simulated_wildcard_beats_one_transfer_a_week_on_a_broken_squad():
     assert gains[7] < 15 * 4.0 * 3
 
 
+def test_no_wildcard_before_gw4_however_broken_the_squad_looks():
+    universe, owned = _universe(owned_ev=1.0, pool_ev=5.0)
+    ev = evaluate_chip_windows([ChipWindow("wildcard", 2, 19)],
+                               {gw: universe for gw in (2, 3, 4, 5)}, _wc_input(owned))
+    assert {gw for _, gw in ev} == {4, 5}
+
+
 def test_simulated_wildcard_is_worthless_on_the_best_squad():
     from fplscout.decide.chip_planner import simulate_wildcard_gains
 

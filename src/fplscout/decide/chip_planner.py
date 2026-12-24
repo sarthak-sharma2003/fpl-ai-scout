@@ -67,6 +67,14 @@ FREE_HIT_REALISED = 0.55
 PLAY_BARS = {"wildcard": REAL_HIT_COST, "freehit": 12.0 * FREE_HIT_REALISED,
              "bboost": 15.0, "3xc": 7.0}
 
+# Earliest gameweek the first wildcard may be recommended in. Not a tuned
+# number: the one defensible early chip is the first wildcard around GW4-9, when
+# your draft has genuinely broken. Two gameweeks is far too thin a
+# sample to tell a broken squad from model churn: at 26/27 GW3 the solver
+# wanted to sell the league's top scorer to buy a 0.1%-owned midfielder with 72
+# minutes, and priced that rebuild at +41 horizon EV.
+WILDCARD_EARLIEST_GW = 4
+
 
 def dgw_bgw_counts(fixtures: pd.DataFrame) -> pd.DataFrame:
     """One row per (season, gw, team_id) with its fixture count that gameweek.
@@ -234,7 +242,7 @@ def evaluate_chip_windows(
                                                    decay=decay, static=static,
                                                    lookahead=lookahead)
             for gw, gain in wc_gains.items():
-                if window.start_gw <= gw <= window.stop_gw:
+                if max(window.start_gw, WILDCARD_EARLIEST_GW) <= gw <= window.stop_gw:
                     ev_by_chip_gw[("wildcard", gw)] = gain
             continue
         for gw in range(window.start_gw, window.stop_gw + 1):
