@@ -3,7 +3,8 @@
 # UEFA only serves a team to its signed-in owner (the no-login route was shut
 # by 2026-11-10), so the deploy cannot fetch it. Between imports the deploy
 # advances this file after each deadline by applying the moves the site
-# recommended. If you did something different, import again or edit the ids.
+# recommended. If you did something different, import again, or edit this file:
+# put a player's name on a line of its own in place of the one who left.
 #
 # matchday: 7
 # bank: 1.3

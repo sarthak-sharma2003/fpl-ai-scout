@@ -14,6 +14,14 @@ export function NowView({ squad }: { squad: SquadData }) {
   const s = squad.squad;
   // hooks before any early return (rules of hooks)
   const expired = useCountdown(squad.deadline).urgency === "expired";
+  if (squad.seasonOver) {
+    return (
+      <header>
+        <h1 className="display-title">That is the season</h1>
+        <p className="now-hero__sub">The final has kicked off, so there are no moves left to make. See you in September.</p>
+      </header>
+    );
+  }
   if (!s) {
     return (
       <div role="alert" className="deadline-banner deadline-banner--expired">

@@ -244,6 +244,8 @@ def parse_matchdays(payload: dict) -> list[Matchday]:
                 away_goals=None if _live(m) else _goals(m.get("atScore")),
             )
             for m in (md.get("match") or [])
+            # an empty side or time is a slot in the bracket, not a match yet
+            if all(m.get(k, True) for k in ("htId", "atId", "dateTime"))
         ]
         out.append(Matchday(
             id=mid,

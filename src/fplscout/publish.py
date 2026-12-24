@@ -505,32 +505,68 @@ def build_fixtures(con: duckdb.DuckDBPyConnection, season: str, gw: int, horizon
 
 CHIP_GUIDANCE = {
     "wildcard": (
-        "Rebuilds the whole squad; value scales with how many dead spots you have. "
-        "Elite pattern: first wildcard GW4-9 once real form separates from summer "
-        "prices, second around the season's fixture swings. Don't burn it to fix "
-        "one player — that's what transfers are for."
+        "Changes the whole squad for free, and the changes stay. Worth most when "
+        "several players are hurt or out of form at once. One bad player is what "
+        "free transfers are for."
     ),
     "freehit": (
-        "One-week loan squad. Save it for the biggest blank gameweek if one falls "
-        "before the chip expires. If none does, play it in its best week: over three "
-        "replayed seasons an ordinary week was worth about 4 points."
+        "A one-week loan squad. Best kept for a week when many clubs have no match. "
+        "If none comes, play it in its best week: over three replayed seasons an "
+        "ordinary week was worth about 4 points."
     ),
     "bboost": (
-        "Scores your bench for one week. Play it on a double gameweek where all "
-        "four bench players have two fixtures — a well-set BB returns 15-25 pts. "
-        "The optimizer's bench EV below is the honest this-week number; compare it "
-        "against that 15+ bar before burning the chip."
+        "Counts your bench for one week. Best when the bench has two matches each. "
+        "It needs four players who start, so it suits the week after a Wildcard."
     ),
     "3xc": (
-        "One extra captain multiple. Best case: a premium captain with two friendly "
-        "fixtures in a double gameweek (uplift = one full extra captain score). The "
-        "this-week number below is exactly what you'd gain over a normal armband."
+        "Your captain counts three times instead of two, so it adds his score once "
+        "more. Best for a top captain with two good matches in one week."
     ),
     "manager": (
         "Assistant-manager chip (if this season runs it): follow the API window; "
         "value hinges on that season's specific scoring rules — check before using."
     ),
 }
+
+CHIP_ADDS = {
+    "wildcard": "over your free transfers",
+    "freehit": "over your own team",
+    "bboost": "from your bench",
+    "3xc": "from the armband",
+}
+CHIP_WAITS_FOR = {
+    "wildcard": "Your squad does not need it yet.",
+    "freehit": "A week when many clubs have no match pays more.",
+    "bboost": "A week with two matches for your bench pays more.",
+    "3xc": "A week with two matches for your captain pays more.",
+}
+
+
+def chip_line(c: dict, gw: int) -> str:
+    """The week's verdict on one chip in plain words, for the site and the email."""
+    advice, now = c["advice"], c.get("this_week_ev")
+    adds = (f"{now:+.1f} points {CHIP_ADDS.get(c['chip'], '')}".strip()
+            if now is not None else None)
+    if advice == "used":
+        return f"Used in GW{c['used_gw']}."
+    if advice == "not_yet":
+        return f"Opens in GW{c['start_gw']}."
+    if advice == "play":
+        return f"Play it this week: {adds}."
+    parts = ["Keep it."]
+    if advice == "planned":
+        parts = [f"Keep it for GW{c['planned_gw']} ({c['planned_ev']:+.1f} points)."]
+    if adds:
+        parts.append(f"This week it adds {adds}.")
+    if c.get("stop_gw") == gw or (
+            advice == "planned" and now is not None and now >= c["planned_ev"]):
+        parts.append("Another chip gains more this week.")
+    elif advice == "hold":
+        parts.append(CHIP_WAITS_FOR.get(c["chip"], ""))
+    if c.get("urgent"):
+        parts.append(f"It is lost after GW{c['stop_gw']}.")
+    return " ".join(filter(None, parts))
+
 
 # Chips don't roll over: an unused one expires at its window's stop_gw (plan
 # §5 DoD), so flag it as urgent this close to closing rather than let it lapse
@@ -698,6 +734,9 @@ def build_chips(
             start_gw = int(w["start_event"]) if pd.notna(w["start_event"]) else None
             if start_gw is not None and start_gw > gw:
                 verdict = {"advice": "not_yet"}
+        this_week_ev = verdict.get("this_week_ev")
+        if w["chip"] == "3xc" and this_week_ev is not None and captain_card:
+            this_week_ev = captain_card["extra_ev"]   # the captain we name, not the planner's
         chips_out.append({
             "chip": w["chip"],
             "chip_id": chip_id,
@@ -722,10 +761,12 @@ def build_chips(
             # opens later); with this week's value and the bar it must clear
             "advice": "used" if not unused else verdict.get("advice"),
             "bar": verdict.get("bar"),
-            "this_week_ev": verdict.get("this_week_ev"),
+            "this_week_ev": this_week_ev,
             "best_gw": verdict.get("best_gw"),
             "best_ev": verdict.get("best_ev"),
         })
+        if chips_out[-1]["advice"]:
+            chips_out[-1]["say"] = chip_line(chips_out[-1], gw)
 
     # DGW/BGW radar over the upcoming horizon — the thing chip timing hinges on
     all_teams = con.execute(

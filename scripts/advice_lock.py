@@ -4,8 +4,8 @@
 
 LIVE_DIR holds the last run's `fpl/` and `reports/` from the live-data branch.
 Run after `fplscout refresh`. If the advice is final (record.locked_advice), its
-files are restored and `locked=true` goes to GITHUB_OUTPUT, so the workflow
-skips making new advice. Otherwise nothing is touched.
+files are restored and this exits 0, so the workflow skips making new advice.
+Otherwise nothing is touched and it exits 1.
 
 A locked run saves no newer player prices either, so the saved ones are from
 when the advice was made. The user's own moves cannot change the advice in this
@@ -15,7 +15,6 @@ window: FPL shows them only after the deadline.
 from __future__ import annotations
 
 import json
-import os
 import shutil
 import sys
 from datetime import UTC, datetime
@@ -46,9 +45,6 @@ if __name__ == "__main__":
     now = datetime.now(UTC)
     con = duckdb.connect(str(ROOT / "data" / "fpl.duckdb"), read_only=True)
     advice = locked_advice(con, ROOT / "data" / "record", now)
-    if advice and restore(Path(sys.argv[1]), ROOT, advice, now):
-        print(f"GW{advice['gw']} advice from {advice['saved_at']} is final")
-        with open(os.environ["GITHUB_OUTPUT"], "a") as out:
-            out.write("locked=true\n")
-    else:
-        print("not locked: making new advice")
+    if not (advice and restore(Path(sys.argv[1]), ROOT, advice, now)):
+        raise SystemExit("not locked: making new advice")
+    print(f"GW{advice['gw']} advice from {advice['saved_at']} is final")

@@ -31,36 +31,37 @@ def test_render_weekly_names_captain_and_sections():
     )
 
     sheet = render_weekly(con, "2026-27", 1)
-    assert "**Captain:** Player8 [MID] ⚽PK" in sheet
+    assert "**Captain:** Player8 [MID] (penalties)" in sheet
     assert "**Vice:** Player9 [MID]" in sheet
-    assert "Player13 [FWD] ⚠D (Knock - 75% chance)" in sheet
+    assert "Player13 [FWD] ⚠ Knock - 75% chance" in sheet
     assert "## Starting XI" in sheet and "## Bench" in sheet
     assert "Player2 [GKP]" in sheet  # backup GK on the bench
-    assert "chip: **wildcard**" in sheet
+    assert "**Chip:** play the Wildcard" in sheet
+    assert "Save the free transfer" in sheet
 
     with pytest.raises(ValueError, match="no recommendation"):
         render_weekly(con, "2026-27", 2)
     con.close()
 
 
-def test_weekly_sheet_lists_every_chip_verdict_hold_included():
+def test_weekly_sheet_says_what_to_do_with_every_chip_in_hand():
+    from fplscout.publish import chip_line
     from fplscout.report.weekly import render_chips
 
-    chips = {"season": "2026-27", "reference_gw": 7, "chips": [
-        {"chip": "3xc", "start_gw": 1, "stop_gw": 19, "advice": "play", "bar": 8.0,
-         "this_week_ev": 9.2, "this_week": {"name": "Haaland"}, "planned_gw": 7,
-         "planned_ev": 9.2},
-        {"chip": "wildcard", "start_gw": 2, "stop_gw": 19, "advice": "hold", "bar": 15.0,
-         "this_week_ev": 14.1, "planned_gw": 7, "planned_ev": 14.1},
-        {"chip": "bboost", "start_gw": 1, "stop_gw": 19, "advice": "planned", "bar": 15.0,
-         "this_week_ev": 9.0, "planned_gw": 11, "planned_ev": 16.3},
-        {"chip": "freehit", "start_gw": 2, "stop_gw": 19, "advice": "used", "used_gw": 5},
-        {"chip": "wildcard", "start_gw": 20, "stop_gw": 38, "advice": "not_yet"},
-    ]}
-    text = "\n".join(render_chips(chips, 7))
-    assert "## Chips (checked this run)" in text
-    assert "**Triple Captain: PLAY IT THIS WEEK**" in text and "Haaland +9.2" in text
-    assert "Wildcard: hold" in text and "misses the bar" in text
-    assert "Bench Boost: hold for now, planned GW11 (+16.3)" in text
-    assert "Free Hit: used (GW5)" in text
-    assert "Second-half chips (Wildcard): not open yet" in text
+    chips = [
+        {"chip": "3xc", "advice": "play", "this_week_ev": 9.2},
+        {"chip": "wildcard", "advice": "hold", "this_week_ev": -1.6, "stop_gw": 19,
+         "urgent": True},
+        {"chip": "bboost", "advice": "planned", "this_week_ev": 9.0, "planned_gw": 11,
+         "planned_ev": 16.3},
+        {"chip": "freehit", "advice": "used", "used_gw": 5},
+        {"chip": "wildcard", "advice": "not_yet", "start_gw": 20},
+    ]
+    text = "\n".join(render_chips(
+        {"chips": [{"start_gw": 1, **c, "say": chip_line(c, 7)} for c in chips]}))
+    assert "**Triple Captain. Play it this week: +9.2 points from the armband.**" in text
+    assert ("Wildcard. Keep it. This week it adds -1.6 points over your free transfers. "
+            "Your squad does not need it yet. It is lost after GW19.") in text
+    assert "Bench Boost. Keep it for GW11 (+16.3 points). This week it adds +9.0" in text
+    assert "Free Hit" not in text
+    assert "- Wildcard: open in GW20." in text

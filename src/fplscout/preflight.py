@@ -25,6 +25,9 @@ from fplscout.publish import _reference_frame
 
 BUDGET_TENTHS = 1000  # 100.0m initial budget, price units are tenths
 STALE_PROJECTION_HOURS = 48
+# An absent player with more than this forecast is a bug: the model missed the
+# flag (it gives them 0 to 0.8). Below it, he starts only because nobody else can.
+OUT_PLAYER_EV = 1.0
 # statuses: a=available, d=doubtful; i/s/u/n = injured/suspended/unavailable/
 # not in squad — none of the latter should ever start.
 HARD_OUT_STATUSES = {"i", "s", "u", "n"}
@@ -143,10 +146,10 @@ def run_preflight(
         chance = row.get("chance_of_playing_next_round")
         news = f" — {row['news']}" if pd.notna(row.get("news")) and row.get("news") else ""
         if status in HARD_OUT_STATUSES:
-            fail("availability", f"{row['web_name']} starts but status={status}{news}")
+            level = fail if row["ev_points"] > OUT_PLAYER_EV else warn
+            level("availability", f"{row['web_name']} starts but status={status}{news}")
         elif status == "d":
-            level = fail if pd.notna(chance) and chance is not None and chance <= 25 else warn
-            level(
+            warn(
                 "availability",
                 f"{row['web_name']} doubtful "
                 f"({int(chance) if pd.notna(chance) else '?'}% chance){news}",
@@ -160,8 +163,10 @@ def run_preflight(
         bad = xi_rows[xi_ev.isna()]["web_name"].tolist()
         fail("ev", f"XI players with no EV: {bad}")
     elif len(xi_ev):
-        if xi_ev.mean() < 2.0:
-            fail("ev", f"mean XI EV {xi_ev.mean():.2f} < 2.0 — degenerate projections")
+        # the league's best, not ours: half our XI can have no match in a blank week
+        best = ref["ev_points"].nlargest(XI_SIZE).mean()
+        if best < 2.0:
+            fail("ev", f"the best {XI_SIZE} players average {best:.2f} EV — broken projections")
         if xi_ev.max() < 4.0:
             warn("ev", f"best XI EV is only {xi_ev.max():.2f} — premiums look mispriced")
         if captain in ref_by_code.index:

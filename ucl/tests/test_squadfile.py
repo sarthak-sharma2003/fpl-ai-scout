@@ -1,3 +1,4 @@
+from dataclasses import replace
 from datetime import UTC, datetime
 
 from uclscout import squadfile
@@ -124,3 +125,10 @@ def test_import_refuses_what_is_not_a_full_team():
         squadfile.from_uefa(_uefa(n=14), day="x")
     with pytest.raises(ValueError):     # UEFA's "Not Authorized" body
         squadfile.from_uefa({"data": {"value": -70}, "meta": {"retVal": -70}}, day="x")
+
+
+def test_a_file_edited_after_the_deadline_catches_up():
+    """Its matchday matched no plan ever again, so the squad stood still."""
+    late = replace(SQ, matchday=SQ.matchday - 1)
+    new, _ = squadfile.advance(late, _plan(), now=AFTER, next_matchday=SQ.matchday + 1)
+    assert new.matchday == SQ.matchday + 1

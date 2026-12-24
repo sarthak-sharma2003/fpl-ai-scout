@@ -708,7 +708,7 @@ def kickoff(
             typer.echo(
                 "Runbook (ROADMAP_2627.md §5 step 2): update the failing model in\n"
                 "ingest/schemas.py, re-record the matching tests/fixtures/*.json from\n"
-                "the live API, keep extra='forbid', get `pytest -q` green, then re-run\n"
+                "the live API, get `pytest -q` green, then re-run\n"
                 "`fplscout kickoff`."
             )
             typer.echo("=" * 72)

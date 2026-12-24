@@ -11,7 +11,7 @@ on:
 jobs:
   python:
     name: Python — tests + lint
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,7 +19,7 @@ jobs:
           python-version: "3.13"
           cache: pip
       - name: Install package (dev extras)
-        run: pip install -e ".[dev]"
+        run: pip install -c constraints.txt -e ".[dev]"
       - name: Ruff lint
         run: ruff check src tests
       - name: Pytest
@@ -27,7 +27,7 @@ jobs:
 
   ucl:
     name: UCL — tests + lint
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     defaults:
       run:
         working-directory: ucl
@@ -38,7 +38,7 @@ jobs:
           python-version: "3.13"
           cache: pip
       - name: Install package (dev extras)
-        run: pip install -e ".[dev]"
+        run: pip install -c ../constraints.txt -e ".[dev]"
       - name: Ruff lint
         run: ruff check src tests
       - name: Pytest
@@ -46,7 +46,7 @@ jobs:
 
   site:
     name: Site — typecheck + build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     defaults:
       run:
         working-directory: site

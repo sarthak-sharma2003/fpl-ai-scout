@@ -47,7 +47,7 @@ permissions:
 
 jobs:
   build-and-deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -63,8 +63,8 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-      - name: Install pipeline
-        run: pip install -e .
+      - name: Install
+        run: pip install -c constraints.txt -e . -e ./ucl
 
       # Persist the FPL API file cache across runs. Element-summary responses
       # (~700 throttled calls, the 13-minute step) are only invalidated when a
@@ -79,12 +79,45 @@ jobs:
           key: raw-cache-${{ github.run_id }}
           restore-keys: raw-cache-
 
-      - name: Refresh data (vaastav history + live FPL API)
+      # What the site shows now. Needed to keep final advice, and to fall back on.
+      - name: Fetch the last published data
+        continue-on-error: true
+        run: |
+          git clone -q --depth 1 --branch live-data \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" \
+            "$RUNNER_TEMP/live"
+
+      # Any step here failing must not stop the Champions League half or the
+      # deploy: FPL answers 503 for a while after every deadline.
+      - name: FPL data and advice
+        id: fpl
+        continue-on-error: true
         # authenticated GitHub API for the fplcache snapshot index
         # (ingest/predeadline.py); shared runner IPs exhaust the anonymous limit
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: fplscout refresh
+        run: |
+          fplscout refresh || { sleep 120; fplscout refresh; }
+          # From 12 hours before a deadline the published advice stands, unless
+          # there is team news. A code push always makes new advice.
+          if [ "${{ github.event_name }}" != push ] &&
+              python scripts/advice_lock.py "$RUNNER_TEMP/live"; then
+            exit 0
+          fi
+          fplscout project
+          fplscout optimize
+          fplscout publish
+          # the markdown DO THIS sheet the deadline alert embeds
+          fplscout report --skip-pipeline > /dev/null || echo "::warning::no DO THIS sheet"
+
+      - name: Fall back to the last good FPL data
+        if: steps.fpl.outcome == 'failure'
+        run: |
+          rm -rf site/public/data
+          cp -r "$RUNNER_TEMP/live/fpl" site/public/data
+          mkdir -p data/reports
+          cp "$RUNNER_TEMP"/live/reports/* data/reports/
+          test -f site/public/data/meta.json
 
       # Persist today's ep_next snapshot (refresh merged the committed CSV into
       # the fresh DB, then wrote the union back out). [skip ci] keeps the
@@ -106,37 +139,6 @@ jobs:
             git push origin HEAD:main
           fi
 
-      # From 12 hours before a deadline the published advice stands, unless
-      # there is team news. A code push always makes new advice.
-      - name: Keep the final advice
-        id: lock
-        if: github.event_name != 'push'
-        continue-on-error: true
-        run: |
-          git clone -q --depth 1 --branch live-data \
-            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" \
-            "$RUNNER_TEMP/live"
-          python scripts/advice_lock.py "$RUNNER_TEMP/live"
-
-      - name: Project (train production models + write projections)
-        if: steps.lock.outputs.locked != 'true'
-        run: fplscout project
-
-      - name: Optimize (MILP → recommendation)
-        if: steps.lock.outputs.locked != 'true'
-        run: fplscout optimize
-
-      - name: Publish §8 JSON to site/public/data
-        if: steps.lock.outputs.locked != 'true'
-        run: fplscout publish
-
-      # The markdown DO THIS sheet the deadline alert embeds. Rendering only:
-      # the pipeline above already wrote projections + the recommendation.
-      - name: Render DO THIS sheet
-        if: steps.lock.outputs.locked != 'true'
-        continue-on-error: true
-        run: fplscout report --skip-pipeline > /dev/null
-
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -148,43 +150,22 @@ jobs:
           npm ci
           npm run build
 
-      - name: Install UCL pipeline
-        run: pip install -e "./ucl[dev]"
-
-      # UEFA data refresh for the UCL sub-site. Every step below is
-      # continue-on-error: true — ucl/site/public/data/*.json are committed to
-      # git, so if UEFA's feed or a self-check breaks, /ucl just keeps serving
-      # the last committed (slightly stale) data instead of taking down the
-      # whole FPL deploy.
-      - name: UCL self-checks
-        continue-on-error: true
-        working-directory: ucl
-        run: |
-          set -e
-          for m in feeds strength project optimize plan captaincy backtest; do
-            echo "--- $m"
-            python -m uclscout.$m || echo "  (no self-check)"
-          done
-          ruff check src tests
-          pytest -q
-
+      # UEFA data refresh for the UCL sub-site. Every step is
+      # continue-on-error: true: ucl/site/public/data/*.json are committed to
+      # git, so if UEFA's feed breaks, /ucl keeps serving the last committed
+      # data instead of taking down the whole FPL deploy.
       # The UCL planner cannot read the real team (UEFA needs a login), so
       # config/squad.txt stands in for it. Once a deadline has passed, apply
       # the moves that were live on the site at that deadline -- BEFORE
-      # publish overwrites plan.json with advice for the next matchday.
-      - name: Advance tracked UCL squad past a finished deadline
-        continue-on-error: true
-        working-directory: ucl
-        run: |
-          mkdir -p "$RUNNER_TEMP/logs"
-          python -m uclscout.cli advance --squad config/squad.txt 2>&1 | tee "$RUNNER_TEMP/logs/ucl_advance.log"
-
-      - name: Regenerate UCL data from live feeds
+      # publish overwrites plan.json with advice for the next matchday, and
+      # not at all if that failed, or the moves would be lost for good.
+      - name: UCL data and advice
         continue-on-error: true
         working-directory: ucl
         run: |
           set -o pipefail
           mkdir -p "$RUNNER_TEMP/logs"
+          python -m uclscout.cli advance --squad config/squad.txt 2>&1 | tee "$RUNNER_TEMP/logs/ucl_advance.log"
           python -m uclscout.cli publish --squad config/squad.txt --time-limit 240 2>&1 | tee "$RUNNER_TEMP/logs/ucl_publish.log"
 
       # UCL: committed so /ucl's fallback is the latest good data, not
@@ -200,21 +181,6 @@ jobs:
             git pull --rebase origin main
             git push origin HEAD:main
           fi
-
-      - name: Warn if published UCL data is stale
-        continue-on-error: true
-        working-directory: ucl
-        run: |
-          python - <<'PY'
-          import json, sys
-          from datetime import datetime, timezone
-          m = json.load(open("site/public/data/meta.json"))
-          age = (datetime.now(timezone.utc)
-                 - datetime.fromisoformat(m["generatedAt"])).total_seconds()
-          print(f"matchday {m['matchday']}, generated {age:.0f}s ago")
-          if age > 3600:
-              sys.exit(f"WARN: published UCL data is {age/3600:.1f}h old")
-          PY
 
       - uses: actions/setup-node@v4
         with:
@@ -235,26 +201,39 @@ jobs:
         with:
           path: site/dist
       # Pages' own deployment API fails now and then with everything upstream
-      # green (run 42755770430, 2026-11-10): one retry before calling it failed.
+      # green, and fails again if asked again in the same second (2026-11-10,
+      # 11-25, 11-28, 12-21). So wait, then wait longer.
       - name: Deploy to GitHub Pages
         id: deploy
         continue-on-error: true
         uses: actions/deploy-pages@v4
-      - name: Deploy to GitHub Pages (retry)
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+      - name: Deploy to GitHub Pages (second try)
+        id: deploy2
         if: steps.deploy.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.deploy2.outcome == 'failure'
+        run: sleep 300
+      - name: Deploy to GitHub Pages (last try)
+        if: steps.deploy2.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
-      # A failed deploy keeps serving the old gameweek without a word, so say
-      # it where it gets seen: one open issue, commented on while it lasts.
-      - name: Raise an issue when the deploy fails
-        if: failure()
+      # A failed deploy, or one that fell back on old data, keeps serving the
+      # old gameweek without a word. So say it where it gets seen: one open
+      # issue while it lasts, closed by the first good run.
+      - name: Raise or close the "Deploy failed" issue
+        if: ${{ !cancelled() }}
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          n=$(gh issue list --search "in:title Deploy failed" --state open --json number --jq '.[0].number')
-          if [ -n "$n" ]; then
+          n=$(gh issue list --search "in:title Deploy failed" --state open --json number --jq '.[0].number // empty')
+          if [ "${{ job.status }}" = success ] && python scripts/fresh.py; then
+            [ -z "$n" ] || gh issue close "$n" --comment "Fixed: $RUN_URL"
+          elif [ -n "$n" ]; then
             gh issue comment "$n" --body "Failed again: $RUN_URL"
           else
             gh issue create --title "Deploy failed: the site is serving old data" --body "$RUN_URL"
@@ -274,7 +253,8 @@ jobs:
       # sandboxes that cannot reach the FPL/UEFA APIs) see exactly what the
       # site saw. History is not kept; main stays clean.
       - name: Snapshot live data to the live-data branch
-        if: always()
+        # never replace good data with none: the next run falls back on it
+        if: always() && hashFiles('site/public/data/meta.json') != ''
         continue-on-error: true
         run: |
           snap=$(mktemp -d)

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { countdown, type CountdownParts } from "./format";
 
-export type Urgency = "calm" | "soon" | "urgent" | "expired";
+export type Urgency = "calm" | "soon" | "urgent" | "expired" | "unset";
 
 export interface CountdownState extends CountdownParts {
   urgency: Urgency;
@@ -16,7 +16,7 @@ function urgencyOf(c: CountdownParts): Urgency {
 
 /** Ticking countdown to `deadlineIso`, shared by the compact topbar readout
  * and the Now-view hero banner so the urgency bands only live in one place. */
-export function useCountdown(deadlineIso: string): CountdownState {
+export function useCountdown(deadlineIso: string | null): CountdownState {
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
@@ -24,6 +24,6 @@ export function useCountdown(deadlineIso: string): CountdownState {
     return () => window.clearInterval(id);
   }, []);
 
-  const c = countdown(deadlineIso, now);
-  return { ...c, urgency: urgencyOf(c) };
+  const c = countdown(deadlineIso ?? now.toISOString(), now);
+  return { ...c, urgency: deadlineIso ? urgencyOf(c) : "unset" };
 }

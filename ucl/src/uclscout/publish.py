@@ -136,7 +136,8 @@ def build(ctx: pipeline.Context, out_dir: Path, *,
     out_dir.mkdir(parents=True, exist_ok=True)
     now = datetime.now(UTC).isoformat()
     md = pipeline.next_open_matchday(ctx)
-    this_md = next((m for m in ctx.matchdays if m.id == md), None)
+    over = md > ctx.constraints.last_matchday
+    this_md = next((m for m in ctx.matchdays if m.id == md and m.matches), None)
     projections = pipeline.project_matchday(ctx, md)
     if held is not None:
         current_squad = set(held.ids)
@@ -146,15 +147,19 @@ def build(ctx: pipeline.Context, out_dir: Path, *,
         "generatedAt": now,
         "season": "2026-27",
         "tour": ctx.tour,
-        "matchday": md,
+        "matchday": min(md, ctx.constraints.last_matchday),
         "lastMatchday": ctx.constraints.last_matchday,
-        "deadline": (this_md.transfer_deadline if this_md
-                     else ctx.constraints.deadline).isoformat(),
+        # None until the round is drawn. The feed's own deadline still belongs
+        # to the last matchday then, and `advance` would act on it.
+        "deadline": this_md.transfer_deadline.isoformat() if this_md else None,
+        "seasonOver": over,
         # Set while an earlier matchday is under way: transfers are locked but
         # players yet to kick off can still be subbed / armbanded until this.
         "subs": _subs(ctx),
         "budget": ctx.constraints.budget,
-        "maxPerClub": ctx.constraints.max_per_club,
+        "maxPerClub": (ctx.constraints.max_per_club
+                       if md == ctx.constraints.matchday
+                       else knockout.max_per_club(md)),
         "round": knockout.round_of(md),
         "gamedays": this_md.gamedays if this_md else [],
         "subsAllowed": this_md.subs_allowed if this_md else 0,
@@ -171,13 +176,16 @@ def build(ctx: pipeline.Context, out_dir: Path, *,
                     > timedelta(hours=lineups.SETTLED_HOURS)):
         meta["checklist"].insert(0, EARLY_WARNING)
 
-    the_plan = pipeline.build_plan(
+    the_plan = planning.Plan([], None, 0.0) if over else pipeline.build_plan(
         ctx, current_squad=current_squad,
         bank=held.bank if held else 0.0,
         wildcard_used=held.wildcard_used if held else False,
         limitless_used=held.limitless_used if held else False,
         free_transfers=held.free_transfers if held else 2,
         time_limit=time_limit)
+    if held is not None and len(held.ids) != planning.SQUAD_SIZE:
+        the_plan.note = "; ".join(filter(None, [
+            f"the squad file lists {len(held.ids)} players, not 15", the_plan.note]))
     meta["budget"] = the_plan.budget    # held squad: its value + bank
     first = the_plan.actions[0] if the_plan.actions else None
     if the_plan.opening_squad:
@@ -230,6 +238,7 @@ def build(ctx: pipeline.Context, out_dir: Path, *,
     files = {
         "meta.json": meta,
         "squad.json": {**meta, "squad": squad_payload,
+                       "planNote": the_plan.note,
                        "chips": the_plan.chip_check},
         "players.json": {**meta,
                          "players": [_player(x) for x in projections[:400]]},

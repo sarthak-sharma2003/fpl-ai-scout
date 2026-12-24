@@ -541,7 +541,7 @@ def total_ev_for_optimizer(
 ) -> pd.Series:
     """code -> total_ev for the optimizer's horizon input. Uses the real
     fixture-aware multi-step forecast (models/horizon.py) if the target season
-    has fixtures beyond `gw` (a genuine live season in progress); otherwise falls
+    has fixtures from `gw` on (a genuine live season in progress); otherwise falls
     back to a flat decay-summed single-gameweek EV (see module docstring — this
     is the pre-26/27-launch demo path, not the intended long-run behavior)."""
     live = live_horizon_ev(con, models, season, gw)
@@ -561,12 +561,12 @@ def live_horizon_ev(
 ) -> pd.Series | pd.DataFrame | None:
     """The fixture-aware multi-step forecast: code -> decayed total_ev, or with
     `per_gw` a code × gameweek frame of undecayed EV (what a chip plan needs to
-    see week by week). None when the season has no fixtures beyond `gw`.
+    see week by week). None when the season has no fixtures from `gw` on.
     `horizon_gws` overrides HORIZON (the chip planner looks CHIP_HORIZON out)."""
     max_gw = con.execute(
         "SELECT MAX(event) FROM fixtures WHERE season = ?", [season]
     ).fetchone()[0]
-    if max_gw is None or max_gw <= gw:
+    if max_gw is None or max_gw < gw:
         return None
     season_df = load_dataset(con, [season], require_targets=False)
     base_rows = decision_rows(con, season_df, season, gw)

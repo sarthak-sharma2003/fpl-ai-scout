@@ -7,7 +7,9 @@ export function PlanView({ plan }: { plan: PlanData }) {
         <div>
           <h1 className="now-hero__title">Season plan</h1>
           <p className="now-hero__sub">
-            MD{plan.matchday}–{plan.lastMatchday} · {plan.totalProjected.toFixed(1)} pts projected
+            {plan.seasonOver
+              ? "The season is over."
+              : `MD${plan.matchday}–${plan.lastMatchday} · ${plan.totalProjected.toFixed(1)} pts projected`}
           </p>
         </div>
       </div>

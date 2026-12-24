@@ -328,11 +328,12 @@ def next_open_matchday(ctx: Context, now: datetime | None = None) -> int:
     UEFA keeps `matchdayId` on a matchday until it has finished, so between the
     deadline and the last final whistle the feed's "current" matchday is one
     you can no longer change. Planning it again would re-advise moves that are
-    already locked in.
+    already locked in. The feed lists a round only once it is drawn, so the
+    answer may be a matchday it does not have yet.
     """
     now = now or ctx.now or datetime.now(UTC)
     md = ctx.constraints.matchday
-    by_id = {m.id: m for m in ctx.matchdays}
+    by_id = {m.id: m for m in ctx.matchdays if m.matches}
     while md in by_id and by_id[md].transfer_deadline <= now:
         md += 1
     return md

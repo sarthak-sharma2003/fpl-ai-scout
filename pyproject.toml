@@ -3,8 +3,8 @@ name = "fplscout"
 version = "0.1.0"
 description = "Xabi's Long-Xo — prediction + optimization engine for FPL 2026/27"
 requires-python = ">=3.11"
-# Upper bounds at the next major: an unpinned PuLP 4.0 release (which removed
-# LpVariable.dicts) broke every scheduled deploy from 2026-10 until pinned.
+# Lower bounds only say what the code needs. Every workflow installs with
+# `-c constraints.txt`, so a new release cannot break a scheduled deploy.
 dependencies = [
     "httpx>=0.27",
     "pydantic>=2.7,<3",
@@ -16,8 +16,6 @@ dependencies = [
     "lightgbm>=4.3,<5",
     "pulp>=2.8,<4",
     "highspy>=1.7",
-    "fastapi>=0.111",
-    "uvicorn[standard]>=0.30",
     "pyyaml>=6.0",
     "typer>=0.12",
     "tenacity>=8.4",
@@ -29,9 +27,6 @@ dev = [
     "pytest-cov>=5.0",
     "respx>=0.21",
     "ruff>=0.5",
-]
-scrape = [
-    "selenium>=4.22",
 ]
 
 [project.scripts]
@@ -50,8 +45,8 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
-# B008: typer/FastAPI's declarative Option()/Depends() defaults are idiomatic, not bugs.
-per-file-ignores = { "src/fplscout/cli.py" = ["B008"], "src/fplscout/api/**.py" = ["B008"] }
+# B008: typer's declarative Option() defaults are idiomatic, not bugs.
+per-file-ignores = { "src/fplscout/cli.py" = ["B008"] }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

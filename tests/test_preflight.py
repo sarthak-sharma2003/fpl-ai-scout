@@ -95,6 +95,17 @@ def test_injured_starter_fails_doubtful_warns(con):
     assert any("Knee injury" in f.detail for f in availability)
 
 
+def test_a_bad_week_is_not_a_broken_forecast(con):
+    """Three clubs without a match left a suspended player in the XI at zero, and
+    the site stopped updating."""
+    con.execute("UPDATE players SET status = 's' WHERE code = 14")
+    con.execute("UPDATE projections SET ev_points = 0 WHERE code IN (3, 4, 8, 14)")
+    assert not has_failures(run_preflight(con, SEASON, GW, now=NOW))
+    con.execute("UPDATE projections SET ev_points = 0.3")
+    findings = run_preflight(con, SEASON, GW, now=NOW)
+    assert [f.check for f in findings if f.level == "FAIL"] == ["ev"]
+
+
 def test_captain_outside_xi_fails(con):
     con.execute("DELETE FROM recommendations")
     _insert_rec(con, captain=15)  # code 15 is on the bench

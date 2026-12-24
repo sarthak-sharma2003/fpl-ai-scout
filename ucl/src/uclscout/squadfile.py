@@ -16,6 +16,8 @@ from datetime import datetime
 from pathlib import Path
 
 from . import knockout
+from .feeds import Player
+from .lineups import normalise
 
 _HEADER = re.compile(
     r"^#\s*(matchday|bank|wildcard_used|limitless_used|free_transfers)\s*:\s*(\S+)")
@@ -67,6 +69,27 @@ def read(path: Path) -> HeldSquad | None:
     )
 
 
+def name_to_id(path: Path, players: list[Player]) -> list[str]:
+    """Swap player names typed into the squad file for ids, so it can be edited
+    on a phone. Of players who share a name the most owned one is meant. Returns
+    the names nobody has, which stay in the file."""
+    unknown, lines = [], []
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        name = normalise(raw.split("#")[0])
+        if name and not name.isdigit():
+            same = [p for p in players
+                    if name in (normalise(p.name), normalise(p.full_name))] or [
+                    p for p in players if normalise(p.name).split()[-1:] == [name]]
+            if same:
+                p = max(same, key=lambda p: p.selected_pct)
+                raw = f"{p.id:<10} # {p.pos:3} {p.name} ({p.team})"
+            else:
+                unknown.append(raw.split("#")[0].strip())
+        lines.append(raw)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return unknown
+
+
 def write(path: Path, sq: HeldSquad, names: dict[int, str] | None = None) -> None:
     names = names or {}
     lines = list(sq.comments) or ["# Your UCL Fantasy squad (see squadfile.py)."]
@@ -90,7 +113,8 @@ IMPORT_NOTE = """\
 # UEFA only serves a team to its signed-in owner (the no-login route was shut
 # by 2026-11-10), so the deploy cannot fetch it. Between imports the deploy
 # advances this file after each deadline by applying the moves the site
-# recommended. If you did something different, import again or edit the ids."""
+# recommended. If you did something different, import again, or edit this file:
+# put a player's name on a line of its own in place of the one who left."""
 
 
 def from_uefa(payload: dict, *, day: str) -> HeldSquad:
@@ -125,7 +149,13 @@ def advance(sq: HeldSquad, plan_json: dict, *, now: datetime,
     BEFORE that deadline (so it is the advice that was actually on the site),
     and the deadline is now behind us. Returns (new squad, description) or None.
     """
-    if int(plan_json.get("matchday", -1)) != sq.matchday:
+    if not plan_json["deadline"]:
+        return None
+    if sq.matchday < plan_json["matchday"]:
+        # edited by hand after a deadline, moves and all: catch up, or the file
+        # would match no plan ever again
+        sq = replace(sq, matchday=plan_json["matchday"])
+    if plan_json["matchday"] != sq.matchday:
         return None
     deadline = datetime.fromisoformat(plan_json["deadline"])
     generated = datetime.fromisoformat(plan_json["generatedAt"])

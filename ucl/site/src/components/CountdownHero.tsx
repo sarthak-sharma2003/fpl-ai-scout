@@ -11,8 +11,17 @@ const URGENCY_COPY: Record<string, string> = {
  * in front of someone in time. Semantics ride the colour: calm while there
  * are hours to spare, amber under 6h, red and urgent under 1h, and a loud
  * permanent LOCKED state once it's gone — never a blank space. */
-export function CountdownHero({ deadlineIso, matchday }: { deadlineIso: string; matchday: number }) {
+export function CountdownHero({ deadlineIso, matchday }: { deadlineIso: string | null; matchday: number }) {
   const c = useCountdown(deadlineIso);
+
+  if (c.urgency === "unset") {
+    return (
+      <div className="countdown-hero" role="status">
+        <p className="countdown-hero__label">MD{matchday} deadline</p>
+        <p className="countdown-hero__sub">Not set yet. UEFA lists it after the draw, and so will this page.</p>
+      </div>
+    );
+  }
 
   if (c.urgency === "expired") {
     return (

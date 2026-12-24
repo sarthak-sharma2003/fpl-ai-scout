@@ -38,7 +38,10 @@ class Alert:
 
     @property
     def fingerprint(self) -> str:
-        return hashlib.sha1(self.body.encode()).hexdigest()[:10]
+        """Of the decisions only: a forecast moving by 0.1 is not worth an email."""
+        what = self.body.split("\n## Coming up")[0]
+        what = re.sub(r"_Made .*|[+-]?\d+\.\d+", "", what)
+        return hashlib.sha1(what.encode()).hexdigest()[:10]
 
     def title(self) -> str:
         return f"{self.key} — DO THIS before {self.deadline:%a %d %b %H:%M} UTC"
@@ -167,8 +170,7 @@ def _ucl_chips(plan: dict) -> list[str]:
         if not c:
             continue
         name, advice = _UCL_CHIP_NAMES[key], c.get("advice")
-        gain = (f" (+{c['gain']} pts over not using it)" if c.get("gain")
-                else ", before it goes to waste")
+        gain = f" (+{c['gain']} points)" if c.get("gain") else ", before it goes to waste"
         if advice == "used":
             out.append(f"- {name}: already used.")
         elif advice == "play":
@@ -187,6 +189,8 @@ def ucl_alert(now: datetime) -> Alert | None:
         squad = json.loads((data / "squad.json").read_text())
         plan = json.loads((data / "plan.json").read_text())
     except (OSError, ValueError):
+        return None
+    if not squad["deadline"]:           # not drawn yet, or the season is over
         return None
     deadline = datetime.fromisoformat(squad["deadline"])
     if not 0 < _hours_left(deadline, now) <= ALERT_HOURS:

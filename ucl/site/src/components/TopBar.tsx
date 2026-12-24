@@ -39,7 +39,7 @@ export function TopBar({
           FPL
         </a>
         <div className="topbar__spacer" />
-        <Countdown deadlineIso={meta.deadline} matchday={meta.matchday} />
+        <Countdown meta={meta} />
         <button
           type="button"
           className="theme-toggle"

@@ -355,7 +355,7 @@ def test_a_free_hit_to_play_now_replaces_the_squad_and_its_transfers():
     assert len(shown) == 11 and min(shown) > 100
     assert dash["captain_code"] > 100
     assert transfers["chip_advice"]["chip"] == "freehit" and transfers["moves"] == []
-    assert "chip: **freehit**" in sheet and "P1 -> P101" not in sheet
+    assert "play the Free Hit" in sheet and "P1 -> P101" not in sheet
     assert "**Captain:** P1" in sheet and "- P3 [DEF]" not in sheet
 
 

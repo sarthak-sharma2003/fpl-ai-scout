@@ -10,7 +10,10 @@ export interface Meta {
   tour: number;
   matchday: number;
   lastMatchday: number;
-  deadline: string;
+  /** null until UEFA lists the round, which it does once it is drawn */
+  deadline: string | null;
+  /** the final has kicked off: no plan and no squad left to show */
+  seasonOver?: boolean;
   budget: number;
   maxPerClub: number;
   gamedays: string[];
@@ -60,6 +63,8 @@ export interface ChipCheck {
 export interface SquadData extends Meta {
   /** every chip, checked on every run (pipeline.build_plan) */
   chips?: Record<string, ChipCheck>;
+  /** set when the planner had to cut a corner, e.g. a squad file short of 15 */
+  planNote?: string;
   squad: {
     cost: number;
     xiPoints: number;

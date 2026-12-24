@@ -47,7 +47,7 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-      - run: pip install -e .
+      - run: pip install -c constraints.txt -e .
       - name: Restore API cache
         uses: actions/cache/restore@v4
         with:

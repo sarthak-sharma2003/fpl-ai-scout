@@ -126,11 +126,10 @@ the same `deploy.yml`, served at `/fpl-ai-scout/ucl/`.
 
 ## Design notes
 
-- **Schema drift is fatal, by design.** `ingest/schemas.py` uses strict pydantic
-  models (`extra="forbid"`) so any FPL API change — especially the 26/27 season
-  reset — breaks ingestion loudly instead of silently dropping fields. If
-  `refresh` starts raising `SchemaDriftError`, re-record `tests/fixtures/*.json`
-  from the live API and update the model that failed.
+- **Only the FPL fields the app reads are checked.** `ingest/schemas.py` lists
+  them. If one goes missing or changes type, `refresh` raises `SchemaDriftError`
+  and the site keeps the last good data. New or unused fields are ignored: a null
+  in one nobody read stopped eight deploys in a row in October 2026.
 - **Caching.** `FplApiClient` caches every response to `data/raw/*.json` with a
   per-endpoint TTL (bootstrap/fixtures/element-summary: 6h, entry: 1h, live: 5min).
   Throttled to ≤1 req/sec with a browser User-Agent, per plan politeness rules.

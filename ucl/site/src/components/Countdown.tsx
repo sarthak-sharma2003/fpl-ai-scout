@@ -1,9 +1,19 @@
 import { useCountdown } from "../lib/useCountdown";
 import { pad2 } from "../lib/format";
+import type { Meta } from "../types";
 
 /** Compact readout for the sticky topbar — present on every view. */
-export function Countdown({ deadlineIso, matchday }: { deadlineIso: string; matchday: number }) {
-  const c = useCountdown(deadlineIso);
+export function Countdown({ meta }: { meta: Meta }) {
+  const { matchday } = meta;
+  const c = useCountdown(meta.deadline);
+
+  if (c.urgency === "unset") {
+    return (
+      <span className="countdown" role="status">
+        <span className="countdown__label">{meta.seasonOver ? "Season over" : `MD${matchday}: after the draw`}</span>
+      </span>
+    );
+  }
 
   if (c.urgency === "expired") {
     return (

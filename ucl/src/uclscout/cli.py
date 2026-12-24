@@ -136,22 +136,24 @@ def advance(
     that was live at the deadline. Does nothing until the deadline has passed,
     or if the plan was built for a different squad -- it never guesses.
     """
+    players = feeds.players(feeds.CURRENT_TOUR, feeds.constraints().matchday)
+    for name in squadfile.name_to_id(squad_file, players):
+        typer.echo(f"advance: no player called {name!r} in the squad file")
     held = squadfile.read(squad_file)
     plan_json = squadfile.load_plan(plan_file)
     if held is None or plan_json is None:
         typer.echo("advance: no squad file or no published plan; nothing to do")
         return
     mds = sorted(m.id for m in feeds.matchdays())
-    nxt = next((m for m in mds if m > held.matchday), held.matchday + 1)
+    playing = max(held.matchday, plan_json["matchday"])
+    nxt = next((m for m in mds if m > playing), playing + 1)
     res = squadfile.advance(held, plan_json, now=datetime.now(UTC),
                             next_matchday=nxt)
     if res is None:
         typer.echo(f"advance: squad stays at MD{held.matchday}")
         return
     new, desc = res
-    names = {p.id: f"{p.pos:3} {p.name} ({p.team})"
-             for p in feeds.players(feeds.CURRENT_TOUR,
-                                    feeds.constraints().matchday)}
+    names = {p.id: f"{p.pos:3} {p.name} ({p.team})" for p in players}
     squadfile.write(squad_file, new, names)
     typer.echo(f"advance: applied {desc}; squad now goes into MD{new.matchday}, "
                f"bank EUR{new.bank:.1f}m")
