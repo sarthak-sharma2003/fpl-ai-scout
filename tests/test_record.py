@@ -106,8 +106,8 @@ def test_advice_is_final_for_the_last_twelve_hours_only(tmp_path, con):
     assert locked_advice(con, tmp_path, AFTER) is None  # GW18 is next, a long way off
 
 
-def test_advice_from_a_day_ago_is_not_locked_in(tmp_path, con):
-    _save(tmp_path, NIGHT - timedelta(hours=25), con=con)
+def test_advice_from_over_a_day_before_the_deadline_is_not_locked_in(tmp_path, con):
+    _save(tmp_path, AFTER - timedelta(hours=25), con=con)
     assert locked_advice(con, tmp_path, NIGHT) is None
 
 
@@ -115,6 +115,8 @@ def test_advice_from_a_day_ago_is_not_locked_in(tmp_path, con):
     "UPDATE players SET status = 'd', chance_of_playing_next_round = 75 WHERE code = 3",
     "UPDATE player_season SET value = 51 WHERE code = 1",       # the player coming in
     "UPDATE fixtures SET event = NULL WHERE fixture_id = 162",  # a match called off
+    "INSERT INTO fixtures (season, fixture_id, event, finished) "
+    "VALUES ('2026-27', 160, 16, true)",                        # last week's final result
     "INSERT INTO lineup_snapshots (season, gw, source, code, team_id, level) "
     "VALUES ('2026-27', 17, 'rotowire', 2, 7, 0.0)",            # predicted to be left out
 ])

@@ -25,7 +25,7 @@ FORECAST_COLUMNS = ["code", "ev_points", "xi_ev", "horizon_ev", "q90_points",
 # version from 12 hours out scored no worse than the final one (+0.8 a week,
 # error 2.1), so from there on it stands unless what it rests on changes.
 LOCK_BEFORE = timedelta(hours=12)
-OLDEST_LOCKED = timedelta(hours=24)  # older than this, the runs have been failing
+OLDEST_LOCKED = timedelta(hours=24)  # saved earlier than this, the runs have been failing
 
 # Kambi's public price feed (no key). It keeps no history, so a week not saved
 # here is gone. Nothing reads these yet: they are for testing whether player
@@ -76,7 +76,7 @@ def record_advice(
 def team_news(con: duckdb.DuckDBPyConnection, advice: dict) -> dict:
     """What the advice rests on: the fitness of everyone named, whether the
     predicted line-ups leave out one of the eleven, the prices of the players
-    changing hands, and the matches of the gameweek."""
+    changing hands, the matches of the gameweek, and the results so far."""
     season, gw, xi = advice["season"], advice["gw"], set(advice["starting_xi"])
     moved = {code for move in advice["transfers"] for code in move}
     named = moved | xi | set(advice["bench"])
@@ -92,7 +92,10 @@ def team_news(con: duckdb.DuckDBPyConnection, advice: dict) -> dict:
     matches = con.execute(
         "SELECT fixture_id FROM fixtures WHERE season = ? AND event = ? ORDER BY 1", [season, gw],
     ).fetchall()
+    (results,) = con.execute(
+        "SELECT count(*) FROM fixtures WHERE season = ? AND finished", [season]).fetchone()
     return {
+        "results": results,
         "players": [
             [code, status, chance,
              code in xi and (levels[code] not in lineups.XI_LEVELS if code in levels
@@ -107,18 +110,23 @@ def team_news(con: duckdb.DuckDBPyConnection, advice: dict) -> dict:
 def locked_advice(
     con: duckdb.DuckDBPyConnection, record_dir: Path, now: datetime | None = None
 ) -> dict | None:
-    """The saved advice if it is final: under 12 hours to its deadline, and
-    nothing it rests on has changed since it was saved."""
+    """The saved advice if it is final: under 12 hours to its deadline, saved in
+    the last day before it, and nothing it rests on has changed since."""
     now = now or datetime.now(UTC)
     upcoming = con.execute(
         "SELECT season, event, deadline_time FROM gameweeks WHERE deadline_time > ? "
         "ORDER BY deadline_time LIMIT 1", [now.replace(tzinfo=None)],
     ).fetchone()
-    if upcoming is None or upcoming[2].replace(tzinfo=UTC) - now > LOCK_BEFORE:
+    if upcoming is None:
+        return None
+    deadline = upcoming[2].replace(tzinfo=UTC)
+    if deadline - now > LOCK_BEFORE:
         return None
     path = record_dir / f"fpl_{upcoming[0]}_gw{upcoming[1]:02d}.json"
     advice = json.loads(path.read_text()) if path.exists() else {}
-    if "news" not in advice or now - datetime.fromisoformat(advice["saved_at"]) > OLDEST_LOCKED:
+    if "news" not in advice:
+        return None
+    if deadline - datetime.fromisoformat(advice["saved_at"]) > OLDEST_LOCKED:
         return None
     return advice if advice["news"] == team_news(con, advice) else None
 
