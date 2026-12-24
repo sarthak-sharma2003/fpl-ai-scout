@@ -582,3 +582,15 @@ def test_dropping_dominated_players_never_costs_a_point(monkeypatch):
                 m.setattr(optimizer, "_drop_dominated", lambda i: i.projections)
                 full = optimize(inp)
             assert fast.objective_value == pytest.approx(full.objective_value, abs=1e-6)
+
+
+def test_between_equal_teams_the_one_with_more_money_left_wins(draft_universe):
+    """Upgrading the starting keeper, selling either old one scores the same."""
+    free = OptimizerInput(projections=draft_universe, current_squad=set(), purchase_prices={},
+                          bank=1000, free_transfers=1)
+    squad = optimize(free).squad - {1, 2, 3} | {1, 3}  # keepers at 4.0 and 4.5
+    price = dict(zip(draft_universe["code"], draft_universe["price"], strict=True))
+    for order in (1, -1):  # whichever row comes first
+        r = optimize(replace(free, projections=draft_universe.iloc[::order], current_squad=squad,
+                             purchase_prices={c: price[c] for c in squad}, bank=50, max_hits=0))
+        assert squad - r.squad == {3} and r.squad - squad == {2}

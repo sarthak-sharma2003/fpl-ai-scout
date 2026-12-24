@@ -5,7 +5,8 @@ name: Backtest sweep
 # (results/<run_id>.md + raw JSON). See scripts/backtest_grid.py and
 # backtest_report.py. A change ships only on a SHIP verdict over the four
 # default seasons. The prepared forecasts are kept as artifacts for two weeks:
-# download them to replay decision-only changes without training again.
+# pass that run's id as `prep_run`, with the same `preps`, to replay a
+# decision-only change without training again.
 on:
   workflow_dispatch:
     inputs:
@@ -18,6 +19,9 @@ on:
       grid:
         description: JSON list of simulate_season overrides (cheap)
         default: '[{}]'
+      prep_run:
+        description: reuse the prepared forecasts of this run id
+        default: ""
       squads:
         description: starting squads per season
         default: "5"
@@ -27,6 +31,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   replay:
@@ -53,6 +58,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: fplscout refresh > /dev/null
+      - uses: actions/download-artifact@v4
+        if: inputs.prep_run != ''
+        with:
+          name: prep-${{ matrix.season }}
+          path: out
+          run-id: ${{ inputs.prep_run }}
+          github-token: ${{ github.token }}
       - name: Replay
         env:
           PREP: ${{ inputs.preps }}

@@ -2,15 +2,19 @@
 
     python scripts/backtest_report.py DIR
 
-Every number is paired: same season, same starting squad, same machine, setup
-minus the live app, in points a week. A setup ships only if it gains at least
-SHIP_GAIN a week over the four judged seasons and is ahead in at least three.
+Every number is paired: same season, starting squad, model seed and machine,
+setup minus the live app, in points a week. A setup ships only if it gains at
+least SHIP_GAIN a week over the four judged seasons and is ahead in at least three.
+
+A new seed changes nothing real, so how far the live app moves between seeds is
+the noise a gain has to beat.
 """
 
 from __future__ import annotations
 
 import json
 import sys
+from itertools import combinations
 from pathlib import Path
 from statistics import mean
 
@@ -19,26 +23,27 @@ SHIP_GAIN = 1.0
 
 
 def _name(r: dict) -> str:
-    merged = {**r["prep"], **r["cfg"]}
+    merged = {k: v for k, v in {**r["prep"], **r["cfg"]}.items() if k != "SEED"}
     return ", ".join(f"{k}={v}" for k, v in merged.items()) or "live app"
 
 
 def report(runs: list[dict]) -> str:
     seasons = sorted(r["season"] for r in runs)
-    weekly: dict[str, dict[str, dict[int, float]]] = {}  # setup -> season -> squad -> points/week
+    # setup -> season -> (squad, seed) -> points a week
+    weekly: dict[str, dict[str, dict[tuple[int, int], float]]] = {}
     rows: dict[str, list[dict]] = {}
     average = {}
     for run in runs:
         for r in run["results"]:
             weeks = len(r["gw_scores"])
             average[run["season"]] = mean(run["average"][:weeks])
-            weekly.setdefault(_name(r), {}).setdefault(run["season"], {})[r["squad"]] = (
-                sum(r["gw_scores"]) / weeks)
+            weekly.setdefault(_name(r), {}).setdefault(run["season"], {})[
+                r["squad"], r["prep"].get("SEED", 0)] = sum(r["gw_scores"]) / weeks
             rows.setdefault(_name(r), []).append(r)
     live = next(iter(weekly))
 
-    out = [f"Points a week against `{live}`, same season and starting squad.", "",
-           "| setup | " + " | ".join(seasons) + " | judged gain | squads ahead | verdict |",
+    out = [f"Points a week against `{live}`, same season, squad and seed.", "",
+           "| setup | " + " | ".join(seasons) + " | judged gain | pairs ahead | verdict |",
            "|---|" + "---|" * (len(seasons) + 3)]
     for name, by_season in weekly.items():
         if name == live:
@@ -58,13 +63,22 @@ def report(runs: list[dict]) -> str:
         out.append(f"| {name} | " + " | ".join(cells)
                    + f" | {mean(judged) if judged else 0:+.2f} | {ahead}/{total} | {verdict} |")
 
+    seeds = sorted({seed for by in weekly[live].values() for _, seed in by})
+    gaps = [mean(mean(v - by[q, b] for (q, seed), v in by.items() if seed == a)
+                 for by in weekly[live].values()) for a, b in combinations(seeds, 2)]
+    if gaps:
+        out += ["", f"`{live}` against itself with another seed: "
+                + ", ".join(f"{abs(g):.2f}" for g in gaps)
+                + f" a week apart. These runs average {len(seeds)} seeds."]
+
     out += ["", "Points a week over the average manager of that season.", "",
             "| setup | " + " | ".join(seasons) + " | spread between squads | hits | moves |",
             "|---|" + "---|" * (len(seasons) + 3)]
     for name, by_season in weekly.items():
         cells = [f"{mean(by_season[s].values()) - average[s]:+.1f}" if s in by_season else ""
                  for s in seasons]
-        spread = mean(max(q.values()) - min(q.values()) for q in by_season.values())
+        spread = mean(max(v) - min(v) for by in by_season.values() for seed in seeds
+                      if (v := [x for (_, s), x in by.items() if s == seed]))
         n = len(rows[name])
         out.append(f"| {name} | " + " | ".join(cells) + f" | {spread:.1f} | "
                    f"{sum(r['hits'] for r in rows[name]) / n:.1f} | "

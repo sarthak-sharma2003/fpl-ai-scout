@@ -32,7 +32,12 @@ XI_BOUNDS = {"GKP": (1, 1), "DEF": (3, 5), "MID": (2, 5), "FWD": (1, 3)}
 XI_SIZE = 11
 SQUAD_SIZE = 15
 BENCH_WEIGHTS = (0.25, 0.15, 0.05)  # 3 outfield bench slots, per plan §7
-BENCH_GK_WEIGHT = 0.0
+# Tie-breakers. At zero, "sell Ederson" and "sell the £4.0m backup" scored the
+# same and the solver version chose. Between equal teams, keep more money (per
+# £0.1m), then the backup keeper likelier to play. Too small to change a real
+# decision: £10m left over is worth 0.1 points.
+MONEY_WEIGHT = 0.001
+BENCH_GK_WEIGHT = 0.0001
 DEFAULT_HIT_COST = 4
 DEFAULT_MAX_PER_CLUB = 3
 # q90 blend weight for the captain score (issue #4): cap_ev = (1-w)*mean + w*q90,
@@ -163,6 +168,14 @@ def optimize(inp: OptimizerInput) -> OptimizationResult:
 
     bench_gk = {c: squad[c] - xi[c] - bench1[c] - bench2[c] - bench3[c] for c in codes}
 
+    was_owned = {c: 1 if c in inp.current_squad else 0 for c in codes}
+    sale_value = pulp.lpSum(
+        _selling_price(price[c], inp.purchase_prices.get(c, price[c])) * sell[c]
+        for c in codes
+        if was_owned[c] == 1
+    )
+    buy_cost = pulp.lpSum(price[c] * buy[c] for c in codes if was_owned[c] == 0)
+
     # vice term: small weight so the vice is the NEXT-best captain candidate
     # rather than solver-arbitrary (it had no objective term at all before —
     # and autosub promotes the vice when the captain blanks, so arbitrary was
@@ -183,6 +196,7 @@ def optimize(inp: OptimizerInput) -> OptimizationResult:
             for c in codes
         )
         + pulp.lpSum(bench_gk_weight * ev[c] * bench_gk[c] for c in codes)
+        + MONEY_WEIGHT * (sale_value - buy_cost)
         - inp.hit_cost * hits
         - (
             0.0
@@ -240,7 +254,6 @@ def optimize(inp: OptimizerInput) -> OptimizationResult:
         )
 
     # transfer flow: squad[c] - was_owned[c] == buy[c] - sell[c]
-    was_owned = {c: 1 if c in inp.current_squad else 0 for c in codes}
     for c in codes:
         prob += squad[c] - was_owned[c] == buy[c] - sell[c]
         if was_owned[c] == 0:
@@ -260,15 +273,9 @@ def optimize(inp: OptimizerInput) -> OptimizationResult:
     # tied up in retained players (retained players' current price counts as
     # already "spent", so budget constraint is: new spend on bought players <=
     # bank + selling proceeds of departed players).
-    sale_value = pulp.lpSum(
-        _selling_price(price[c], inp.purchase_prices.get(c, price[c])) * sell[c]
-        for c in codes
-        if was_owned[c] == 1
-    )
-    buy_cost = pulp.lpSum(price[c] * buy[c] for c in codes if was_owned[c] == 0)
     prob += buy_cost <= inp.bank + sale_value
 
-    solver = pulp.HiGHS(msg=False, timeLimit=inp.time_limit_seconds)
+    solver = pulp.HiGHS(msg=False, timeLimit=inp.time_limit_seconds, gapRel=0)
     prob.solve(solver)
     status = pulp.LpStatus[prob.status]
 
