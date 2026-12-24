@@ -18,13 +18,15 @@ chips. It needed +0.3 points a week.
 | 2026-27, GW2 to 16 | 15 | 10 | 0.00 | 0.00 |
 | Both | 49 | 38 | +0.06 | 0.08 |
 
-- The newer file changed the eleven in 4% of team-weeks, and never the captain or the transfers.
+- The newer file changed the eleven in 28 of 735 team-weeks, all in 2025-26, the transfers in 3 and the captain in none.
 - The file itself hardly improves. 84.6% of its predicted starters started when read 12 hours out and 85.2% at the
   deadline in 2025-26, 85.7% and 85.8% in 2026-27.
 - FPL's injury flags: from our last run to 3 to 6 hours before the deadline, the average team has 0.02 to 0.05 players
   whose flag gets worse. The final hours are not measured.
-- Approximated: points were scaled by expected minutes instead of rerun through the points model.
-- Same approximation, not acted on: the whole line-up file is worth +0.14 a week (error 0.14).
+- Approximated: points were scaled by expected minutes instead of rerun through the points model. The minutes model was
+  trained once per season, not every week as in the live app. The cup test below uses the same one.
+- Same approximation, not acted on: the whole line-up file is worth +0.14 a week (error 0.14), and -0.21 this season
+  (error 0.25).
 
 ## Ownership
 
@@ -45,7 +47,16 @@ The effect is real and too small to re-rank players. Squared error falls by abou
 position gives two of five.
 
 Looked at after the fail, so not evidence: the best 15 by position scored 0.10 to 0.17 more a pick in the four past
-seasons, and 0.01 this season. It will be scored again on GW17 to 38.
+seasons, and 0.01 this season.
+
+Forward check, fixed now, on GW17 to 38 of 2026-27:
+
+- Score = 0.765 x forecast + 0.338 x log10(share of managers who own him, at least 0.001). Weights from all five seasons.
+- Players averaging 45 minutes or more over their club's last five gameweeks, without a 0% chance of playing.
+- Each week take the best 2 goalkeepers, 5 defenders, 5 midfielders and 3 forwards by the score, and the same by the
+  forecast alone. Compare real points a pick.
+- Passes at +0.10 a pick or more and at least twice its error over weeks. A pass earns a test as a model input, not a
+  place on the site.
 
 ## Minutes in cups and Europe
 
@@ -59,7 +70,7 @@ predicted line-up applied. They had to cut the log loss in both directions.
 | 2026-27 | 2025-26 | 0.2326 | 0.2332 | -0.0012 | 0.0009 |
 
 The app already gets these players right. It gives likely starters an 85 to 88% chance, and 84 to 88% of them play 60
-minutes, whatever they played midweek.
+minutes, whatever they played midweek. Whether they score fewer points when they do play was not tested.
 
 ## Still to test
 
