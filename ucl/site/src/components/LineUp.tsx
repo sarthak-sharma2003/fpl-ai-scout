@@ -1,10 +1,15 @@
 import { useState, type CSSProperties } from "react";
 import { formatDay, surname } from "../lib/format";
-import type { SquadPick } from "../types";
+import type { Position, SquadPick } from "../types";
 import { PlayerDialog } from "./History";
 import { Cut } from "./ui";
 
-const ORDER = ["GK", "DEF", "MID", "FWD"];
+const LINES: [Position, string][] = [
+  ["GK", "Keeper"],
+  ["DEF", "Defenders"],
+  ["MID", "Midfielders"],
+  ["FWD", "Forwards"],
+];
 
 function Mate({ p, opponent, onOpen }: { p: SquadPick; opponent?: string; onOpen: () => void }) {
   const name = surname(p.name);
@@ -33,8 +38,8 @@ function Mate({ p, opponent, onOpen }: { p: SquadPick; opponent?: string; onOpen
   );
 }
 
-/** The team photo: keeper first, forwards last, with the bench under it in
- * substitution order. */
+/** The team in formation: one row per position from the keeper down, with the
+ * bench under it in substitution order. */
 export function LineUp({
   picks,
   opponents,
@@ -45,19 +50,30 @@ export function LineUp({
   clubs: Map<number, string>;
 }) {
   const [open, setOpen] = useState<SquadPick | null>(null);
-  const mates = (list: SquadPick[]) =>
-    list.map((p) => (
-      <Mate key={p.id} p={p} opponent={opponents.get(p.teamId)} onOpen={() => setOpen(p)} />
-    ));
-  const team = picks
-    .filter((p) => p.starting)
-    .sort((a, b) => ORDER.indexOf(a.pos) - ORDER.indexOf(b.pos));
+  const lines = LINES.map(([pos, label]) => ({
+    label,
+    players: picks.filter((p) => p.starting && p.pos === pos),
+  }));
   const bench = picks.filter((p) => !p.starting).sort((a, b) => b.points - a.points);
+  // a phone fits the longest row, and every card takes that width
+  const per = Math.max(4, bench.length, ...lines.map((l) => l.players.length));
+  const row = (label: string, players: SquadPick[]) => (
+    <ul
+      key={label}
+      aria-label={label}
+      className={players.length === per ? "line-up line-up--full" : "line-up"}
+      style={{ "--per": per } as CSSProperties}
+    >
+      {players.map((p) => (
+        <Mate key={p.id} p={p} opponent={opponents.get(p.teamId)} onOpen={() => setOpen(p)} />
+      ))}
+    </ul>
+  );
   return (
     <>
-      <ul className="line-up">{mates(team)}</ul>
+      {lines.map((l) => l.players.length > 0 && row(l.label, l.players))}
       <p className="team__bench">Bench, first in on the left</p>
-      <ul className="line-up">{mates(bench)}</ul>
+      {row("Bench", bench)}
       <p className="team__key">
         Tap a player for recent matches.
         {picks.some((p) => !p.minutesTrusted) && " * The minutes are a guess."}

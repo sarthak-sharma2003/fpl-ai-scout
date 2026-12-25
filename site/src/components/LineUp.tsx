@@ -1,8 +1,15 @@
 import { useState, type CSSProperties } from 'react';
-import type { PlayerCard } from '../types';
+import type { PlayerCard, Position } from '../types';
 import { Cut } from './Cut';
 import { PlayerDialog } from './RecentForm';
 import { FlagMark, PkMark } from './ui';
+
+const LINES: [Position, string][] = [
+  ['GKP', 'Keeper'],
+  ['DEF', 'Defenders'],
+  ['MID', 'Midfielders'],
+  ['FWD', 'Forwards'],
+];
 
 type Opponent = (team: string | null) => string;
 
@@ -43,8 +50,8 @@ function Mate({
   );
 }
 
-/** The team photo: keeper first, forwards last, with the bench under it in
- * substitution order. */
+/** The team in formation: one row per position from the keeper down, with the
+ * bench under it in substitution order. */
 export default function LineUp({
   team,
   bench,
@@ -59,23 +66,37 @@ export default function LineUp({
   opponent: Opponent;
 }) {
   const [open, setOpen] = useState<PlayerCard | null>(null);
-  const mates = (players: PlayerCard[]) =>
-    players.map((p) => (
-      <Mate
-        key={p.code}
-        player={p}
-        role={p.code === captain ? 'captain' : p.code === vice ? 'vice' : undefined}
-        opponent={opponent}
-        onOpen={() => setOpen(p)}
-      />
-    ));
+  const lines = LINES.map(([position, label]) => ({
+    label,
+    players: team.filter((p) => p.position === position),
+  }));
+  // a phone fits the longest row, and every card takes that width
+  const per = Math.max(4, bench.length, ...lines.map((l) => l.players.length));
+  const row = (label: string, players: PlayerCard[]) => (
+    <ul
+      key={label}
+      aria-label={label}
+      className={players.length === per ? 'line-up line-up--full' : 'line-up'}
+      style={{ '--per': per } as CSSProperties}
+    >
+      {players.map((p) => (
+        <Mate
+          key={p.code}
+          player={p}
+          role={p.code === captain ? 'captain' : p.code === vice ? 'vice' : undefined}
+          opponent={opponent}
+          onOpen={() => setOpen(p)}
+        />
+      ))}
+    </ul>
+  );
   return (
     <>
-      <ul className="line-up">{mates(team)}</ul>
+      {lines.map((l) => l.players.length > 0 && row(l.label, l.players))}
       {bench.length > 0 && (
         <>
           <p className="team__bench">Bench, first in on the left</p>
-          <ul className="line-up">{mates(bench)}</ul>
+          {row('Bench', bench)}
         </>
       )}
       <p className="team__key">
