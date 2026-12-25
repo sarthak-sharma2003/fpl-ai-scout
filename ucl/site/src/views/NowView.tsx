@@ -110,8 +110,6 @@ export function NowView({ data }: { data: AllData }) {
   const chip = s?.moves?.chip;
   const buys = s?.moves?.buys ?? [];
   const sells = s?.moves?.sells ?? [];
-  // the headline and the photo are about the same player
-  const star = !chip && squad.deadline && buys.length === 1 ? buys[0] : captain;
 
   return (
     <>
@@ -127,7 +125,7 @@ export function NowView({ data }: { data: AllData }) {
                 : ["Do nothing ", "yet"]
           }
         />
-        {star && <Cut key={star.id} id={star.id} />}
+        {captain && <Cut key={captain.id} id={captain.id} />}
         <div className="hero__why">
           {s && <Why squad={squad} unlimited={plan.actions[0]?.unlimited ?? false} />}
         </div>

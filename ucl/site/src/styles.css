@@ -1,11 +1,5 @@
-/* The look is the FPL site's (site/src/backpage.css), printed on blue. */
-@import "../../../site/src/backpage.css";
-
-:root {
-  --paper: #a9c8f5;
-  --ink: #07112e;
-  --alarm: #8f0020;
-}
+/* The look is the FPL site's. */
+@import "../../../site/src/night.css";
 
 /* ——— Tips, plan and clubs: only this site has them ——— */
 
@@ -32,31 +26,37 @@
 .plan__item--now {
   margin: 0 calc(var(--edge) * -1);
   padding-inline: var(--edge);
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--pop);
 }
 .plan__md b {
   display: block;
-  font: 900 84px/0.8 var(--head);
+  font: 900 56px/0.9 var(--head);
 }
 .plan__md span {
   display: block;
+  color: var(--soft);
   margin-top: 8px;
 }
 .plan__do {
   max-width: 74ch;
+  color: var(--soft);
 }
 .plan__what {
   margin-bottom: 4px;
-  font: 900 50px/0.9 var(--head);
-  text-transform: uppercase;
+  color: var(--ink);
+  font: 900 38px/1 var(--head);
+}
+.plan__item--now .plan__what {
+  color: var(--gold);
 }
 .plan__points {
+  color: var(--soft);
   text-align: right;
 }
 .plan__points b {
   display: block;
-  font: 900 50px/0.9 var(--head);
+  color: var(--ink);
+  font: 900 38px/1 var(--head);
 }
 .plan__item--guess :is(.plan__md b, .plan__what, .plan__points b) {
   font-size: 34px;
@@ -85,7 +85,7 @@
     grid-column: 1 / -1;
   }
   .plan__md b {
-    font-size: 58px;
+    font-size: 44px;
   }
   .plan__md span {
     margin: 0;

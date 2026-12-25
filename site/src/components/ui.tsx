@@ -44,8 +44,8 @@ export function FlagMark({ flag }: { flag: AvailabilityFlag }) {
     <span title={flag.news ?? `Status: ${flag.status}`} className="mark warn">
       <svg viewBox="0 0 24 24" role="img" aria-label="Injury or suspension news">
         <path fill="currentColor" d="M12 3.2 22.8 21H1.2L12 3.2Z" />
-        <path d="M12 9.6v5" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
-        <circle cx="12" cy="17.6" r="1.15" fill="#fff" />
+        <path d="M12 9.6v5" stroke="#0f1419" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="12" cy="17.6" r="1.15" fill="#0f1419" />
       </svg>
       {flag.chance != null && `${flag.chance}%`}
     </span>

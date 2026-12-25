@@ -113,8 +113,6 @@ function Front({ d, t }: { d: DashboardData; t: Transfers | null }) {
   const chip = t?.chip_advice?.chip;
   const freeHit = chip === 'freehit';
   const moves = freeHit || !t ? [] : t.moves;
-  // the headline and the photo are about the same player
-  const star = !chip && moves.length === 1 ? moves[0].in : captain;
   const opponent = useOpponents(d.gw);
 
   return (
@@ -125,7 +123,7 @@ function Front({ d, t }: { d: DashboardData; t: Transfers | null }) {
             t || over ? headline({ over, chip, ins: moves.map((m) => m.in.name) }) : ['Gameweek ', `${d.gw}`]
           }
         />
-        {star && !over && <Cut key={star.code} player={star} />}
+        {captain && !over && <Cut key={captain.code} player={captain} />}
         <div className="hero__why">
           {over ? <p>There is nothing left to decide.</p> : t && <Why d={d} t={t} captain={captain} />}
         </div>

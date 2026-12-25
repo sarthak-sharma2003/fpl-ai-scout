@@ -76,7 +76,7 @@ export default function LineUp({
     <ul
       key={label}
       aria-label={label}
-      className={players.length === per ? 'line-up line-up--full' : 'line-up'}
+      className="line-up"
       style={{ '--per': per } as CSSProperties}
     >
       {players.map((p) => (
