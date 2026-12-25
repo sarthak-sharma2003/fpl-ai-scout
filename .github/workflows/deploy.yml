@@ -196,6 +196,14 @@ jobs:
       - name: Copy UCL site into the FPL build
         run: cp -r ucl/site/dist site/dist/ucl
 
+      # Browsers keep the page for 10 minutes, and it asks for the files it was
+      # built with. Once those are gone it shows with no styling at all, or not
+      # at all (seen 2026-12-25). So the version now live leaves its files here.
+      # ponytail: one version back, so two code pushes in 10 minutes can miss.
+      - name: Keep the last version's files
+        continue-on-error: true
+        run: bash scripts/keep_last_assets.sh site/dist
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
