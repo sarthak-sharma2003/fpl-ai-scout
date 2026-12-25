@@ -1,0 +1,1199 @@
+/* ——— The back page of a sports paper ———
+   Shared by both sites: the FPL site prints on pink, the Champions League site
+   on blue (ucl/site/src/styles.css sets its own --paper and --ink). Two inks,
+   white for whatever matters most, and no boxes, borders or shadows. */
+
+:root {
+  --paper: #f7b3c2;
+  --ink: #17090d;
+  --pop: #fff;
+  --alarm: #95001a;
+  --soft: color-mix(in srgb, var(--ink) 78%, var(--paper));
+  --tint: color-mix(in srgb, var(--ink) 9%, var(--paper));
+  --head: "Sofia Sans Extra Condensed", "Arial Narrow", Impact, sans-serif;
+  --edge: 36px;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 17px/1.4 "Sofia Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+:where(h1, h2, h3, p, ul, ol, dl, dd, figure) {
+  margin: 0;
+  padding: 0;
+}
+:where(ul, ol) {
+  list-style: none;
+}
+:where(b, strong) {
+  font-weight: 700;
+}
+:where(a) {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+:where(button, input, select) {
+  font: inherit;
+  color: inherit;
+}
+:where(button) {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+.head,
+h1,
+h2,
+h3 {
+  font-family: var(--head);
+  font-weight: 900;
+}
+
+/* ——— Frame ——— */
+
+.shell {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+.shell > main {
+  flex: 1;
+}
+/* above the page name, whose tall letters reach up over the links */
+.top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 26px;
+  padding: 16px var(--edge) 0;
+  font-weight: 700;
+}
+.top a {
+  padding: 2px 0 3px;
+  text-decoration: none;
+}
+.top a:hover {
+  text-decoration: underline;
+}
+.top__name {
+  margin-right: auto;
+  font: 900 32px/1 var(--head);
+}
+.top nav {
+  display: flex;
+  gap: 26px;
+}
+.top nav a[aria-current] {
+  margin: 0 -10px;
+  padding-inline: 10px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.tabs {
+  display: none;
+}
+.stale {
+  margin-top: 12px;
+  padding: 10px var(--edge);
+  background: var(--alarm);
+  color: #fff;
+  font-weight: 700;
+}
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  padding: 22px var(--edge) 26px;
+  font-size: 15px;
+}
+.loading {
+  padding: 80px var(--edge);
+  font: 900 60px/0.9 var(--head);
+}
+.failed {
+  margin: 40px var(--edge);
+  padding: 16px 20px;
+  background: var(--alarm);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ——— The headline, with the player it is about cut out in front ——— */
+
+.hero {
+  position: relative;
+  container-type: size;
+  height: clamp(560px, 100svh - 58px, 62vw);
+  overflow: hidden;
+  padding: 0 var(--edge);
+}
+/* nobody to show: no photo to make room for */
+@media (min-width: 861px) {
+  .hero:not(:has(.cut)) {
+    height: 36vw;
+  }
+}
+
+.shout {
+  display: inline-block;
+  max-width: none;
+  font-size: min(var(--fit, 200) * 1px, var(--shout-max, 58cqh));
+  line-height: 0.75;
+  letter-spacing: -0.012em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.hero .shout {
+  margin: 30px 0 0 -4px;
+}
+.shout span {
+  white-space: pre;
+}
+.hero .cut {
+  --u: 22.5cqh;
+  position: absolute;
+  bottom: 0;
+  left: 51%;
+  --rim: 4px;
+}
+/* the league's photos stop at the chest, so they are printed bigger */
+.hero .cut--bust {
+  --u: 30cqh;
+}
+.hero__why,
+.hero__who {
+  position: absolute;
+  bottom: 38px;
+}
+.hero__why {
+  left: var(--edge);
+  width: min(26%, 340px);
+  font-size: 21px;
+  line-height: 1.28;
+}
+.hero__why p + p {
+  margin-top: 10px;
+}
+.hero__why .small {
+  font-size: 17px;
+}
+.hero__who {
+  right: var(--edge);
+  width: min(23%, 300px);
+}
+.hero__who h2 {
+  font-size: 56px;
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+.hero__who p {
+  margin-top: 10px;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+/* a cut-out: the whole photo, sized by --u, about one head */
+.cut {
+  --rim: 2px;
+  display: block;
+  width: calc(var(--u) * 4);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  filter: drop-shadow(var(--rim) 0 0 var(--pop)) drop-shadow(calc(var(--rim) * -1) 0 0 var(--pop))
+    drop-shadow(0 calc(var(--rim) * -1) 0 var(--pop));
+}
+.cut--bust {
+  width: calc(var(--u) * 2.33);
+}
+.cut--none {
+  width: calc(var(--u) * 2.33);
+  fill: color-mix(in srgb, var(--ink) 55%, var(--paper));
+}
+
+/* ——— Transfers ——— */
+
+.swaps {
+  padding: 30px var(--edge) 34px;
+  background: var(--pop);
+}
+.swaps ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 22px 28px;
+}
+.swaps b {
+  display: block;
+  overflow: hidden;
+  font: 900 46px/0.95 var(--head);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.swaps h2,
+.team h2,
+.part h2,
+.page > h2 {
+  margin-bottom: 18px;
+  font-size: 64px;
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+
+/* ——— The team photo ——— */
+
+/* The widest pose reaches 1.75 heads from its middle, and a head is half a card.
+ * That is 0.36 of a card past the end of a row, so the row stops that far short
+ * of the screen and no raised hand is ever cut. */
+.team {
+  --line: min(1240px, 88vw);
+  padding: 44px var(--edge) 40px;
+  overflow-x: clip;
+  background: var(--ink);
+  color: var(--paper);
+}
+.team > header {
+  display: flex;
+  align-items: end;
+  gap: 12px 30px;
+  max-width: var(--line);
+  margin: 0 auto;
+}
+.team h2 {
+  margin: 0;
+  font-size: 76px;
+}
+.team > header p {
+  max-width: 46ch;
+}
+.line-up {
+  display: flex;
+  max-width: var(--line);
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0 auto;
+}
+.team__bench {
+  margin: 26px 0 -6px;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+.team__key {
+  max-width: var(--line);
+  margin: 18px auto 0;
+  font-size: 15px;
+}
+.mate {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-width: 0;
+  flex: 0 0 16.66%; /* every card the same width, so every head the same size */
+  flex-direction: column;
+  container-type: inline-size;
+}
+.mate--captain {
+  z-index: 2;
+}
+.mate button {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  text-align: center;
+}
+.mate button:focus-visible {
+  outline-color: var(--pop);
+  outline-offset: -3px;
+}
+.mate__photo {
+  position: relative;
+  height: 122cqw;
+  clip-path: inset(-40cqw -60cqw 0);
+}
+.mate .cut {
+  --u: 49cqw;
+  pointer-events: none; /* an arm over the next card must not take its tap */
+  position: absolute;
+  top: calc(var(--u) * -0.06);
+  left: 50%;
+  transition: translate 0.15s;
+}
+.mate .cut--bust,
+.mate .cut--none {
+  top: 14cqw;
+}
+.mate button:hover .cut {
+  translate: 0 -4%;
+}
+.mate__label {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 11px 4px 13px;
+  background: var(--paper);
+  box-shadow: 1px 0 0 var(--paper); /* no seam where a label ends on half a pixel */
+  color: var(--ink);
+}
+.mate--captain .mate__label {
+  background: var(--pop);
+  box-shadow: none;
+}
+.mate__name {
+  display: block;
+  overflow: hidden;
+  /* --n is the length of the name: long ones are set smaller, never cut */
+  font: 900 min(30px, 23cqw, 226cqw / var(--n)) / 1 var(--head);
+  white-space: nowrap;
+}
+.mate__match {
+  display: block;
+  overflow: hidden;
+  font-size: min(15px, 12.5cqw);
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mate__points {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 5px;
+  font: 900 min(46px, 33cqw) / 0.9 var(--head);
+}
+
+/* ——— Pages other than the first ——— */
+
+.page {
+  padding: 26px var(--edge) 48px;
+}
+.page > .shout {
+  --shout-max: 220px;
+  margin: 0 0 24px -3px;
+}
+.lead {
+  max-width: 54ch;
+  margin-bottom: 26px;
+  font-size: 22px;
+  line-height: 1.3;
+}
+.part {
+  margin-top: 48px;
+}
+.note {
+  max-width: 70ch;
+  font-size: 16px;
+}
+.block {
+  padding: 18px 22px 20px;
+  background: var(--pop);
+}
+
+/* words for buttons: the chosen one is printed in reverse */
+.pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 6px;
+  margin-bottom: 14px;
+  font-weight: 700;
+}
+.pick button {
+  padding: 3px 9px 4px;
+}
+.pick button:first-child {
+  margin-left: -9px;
+}
+.pick button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pick button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+}
+.pick button[aria-pressed="true"]:first-child {
+  margin-left: 0;
+}
+.pick span {
+  margin-right: 3px;
+  font-weight: 500;
+}
+.field {
+  height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 0;
+  background: var(--pop);
+  font-size: 17px;
+  font-weight: 500;
+}
+/* Safari draws its own glossy grey box unless told not to, arrow included. */
+select.field {
+  appearance: none;
+  padding-right: 34px;
+  background: var(--pop)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E")
+    no-repeat right 12px center;
+}
+.field::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+.button {
+  min-height: 44px;
+  padding: 8px 20px 9px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  text-align: center;
+}
+.button:hover:not(:disabled) {
+  background: var(--pop);
+  color: var(--ink);
+}
+.button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* a list where the size of the name is the number beside it: --k is the row's
+   number over the best one, --n the length of the name */
+.names {
+  container-type: inline-size;
+}
+.name {
+  --size: min(130px * var(--k) * var(--k), 130cqw / var(--n));
+  display: flex;
+  width: 100%;
+  align-items: flex-end;
+  gap: 8px 20px;
+  padding: 6px 0;
+}
+.name:hover .name__is {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.08em;
+}
+.name__is,
+.name__num {
+  font: 900 max(30px, var(--size)) / 0.8 var(--head);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.name__of {
+  font-size: 16px;
+  line-height: 1.25;
+}
+.name__num {
+  margin-left: auto;
+}
+.trio {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: 620px;
+  height: 300px;
+  overflow: hidden;
+}
+.trio .cut {
+  --u: 84px;
+  --rim: 3px;
+  position: absolute;
+  top: 34px;
+}
+.trio .cut:nth-child(1) {
+  left: 24%;
+}
+.trio .cut:nth-child(2) {
+  left: 76%;
+}
+.trio .cut:nth-child(3) {
+  --u: 104px;
+  top: 16px;
+  left: 49%;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px 24px;
+}
+.facts dt {
+  font-size: 15px;
+}
+.facts dd {
+  font: 900 32px/1 var(--head);
+}
+
+/* ——— Tables ——— */
+
+.scroll {
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.table :is(th, td) {
+  padding: 7px 8px;
+  text-align: right;
+}
+.table thead th {
+  font-size: 15px;
+  font-weight: 500;
+}
+.table tbody th {
+  font: 900 24px/1 var(--head);
+}
+.table :is(th, td):first-child {
+  text-align: left;
+}
+.table--plain tbody tr:nth-child(odd) {
+  background: var(--tint);
+}
+
+/* light to dark, white to ink: 1 is best, 5 is worst */
+.heat td {
+  padding: 2px;
+}
+.shade {
+  display: grid;
+  min-height: 44px;
+  place-items: center;
+  padding: 2px 6px;
+  font: 800 21px/1 var(--head);
+}
+.shade small {
+  font: 500 13px/1 "Sofia Sans", sans-serif;
+}
+.shade--1 {
+  background: var(--pop);
+}
+.shade--2 {
+  background: color-mix(in srgb, var(--pop) 55%, var(--paper));
+}
+.shade--3 {
+  background: color-mix(in srgb, var(--ink) 14%, var(--paper));
+}
+.shade--4 {
+  background: color-mix(in srgb, var(--ink) 62%, var(--paper));
+  color: #fff;
+}
+.shade--5 {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ——— A player's matches ——— */
+
+.dialog {
+  width: min(100vw - 24px, 540px);
+  max-height: 90dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  overflow: hidden auto;
+  background: var(--pop);
+  color: var(--ink);
+}
+.dialog::backdrop {
+  background: color-mix(in srgb, var(--ink) 72%, transparent);
+}
+.dialog > header {
+  position: relative;
+  height: 168px;
+  overflow: hidden;
+  padding: 18px 20px;
+  background: var(--paper);
+}
+.dialog > header h2 {
+  position: relative;
+  z-index: 1;
+  width: 62%;
+  font-size: min((100vw - 64px) * 1.2 / var(--n), 600px / var(--n), 58px);
+  line-height: 0.84;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+.dialog h2 + p {
+  position: relative;
+  z-index: 1;
+  margin-top: 8px;
+}
+.dialog .cut {
+  --u: clamp(58px, 15vw, 74px);
+  position: absolute;
+  top: 12px;
+  left: calc(100% - var(--u) * 1.78);
+}
+.dialog__body {
+  padding: 16px 20px 20px;
+}
+.dialog__body > * + * {
+  margin-top: 12px;
+}
+.dialog .table {
+  font-size: 15px;
+}
+.dialog .table :is(th, td),
+.matches .table :is(th, td) {
+  padding: 5px 4px;
+  white-space: nowrap;
+}
+.dialog__close {
+  position: sticky;
+  z-index: 2;
+  bottom: 0;
+  width: 100%;
+  min-height: 48px;
+}
+.dialog .table--plain tbody tr:nth-child(odd) {
+  background: color-mix(in srgb, var(--paper) 38%, var(--pop));
+}
+.matches {
+  max-width: 560px;
+}
+.good {
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+}
+.dialog .good,
+.matches .good {
+  text-align: center;
+}
+.warn {
+  color: var(--alarm);
+  font-weight: 700;
+}
+
+/* ——— Phone ——— */
+
+@media (max-width: 860px) {
+  :root {
+    --edge: 16px;
+  }
+  .shell {
+    padding-bottom: calc(50px + env(safe-area-inset-bottom));
+  }
+  .top {
+    padding-top: 12px;
+    font-size: 15px;
+  }
+  .top__name {
+    font-size: 27px;
+  }
+  .top nav {
+    display: none;
+  }
+  .tabs {
+    position: fixed;
+    z-index: 5;
+    inset: auto 0 0;
+    display: grid;
+    grid-auto-columns: auto;
+    grid-auto-flow: column;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+  }
+  .tabs a {
+    padding: 18px 0;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .tabs a[aria-current] {
+    background: var(--pop);
+    color: var(--ink);
+  }
+
+  /* the headline breaks in two and the player stands on the second line */
+  .hero {
+    container-type: normal;
+    height: auto;
+    padding-bottom: 26px;
+  }
+  .hero .shout {
+    --shout-max: 190px;
+    margin: 20px 0 0 -2px;
+  }
+  .hero .shout span {
+    display: block;
+    margin-bottom: 0.06em;
+  }
+  .hero .cut {
+    --u: 84px;
+    --rim: 3px;
+    position: static;
+    margin: calc(min(var(--fit, 190) * 1px, 190px) * -0.46) 0 -96px 50%;
+  }
+  .hero .cut--bust {
+    --u: 108px;
+    margin-bottom: 0;
+  }
+  .hero__why,
+  .hero__who {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    width: auto;
+    margin: 0 calc(var(--edge) * -1);
+    padding: 16px var(--edge) 0;
+    background: var(--paper);
+  }
+  .hero__why {
+    font-size: 20px;
+  }
+  .hero__who h2 {
+    font-size: 44px;
+  }
+  .hero__who p {
+    margin-top: 6px;
+    font-size: 17px;
+  }
+
+  .swaps {
+    padding-block: 22px 26px;
+  }
+  .swaps ul {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .swaps b {
+    font-size: 30px;
+  }
+  .swaps h2,
+  .part h2,
+  .page > h2 {
+    margin-bottom: 14px;
+    font-size: 46px;
+  }
+  .team {
+    --line: none;
+    padding: 28px 0 30px;
+  }
+  .team > header {
+    display: block;
+    padding: 0 var(--edge);
+  }
+  .team h2 {
+    margin-bottom: 10px;
+    font-size: 54px;
+  }
+  .team__key {
+    padding: 0 var(--edge);
+  }
+  .line-up {
+    margin: 0 var(--edge);
+  }
+  .mate {
+    flex-basis: 25%;
+  }
+  .mate .cut {
+    --u: 45cqw;
+  }
+  .mate :is(.cut--bust, .cut--none) {
+    top: 18cqw;
+  }
+  /* a phone has less room beside the row, so its end photos stand further in */
+  .mate:is(:nth-child(1), :nth-child(5)) .cut:not(.cut--bust, .cut--none) {
+    left: calc(78.75cqw - var(--edge));
+  }
+  .mate:is(:nth-child(4), :nth-child(8)) .cut:not(.cut--bust, .cut--none) {
+    left: calc(21.25cqw + var(--edge));
+  }
+  .mate__label {
+    padding: 7px 2px 9px;
+  }
+
+  .page {
+    padding-block: 18px 32px;
+  }
+  .page > .shout {
+    margin: 0 0 16px -2px;
+  }
+  .lead {
+    margin-bottom: 18px;
+    font-size: 18px;
+  }
+  .part {
+    margin-top: 36px;
+  }
+  .trio {
+    display: none;
+  }
+  .name {
+    --size: min(13cqw * var(--k) * var(--k), 147cqw / var(--n));
+    gap: 10px;
+  }
+  .name__is,
+  .name__num {
+    font-size: max(24px, var(--size));
+  }
+  .name__of {
+    font-size: 13px;
+  }
+  .table {
+    font-size: 15px;
+  }
+  .hide-phone {
+    display: none !important;
+  }
+}
+@media (min-width: 861px) {
+  .hide-wide {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font: 700 13px/1 "Sofia Sans", sans-serif;
+}
+.mark svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ——— Players ——— */
+
+.page {
+  position: relative;
+  isolation: isolate;
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.field--wide {
+  min-width: min(100%, 380px);
+}
+.more {
+  margin: 18px 0 26px;
+}
+.matches-block {
+  display: grid;
+  gap: 18px;
+  margin: 6px 0 18px;
+}
+
+/* ——— Chips ——— */
+
+.season ol {
+  display: grid;
+  grid-template-columns: repeat(38, 1fr);
+  gap: 3px;
+  margin-bottom: 10px;
+}
+.season li {
+  height: 74px;
+  padding-top: 5px;
+  background: color-mix(in srgb, var(--pop) 38%, var(--paper));
+  font: 800 19px/1 var(--head);
+  text-align: center;
+}
+.season .past {
+  background: var(--tint);
+}
+.season .used {
+  background: var(--ink);
+  color: var(--paper);
+}
+.season .due {
+  background: var(--pop);
+}
+.season .odd {
+  background: repeating-linear-gradient(-45deg, var(--ink) 0 2px, var(--pop) 2px 8px);
+  color: transparent;
+}
+.season .now {
+  height: 92px;
+}
+.chip {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: 10px 36px;
+  padding: 16px 0;
+}
+.chip h3 {
+  font-size: 92px;
+  line-height: 0.8;
+  text-transform: uppercase;
+}
+.chip p {
+  max-width: 58ch;
+}
+.chip__say {
+  margin-bottom: 4px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.chip--play {
+  margin: 0 calc(var(--edge) * -1) 12px;
+  padding: 30px var(--edge) 32px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ——— Fixtures ——— */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-bottom: 18px;
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.legend .shade {
+  width: 28px;
+  min-height: 20px;
+  padding: 0;
+}
+.heat :is(th, td) {
+  text-align: center;
+}
+.heat tbody th {
+  position: sticky;
+  z-index: 1;
+  left: 0;
+  background: var(--paper);
+  white-space: nowrap;
+}
+
+/* ——— League ——— */
+
+.rank {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 108px minmax(0, 1fr) 90px 100px 150px 120px 110px;
+  align-items: center;
+  gap: 0 14px;
+  padding: 9px 0 10px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.rank:not(.rank--head):hover .rank__team b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rank--head {
+  font-size: 15px;
+}
+.rank__no {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font: 900 58px/0.8 var(--head);
+}
+.rank__no small {
+  font: 500 14px/1 "Sofia Sans", sans-serif;
+}
+.rank__team {
+  overflow: hidden;
+  text-align: left;
+}
+.rank__team b {
+  display: block;
+  overflow: hidden;
+  font: 900 38px/1 var(--head);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rank__total {
+  font: 900 58px/0.8 var(--head);
+}
+.rank--us {
+  margin: 0 calc(var(--edge) * -1);
+  padding-inline: var(--edge);
+  width: calc(100% + var(--edge) * 2);
+  background: var(--ink);
+  color: var(--paper);
+}
+.squad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px 32px;
+  margin-bottom: 14px;
+}
+.squad h3 {
+  margin-bottom: 4px;
+  font-size: 28px;
+}
+.squad li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 16px;
+}
+.squad__captain {
+  font-weight: 700;
+}
+.halves {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 48px;
+}
+.table small {
+  font: 500 14px/1 "Sofia Sans", sans-serif;
+}
+ol + .note,
+.table + .note,
+.halves .note {
+  margin-top: 14px;
+}
+
+/* ——— Check any team, and what changed ——— */
+
+.picked {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 18px;
+}
+.picked button {
+  padding: 4px 10px 5px;
+  background: var(--pop);
+}
+.add {
+  padding: 4px 8px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.add:disabled {
+  opacity: 0.4;
+  text-decoration: none;
+}
+.changes td {
+  vertical-align: top;
+  white-space: nowrap;
+}
+.changes td:nth-child(2) {
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+}
+
+@media (max-width: 860px) {
+  .tools > * {
+    flex: 1 1 auto;
+  }
+  .season ol {
+    grid-template-columns: repeat(19, 1fr);
+  }
+  .season li,
+  .season .now {
+    height: 40px;
+    font-size: 16px;
+  }
+  .season .now {
+    outline: 3px solid var(--ink);
+  }
+  .chip {
+    display: block;
+    padding: 12px 0;
+  }
+  .chip h3 {
+    margin-bottom: 8px;
+    font-size: 60px;
+  }
+  .chip__say {
+    font-size: 19px;
+  }
+  .chip--play {
+    padding: 22px var(--edge) 24px;
+  }
+  .heat tbody th {
+    font-size: 21px;
+  }
+  .shade {
+    min-width: 62px;
+  }
+  .legend .shade {
+    min-width: 0;
+  }
+  .rank {
+    grid-template-columns: 62px minmax(0, 1fr) auto;
+    gap: 0 10px;
+  }
+  .rank__no,
+  .rank__total {
+    font-size: 44px;
+  }
+  .rank__no small {
+    display: none;
+  }
+  .rank__team {
+    font-size: 14px;
+  }
+  .rank__team b {
+    font-size: 28px;
+  }
+  .squad {
+    grid-template-columns: 1fr 1fr;
+  }
+  .halves {
+    display: block;
+  }
+}
+
+/* a narrow window: the standings drop the team value to keep the names whole */
+@media (min-width: 861px) and (max-width: 1100px) {
+  .rank {
+    grid-template-columns: 96px minmax(0, 1fr) 76px 130px 96px 90px;
+  }
+  .rank > :nth-child(4) {
+    display: none;
+  }
+  .rank__team b {
+    font-size: 32px;
+  }
+}

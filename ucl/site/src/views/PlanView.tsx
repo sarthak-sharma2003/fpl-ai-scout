@@ -1,3 +1,4 @@
+import { Page } from "../components/ui";
 import { roundName } from "../lib/format";
 import type { PlanAction, PlanData } from "../types";
 
@@ -12,25 +13,27 @@ function why(a: PlanAction): string {
   if (a.chip === "limitless") return "One matchday only, with no budget. Your own squad comes back after it.";
   if (a.unlimited) return "Every transfer is free before this matchday.";
   if (a.buys.length === 0) return `${a.freeAvailable} free, saved for later.`;
-  const swaps = a.sells.map((s, i) => `${s.name} → ${a.buys[i]?.name}`).join(", ");
+  const swaps = a.sells.map((s, i) => `${a.buys[i]?.name} for ${s.name}`).join(", ");
   return a.hits ? `${swaps}. Costs ${4 * a.hits} points.` : `${swaps}.`;
 }
 
 export function PlanView({ plan }: { plan: PlanData }) {
   const guess = plan.actions.findIndex((a) => a.generic);
   return (
-    <div>
-      <header className="head">
-        <h1>Plan</h1>
-        <p>
-          {plan.seasonOver
-            ? "The season is over."
-            : "What to do on each matchday to the final, made again on every update."}
-        </p>
-      </header>
-      <ol className="plan">
+    <Page
+      title="Plan"
+      lead={
+        plan.seasonOver
+          ? "The season is over."
+          : "What to do on each matchday to the final, made again on every update."
+      }
+    >
+      <ol>
         {plan.actions.map((a, i) => (
-          <li key={a.matchday} className={a.generic ? "plan__item plan__item--guess" : "plan__item"}>
+          <li
+            key={a.matchday}
+            className={`plan__item ${a.generic ? "plan__item--guess" : i === 0 ? "plan__item--now" : ""}`}
+          >
             {i === guess && (
               <p className="plan__divider">
                 From here on the matches are not drawn, so this is a guess. Do not act on it.
@@ -43,7 +46,7 @@ export function PlanView({ plan }: { plan: PlanData }) {
             <div className="plan__do">
               <p className="plan__what">{what(a)}</p>
               <p>{why(a)}</p>
-              {a.captain && <p>Captain {a.captain.name}</p>}
+              {a.captain && <p>{a.captain.name} is captain.</p>}
             </div>
             <div className="plan__points">
               <b>{a.projected.toFixed(0)}</b> points
@@ -51,6 +54,6 @@ export function PlanView({ plan }: { plan: PlanData }) {
           </li>
         ))}
       </ol>
-    </div>
+    </Page>
   );
 }

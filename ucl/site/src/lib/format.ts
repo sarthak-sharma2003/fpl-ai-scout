@@ -41,3 +41,6 @@ export function roundName(round: string, matchday: number): string {
   if (round === "league" || round === "final") return name;
   return `${name}, ${matchday % 2 ? "first" : "second"} leg`;
 }
+
+/** "K. Mbappé" as "Mbappé"; a full first name stays */
+export const surname = (name: string): string => name.replace(/^\S\. /, "");

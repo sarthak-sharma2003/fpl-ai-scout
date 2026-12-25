@@ -1,6 +1,7 @@
-import type { ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
+import { fit } from '../lib/fit';
 import type { Loadable } from '../lib/useJson';
-import type { AvailabilityFlag, Position } from '../types';
+import type { AvailabilityFlag } from '../types';
 
 export const CHIP_NAME: Record<string, string> = {
   wildcard: 'Wildcard',
@@ -12,53 +13,41 @@ export const CHIP_NAME: Record<string, string> = {
 /** Points with a sign, as every gain on the site is written. */
 export const signed = (v: number) => `${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(1)}`;
 
-export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
+/** The name of the page, wall to wall. `lines` is where a phone may break it. */
+export function Shout({ lines }: { lines: string[] }) {
+  const ref = useRef<HTMLHeadingElement>(null);
+  const text = lines.join('');
+  useLayoutEffect(() => fit(ref.current!), [text]);
   return (
-    <div className={`rounded-lg border border-line bg-pitch-850/70 ${className}`}>
+    <h1 ref={ref} className="shout">
+      {lines.map((line) => (
+        <span key={line}>{line}</span>
+      ))}
+    </h1>
+  );
+}
+
+/** Every page but the first: its name, one line on what it is for, the rest. */
+export function Page({ title, lead, children }: { title: string; lead?: ReactNode; children: ReactNode }) {
+  return (
+    <div className="page">
+      <Shout lines={[title]} />
+      {lead && <p className="lead">{lead}</p>}
       {children}
     </div>
   );
 }
 
-export function Heading({ children, note }: { children: ReactNode; note?: ReactNode }) {
-  return (
-    <div className="mb-3">
-      <h2 className="font-display text-2xl font-semibold leading-none text-ink-100">{children}</h2>
-      {note && <p className="mt-1.5 max-w-prose text-sm text-ink-500">{note}</p>}
-    </div>
-  );
-}
-
-const POS_CHIP: Record<Position, string> = {
-  GKP: 'text-gkp bg-gkp/12 ring-gkp/30',
-  DEF: 'text-def bg-def/12 ring-def/30',
-  MID: 'text-mid bg-mid/12 ring-mid/30',
-  FWD: 'text-fwd bg-fwd/12 ring-fwd/30',
-};
-
-export function PosBadge({ pos }: { pos: Position }) {
-  return (
-    <span
-      className={`inline-flex w-9 shrink-0 items-center justify-center rounded-[3px] py-px text-[11px] font-semibold ring-1 ${POS_CHIP[pos]}`}
-    >
-      {pos}
-    </span>
-  );
-}
-
-/** Availability warning: amber triangle + chance%, news in the tooltip. */
+/** Injury or suspension news: a triangle and the chance to play. */
 export function FlagMark({ flag }: { flag: AvailabilityFlag }) {
   return (
-    <span
-      title={flag.news ?? `Status: ${flag.status}`}
-      className="inline-flex items-center gap-0.5 text-armband"
-    >
-      <svg viewBox="0 0 24 24" className="h-3 w-3" aria-label="Injury or suspension news">
+    <span title={flag.news ?? `Status: ${flag.status}`} className="mark warn">
+      <svg viewBox="0 0 24 24" role="img" aria-label="Injury or suspension news">
         <path fill="currentColor" d="M12 3.2 22.8 21H1.2L12 3.2Z" />
-        <path d="M12 9.6v5" stroke="var(--color-pitch-950)" strokeWidth="2" strokeLinecap="round" />
-        <circle cx="12" cy="17.6" r="1.15" fill="var(--color-pitch-950)" />
+        <path d="M12 9.6v5" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="12" cy="17.6" r="1.15" fill="#fff" />
       </svg>
-      {flag.chance != null && <span className="text-[11px] font-semibold">{flag.chance}%</span>}
+      {flag.chance != null && `${flag.chance}%`}
     </span>
   );
 }
@@ -66,8 +55,8 @@ export function FlagMark({ flag }: { flag: AvailabilityFlag }) {
 /** Penalty-taker mark: the little ball. */
 export function PkMark() {
   return (
-    <span title="Takes penalties" className="inline-flex text-ink-300">
-      <svg viewBox="0 0 24 24" className="h-3 w-3" aria-label="Takes penalties">
+    <span title="Takes penalties" className="mark">
+      <svg viewBox="0 0 24 24" role="img" aria-label="Takes penalties">
         <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2" />
         <path fill="currentColor" d="M12 7.6 16.2 10.7 14.6 15.6H9.4L7.8 10.7Z" />
       </svg>
@@ -75,35 +64,43 @@ export function PkMark() {
   );
 }
 
-/** Armband: C solid (the captain), V outlined (the vice). */
-export function Roundel({ kind }: { kind: 'C' | 'V' }) {
+/** One choice out of a few words; the chosen one is printed in reverse. */
+export function Pick<T extends string>({
+  label,
+  options,
+  value,
+  onPick,
+}: {
+  label: string;
+  options: readonly { key: T; label: string }[];
+  value: T;
+  onPick: (key: T) => void;
+}) {
   return (
-    <span
-      title={kind === 'C' ? 'Captain' : 'Vice captain'}
-      className={`grid h-5 w-5 place-items-center rounded-full text-[11px] font-bold ${
-        kind === 'C' ? 'bg-[#ffd24a] text-[#121110]' : 'bg-[#121110] text-[#f3efe5] ring-1 ring-[#f3efe5]/70'
-      }`}
-    >
-      {kind}
-    </span>
-  );
-}
-
-export function StatTile({ label, value }: { label: string; value: ReactNode }) {
-  return (
-    <div className="flex flex-col gap-1">
-      <span className="text-xs text-ink-500">{label}</span>
-      <span className="font-display text-2xl font-semibold leading-none text-ink-100">{value}</span>
+    <div className="pick" role="group" aria-label={label}>
+      {options.map((o) => (
+        <button key={o.key} type="button" aria-pressed={o.key === value} onClick={() => onPick(o.key)}>
+          {o.label}
+        </button>
+      ))}
     </div>
   );
 }
 
+export const POSITIONS = [
+  { key: 'ALL', label: 'Everyone' },
+  { key: 'GKP', label: 'Keepers' },
+  { key: 'DEF', label: 'Defenders' },
+  { key: 'MID', label: 'Midfielders' },
+  { key: 'FWD', label: 'Forwards' },
+] as const;
+
 /** Nothing to show yet: say what will appear here and when. */
 export function Empty({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="rounded-lg border border-dashed border-line px-5 py-5">
-      <p className="mb-1 font-semibold text-ink-100">{title}</p>
-      <div className="max-w-prose text-sm leading-relaxed text-ink-500">{children}</div>
+    <div className="part">
+      <h2>{title}</h2>
+      <div className="note">{children}</div>
     </div>
   );
 }
@@ -117,12 +114,12 @@ export function DataGate<T>({
   state: Loadable<T>;
   children: (data: T) => ReactNode;
 }) {
-  if (state.status === 'loading') return <p className="py-16 text-center text-ink-500">Loading…</p>;
+  if (state.status === 'loading') return <p className="loading">Loading</p>;
   if (state.status === 'error')
     return (
-      <div className="rounded-lg border border-danger/30 bg-danger/10 px-4 py-3 text-sm text-danger">
+      <p className="failed" role="alert">
         This page could not load its data ({state.error}). Reload it in a minute.
-      </div>
+      </p>
     );
   return <>{children(state.data)}</>;
 }

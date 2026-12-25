@@ -5,14 +5,17 @@ import { PROXY_URL } from '../lib/proxy';
 import { bestXI, transferSuggestions } from '../lib/suggest';
 import type { SquadPlayer } from '../lib/suggest';
 import type { Dashboard, PlayerProjection, Position, Projections } from '../types';
-import { PageHeader } from '../components/Layout';
-import { Card, DataGate, Heading, PosBadge, StatTile, signed } from '../components/ui';
-import Pitch from '../components/Pitch';
+import { DataGate, Page, Pick, POSITIONS, Shout, signed } from '../components/ui';
+import LineUp from '../components/LineUp';
+import { useOpponents } from '../lib/useOpponents';
 
 const STORAGE_KEY = 'myteam_squad';
 const BUDGET = 100.0;
-const POSITIONS: Position[] = ['GKP', 'DEF', 'MID', 'FWD'];
 const SQUAD_SHAPE: Record<Position, number> = { GKP: 2, DEF: 5, MID: 5, FWD: 3 };
+const WAYS = [
+  { key: 'import', label: 'By team ID' },
+  { key: 'manual', label: 'By hand' },
+] as const;
 
 interface SavedSquad {
   codes: number[];
@@ -132,40 +135,32 @@ function ImportForm({
   }
 
   return (
-    <Card className="p-4 md:p-6">
-      <form onSubmit={doImport} className="flex flex-col gap-3">
-        <label className="text-xs text-ink-500">
-          Team ID, or the address of the team page
-        </label>
-        <div className="flex flex-wrap gap-2">
-          <input
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder="fantasy.premierleague.com/entry/…"
-            className="h-9 min-w-[240px] flex-1 rounded-md border border-line bg-pitch-900/70 px-3 text-sm text-ink-100 placeholder:text-ink-500 focus:border-volt/50"
-          />
-          <button
-            type="submit"
-            disabled={busy}
-            className="rounded-md bg-volt px-4 py-2 text-xs font-bold text-accent-ink disabled:opacity-40"
-          >
-            {busy ? 'Loading…' : 'Load team'}
-          </button>
-        </div>
-        {error && <p className="text-sm text-danger">{error}</p>}
-        {!PROXY_URL && (
-          <p className="text-xs text-ink-500">
-            Loading by ID is not available right now.
-          </p>
-        )}
-      </form>
-    </Card>
+    <form onSubmit={doImport}>
+      <div className="tools">
+        <input
+          className="field field--wide"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          placeholder="fantasy.premierleague.com/entry/…"
+          aria-label="Team ID, or the address of the team page"
+        />
+        <button type="submit" disabled={busy} className="button">
+          {busy ? 'Loading…' : 'Load team'}
+        </button>
+      </div>
+      <p className="note">The team ID, or the address of the team page on the FPL site.</p>
+      {error && (
+        <p className="warn" role="alert">
+          {error}
+        </p>
+      )}
+    </form>
   );
 }
 
 function ManualPicker({ proj, onSaved }: { proj: Projections; onSaved: (s: SavedSquad) => void }) {
   const [query, setQuery] = useState('');
-  const [pos, setPos] = useState<Position | 'ALL'>('ALL');
+  const [pos, setPos] = useState<(typeof POSITIONS)[number]['key']>('ALL');
   const [codes, setCodes] = useState<number[]>([]);
 
   const byCode = useMemo(() => new Map(proj.players.map((p) => [p.code, p])), [proj.players]);
@@ -182,7 +177,7 @@ function ManualPicker({ proj, onSaved }: { proj: Projections; onSaved: (s: Saved
   }
   const spent = squad.reduce((s, p) => s + p.price, 0);
   const remaining = BUDGET - spent;
-  const complete = codes.length === 15 && POSITIONS.every((p) => counts[p] === SQUAD_SHAPE[p]);
+  const complete = codes.length === 15 && Object.entries(SQUAD_SHAPE).every(([p, n]) => counts[p as Position] === n);
 
   function toggle(p: PlayerProjection) {
     if (codes.includes(p.code)) {
@@ -204,122 +199,89 @@ function ManualPicker({ proj, onSaved }: { proj: Projections; onSaved: (s: Saved
   }, [proj.players, query, pos]);
 
   return (
-    <div className="flex flex-col gap-4">
-      <Card className="p-4 md:p-6">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-          <StatTile label="Squad" value={`${codes.length}/15`} />
-          {POSITIONS.map((p) => (
-            <StatTile key={p} label={p} value={`${counts[p]}/${SQUAD_SHAPE[p]}`} />
-          ))}
+    <>
+      <dl className="facts">
+        <div>
+          <dt>Picked</dt>
+          <dd>{codes.length} of 15</dd>
         </div>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-          <StatTile label="Money left" value={`£${remaining.toFixed(1)}m`} />
-          <button
-            type="button"
-            disabled={!complete}
-            onClick={() => onSaved({ codes, bank: remaining, source: 'manual' })}
-            className="rounded-md bg-volt px-4 py-2 text-xs font-bold text-accent-ink disabled:opacity-40"
-          >
-            Save squad
-          </button>
-        </div>
-        {squad.length > 0 && (
-          <div className="mt-4 flex flex-wrap gap-1.5 border-t border-line pt-4">
-            {squad.map((p) => (
-              <button
-                key={p.code}
-                type="button"
-                onClick={() => toggle(p)}
-                className="flex items-center gap-1 rounded-md bg-pitch-900/60 px-2 py-1 text-xs text-ink-100 ring-1 ring-line hover:ring-danger/50"
-                title="Remove"
-              >
-                <PosBadge pos={p.position} />
-                {p.name}
-                <span aria-hidden className="text-ink-500">
-                  ×
-                </span>
-              </button>
-            ))}
+        {POSITIONS.slice(1).map(({ key, label }) => (
+          <div key={key}>
+            <dt>{label}</dt>
+            <dd>
+              {counts[key as Position]} of {SQUAD_SHAPE[key as Position]}
+            </dd>
           </div>
-        )}
-      </Card>
-
-      <div className="flex flex-wrap items-center gap-2.5">
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search by name"
-          className="h-8 w-44 rounded-md border border-line bg-pitch-900/70 px-2.5 text-sm text-ink-100 placeholder:text-ink-500 focus:border-volt/50"
-        />
-        <div className="flex overflow-hidden rounded-md border border-line">
-          {(['ALL', ...POSITIONS] as const).map((p) => (
-            <button
-              key={p}
-              type="button"
-              onClick={() => setPos(p)}
-              className={`px-2.5 py-1.5 text-xs font-bold transition-colors ${
-                pos === p ? 'bg-volt text-accent-ink' : 'bg-pitch-900/60 text-ink-500 hover:text-ink-100'
-              }`}
-            >
-              {p}
+        ))}
+        <div>
+          <dt>Money left</dt>
+          <dd>£{remaining.toFixed(1)}m</dd>
+        </div>
+      </dl>
+      {squad.length > 0 && (
+        <div className="picked">
+          {squad.map((p) => (
+            <button key={p.code} type="button" onClick={() => toggle(p)} aria-label={`Remove ${p.name}`}>
+              {p.name} <span aria-hidden>×</span>
             </button>
           ))}
         </div>
-      </div>
+      )}
+      <button
+        type="button"
+        disabled={!complete}
+        onClick={() => onSaved({ codes, bank: remaining, source: 'manual' })}
+        className="button more"
+      >
+        Save squad
+      </button>
 
-      <Card className="overflow-x-auto">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="border-b border-line text-left text-xs text-ink-500">
-              <th className="py-2.5 pl-3 pr-2 font-bold md:pl-4">Player</th>
-              <th className="px-2 py-2.5 text-right font-bold">£</th>
-              <th className="px-2 py-2.5 text-right font-bold">Points</th>
-              <th className="py-2.5 pl-2 pr-3" />
-            </tr>
-          </thead>
-          <tbody>
-            {filtered.map((p) => {
-              const owned = codes.includes(p.code);
-              const blocked =
-                !owned &&
-                (counts[p.position] >= SQUAD_SHAPE[p.position] ||
-                  (clubCounts.get(p.team ?? '') ?? 0) >= 3 ||
-                  p.price > remaining + 1e-9);
-              return (
-                <tr key={p.code} className="border-b border-line/50">
-                  <td className="py-2 pl-3 pr-2 md:pl-4">
-                    <div className="flex flex-wrap items-center gap-x-1.5">
-                      <PosBadge pos={p.position} />
-                      <span className="font-semibold text-ink-100">{p.name}</span>
-                      <span className="text-xs text-ink-500">{p.team ?? '–'}</span>
-                    </div>
-                  </td>
-                  <td className="px-2 py-2 text-right text-xs text-ink-300 tabular-nums">
-                    {p.price.toFixed(1)}
-                  </td>
-                  <td className="px-2 py-2 text-right text-[13px] font-bold text-volt-deep tabular-nums">
-                    {p.ev_points.toFixed(1)}
-                  </td>
-                  <td className="py-2 pl-2 pr-3 text-right">
-                    <button
-                      type="button"
-                      onClick={() => toggle(p)}
-                      disabled={blocked}
-                      className={`rounded-sm px-2 py-1 text-xs font-bold ${
-                        owned ? 'bg-danger/15 text-danger' : 'bg-volt/15 text-volt-deep disabled:opacity-30'
-                      }`}
-                    >
-                      {owned ? 'Remove' : 'Add'}
-                    </button>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </Card>
-    </div>
+      <Pick label="Position" options={POSITIONS} value={pos} onPick={setPos} />
+      <div className="tools">
+        <input
+          type="search"
+          className="field"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search by name"
+          aria-label="Search by name"
+        />
+      </div>
+      <table className="table table--plain">
+        <thead>
+          <tr>
+            <th scope="col">Player</th>
+            <th scope="col">Price</th>
+            <th scope="col">Points</th>
+            <th />
+          </tr>
+        </thead>
+        <tbody>
+          {filtered.map((p) => {
+            const owned = codes.includes(p.code);
+            const blocked =
+              !owned &&
+              (counts[p.position] >= SQUAD_SHAPE[p.position] ||
+                (clubCounts.get(p.team ?? '') ?? 0) >= 3 ||
+                p.price > remaining + 1e-9);
+            return (
+              <tr key={p.code}>
+                <th scope="row">
+                  {p.name} <small>{p.team}</small>
+                </th>
+                <td>£{p.price.toFixed(1)}m</td>
+                <td>{p.ev_points.toFixed(1)}</td>
+                <td>
+                  <button type="button" className="add" onClick={() => toggle(p)} disabled={blocked}>
+                    {owned ? 'Remove' : 'Add'}
+                  </button>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </>
   );
 }
 
@@ -342,6 +304,7 @@ function Results({
     [saved.codes, byCode],
   );
 
+  const opponent = useOpponents(proj.gw);
   const { xi, bench, formation, captain, vice } = useMemo(() => bestXI(squad), [squad]);
   const transfers = useMemo(
     () => transferSuggestions(squad, saved.bank, proj.players),
@@ -349,60 +312,46 @@ function Results({
   );
 
   return (
-    <div className="flex flex-col gap-5">
-      <Card className="flex flex-wrap items-center justify-between gap-3 p-4 md:p-6">
-        <div>
-          <p className="text-xs text-ink-500">
-            {saved.source === 'import' ? (saved.entryName ?? 'Loaded team') : 'Picked by hand'}
-          </p>
-          <p className="font-display text-xl font-bold text-ink-100">£{saved.bank.toFixed(1)}m in the bank</p>
-        </div>
-        <button
-          type="button"
-          onClick={onReset}
-          className="rounded-md border border-line px-3 py-1.5 text-xs font-bold text-ink-300 transition-colors hover:border-volt/40 hover:text-volt-deep"
-        >
+    <>
+      <div className="page">
+        <Shout lines={['Check any team']} />
+        <p className="lead">
+          {saved.source === 'import' ? (saved.entryName ?? 'Loaded team') : 'Picked by hand'}, with £
+          {saved.bank.toFixed(1)}m in the bank.
+        </p>
+        <button type="button" onClick={onReset} className="button">
           Load another team
         </button>
-      </Card>
+      </div>
 
-      <section>
-        <Heading>Best team, {formation}</Heading>
-        {xi.length === 0 ? (
-          <p className="text-[15px] text-ink-300">There are not enough players here for a legal team.</p>
-        ) : (
-          <Pitch
-            rows={POSITIONS.map((p) => xi.filter((x) => x.position === p))}
-            bench={bench}
-            captain={captain?.code}
-            vice={vice?.code}
-          />
-        )}
-      </section>
-
-      {xi.length > 0 && (
-        <section>
-          <Heading note="The points each swap adds to your best eleven over the next eight gameweeks.">Best transfers</Heading>
-          {transfers.length === 0 ? (
-            <p className="text-[15px] text-ink-300">No single swap beats keeping this team.</p>
-          ) : (
-            <Card className="divide-y divide-line/60">
+      {xi.length === 0 ? (
+        <p className="page lead">There are not enough players here for a legal team.</p>
+      ) : (
+        <>
+          <section className="team">
+            <header>
+              <h2>Best team, {formation}</h2>
+            </header>
+            <LineUp team={xi} bench={bench} captain={captain?.code} vice={vice?.code} opponent={opponent} />
+          </section>
+          <section className="swaps">
+            <h2>Best transfers</h2>
+            <p className="note">
+              {transfers.length === 0
+                ? 'No single swap beats keeping this team.'
+                : 'The points each swap adds to your best eleven over the next eight gameweeks.'}
+            </p>
+            <ul>
               {transfers.map((t) => (
-                <div key={`${t.out.code}-${t.in.code}`} className="flex items-center gap-3 px-3 py-2.5 md:px-4">
-                  <PosBadge pos={t.out.position} />
-                  <p className="min-w-0 flex-1 text-[15px]">
-                    <span className="text-ink-500">{t.out.name}</span>
-                    <span className="px-1.5 text-ink-500">→</span>
-                    <span className="font-semibold text-ink-100">{t.in.name}</span>
-                  </p>
-                  <span className="font-semibold tabular-nums text-ink-100">{signed(t.gain)}</span>
-                </div>
+                <li key={`${t.out.code}-${t.in.code}`}>
+                  <b>{t.in.name}</b>for {t.out.name}, {signed(t.gain)}
+                </li>
               ))}
-            </Card>
-          )}
-        </section>
+            </ul>
+          </section>
+        </>
       )}
-    </div>
+    </>
   );
 }
 
@@ -416,6 +365,7 @@ export default function MyTeam() {
   function save(s: SavedSquad) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
     setSaved(s);
+    window.scrollTo(0, 0);
   }
   function reset() {
     localStorage.removeItem(STORAGE_KEY);
@@ -423,45 +373,24 @@ export default function MyTeam() {
   }
 
   return (
-    <div>
-      <PageHeader
-        title="Check any team"
-        subtitle="Load a team by its ID, or pick one by hand, to see its best line-up, captain and transfers."
-      />
-      <DataGate state={combine(proj, dash)}>
-        {([p, d]) =>
-          saved ? (
-            <Results saved={saved} proj={p} onReset={reset} />
-          ) : (
-            <div className="flex flex-col gap-4">
-              <div className="flex items-center gap-1.5 self-start rounded-md bg-pitch-800 p-1 ring-1 ring-line">
-                {(
-                  [
-                    { key: 'import' as const, label: 'By team ID' },
-                    { key: 'manual' as const, label: 'By hand' },
-                  ]
-                ).map(({ key, label }) => (
-                  <button
-                    key={key}
-                    type="button"
-                    onClick={() => setMode(key)}
-                    className={`rounded px-3 py-1.5 text-xs font-bold transition-colors ${
-                      mode === key ? 'bg-volt/[0.14] text-volt-deep' : 'text-ink-500 hover:text-ink-300'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-              {mode === 'import' ? (
-                <ImportForm proj={p} gw={d.gw} onImported={save} />
-              ) : (
-                <ManualPicker proj={p} onSaved={save} />
-              )}
-            </div>
-          )
-        }
-      </DataGate>
-    </div>
+    <DataGate state={combine(proj, dash)}>
+      {([p, d]) =>
+        saved ? (
+          <Results saved={saved} proj={p} onReset={reset} />
+        ) : (
+          <Page
+            title="Check any team"
+            lead="Load a team by its ID, or pick one by hand, to see its best line-up, captain and transfers."
+          >
+            <Pick label="How to load it" options={WAYS} value={mode} onPick={setMode} />
+            {mode === 'import' ? (
+              <ImportForm proj={p} gw={d.gw} onImported={save} />
+            ) : (
+              <ManualPicker proj={p} onSaved={save} />
+            )}
+          </Page>
+        )
+      }
+    </DataGate>
   );
 }
