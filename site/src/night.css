@@ -324,23 +324,22 @@ h3 {
 }
 .mate__photo {
   position: relative;
-  height: 96cqw;
+  height: 78cqw; /* a plain headshot ends here, so none floats */
   overflow: hidden;
   background: var(--glow);
 }
 .mate .cut {
-  --u: 36cqw;
+  --u: 28cqw; /* the widest pose reaches 1.76 heads each way: any bigger cuts hands off */
   position: absolute;
-  top: 3cqw;
+  top: 4cqw;
   left: 50%;
-  transition: translate 0.15s;
 }
 .mate .cut--bust,
 .mate .cut--none {
   top: 14cqw;
 }
-.mate button:hover .cut {
-  translate: 0 -3%;
+.mate button:hover .mate__photo {
+  filter: brightness(1.2);
 }
 .mate__label {
   display: flex;
