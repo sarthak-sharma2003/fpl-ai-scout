@@ -1,0 +1,91 @@
+{
+  "code": 560262,
+  "name": "Kroupi.Jr",
+  "position": "MID",
+  "team": "BOU",
+  "price": 7.3,
+  "ev_points": 3.6,
+  "horizon_ev": 15.29,
+  "q10_points": 0.0,
+  "q90_points": 7.66,
+  "ev_minutes": 56.9,
+  "p_appearance": 0.879,
+  "p_60_plus": 0.509,
+  "p_clean_sheet": 0.253,
+  "model_version": "20261226T184839Z",
+  "pk": true,
+  "recent": [
+    {
+      "gw": 17,
+      "opp": "TOT",
+      "home": false,
+      "minutes": 62,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.17
+    },
+    {
+      "gw": 16,
+      "opp": "COV",
+      "home": true,
+      "minutes": 25,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.16
+    },
+    {
+      "gw": 15,
+      "opp": "ARS",
+      "home": false,
+      "minutes": 26,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.11
+    },
+    {
+      "gw": 14,
+      "opp": "HUL",
+      "home": true,
+      "minutes": 27,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.27
+    },
+    {
+      "gw": 13,
+      "opp": "BHA",
+      "home": true,
+      "minutes": 61,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.72
+    },
+    {
+      "gw": 12,
+      "opp": "FUL",
+      "home": false,
+      "minutes": 59,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.62
+    }
+  ]
+}

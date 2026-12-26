@@ -1,0 +1,95 @@
+{
+  "code": 78916,
+  "name": "Burn",
+  "position": "DEF",
+  "team": "NEW",
+  "price": 4.8,
+  "ev_points": 1.27,
+  "horizon_ev": 11.91,
+  "q10_points": 0.0,
+  "q90_points": 2.16,
+  "ev_minutes": 24.9,
+  "p_appearance": 0.333,
+  "p_60_plus": 0.249,
+  "p_clean_sheet": 0.321,
+  "model_version": "20261226T184839Z",
+  "flag": {
+    "status": "d",
+    "news": "Ankle injury - 50% chance of playing",
+    "chance": 50
+  },
+  "recent": [
+    {
+      "gw": 16,
+      "opp": "BRE",
+      "home": false,
+      "minutes": 58,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 15,
+      "opp": "IPS",
+      "home": false,
+      "minutes": 87,
+      "points": 7,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.05
+    },
+    {
+      "gw": 14,
+      "opp": "SUN",
+      "home": true,
+      "minutes": 90,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.1
+    },
+    {
+      "gw": 13,
+      "opp": "MUN",
+      "home": true,
+      "minutes": 90,
+      "points": 4,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.22
+    },
+    {
+      "gw": 12,
+      "opp": "BHA",
+      "home": false,
+      "minutes": 90,
+      "points": 6,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.02
+    },
+    {
+      "gw": 11,
+      "opp": "ARS",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.09
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "code": 221466,
+  "name": "Senesi",
+  "position": "DEF",
+  "team": "TOT",
+  "price": 5.6,
+  "ev_points": 2.09,
+  "horizon_ev": 10.53,
+  "q10_points": 0.0,
+  "q90_points": 5.43,
+  "ev_minutes": 48.8,
+  "p_appearance": 0.705,
+  "p_60_plus": 0.46,
+  "p_clean_sheet": 0.221,
+  "model_version": "20261226T184839Z",
+  "recent": [
+    {
+      "gw": 17,
+      "opp": "BOU",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 16,
+      "opp": "LIV",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 15,
+      "opp": "HUL",
+      "home": false,
+      "minutes": 45,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.03
+    },
+    {
+      "gw": 14,
+      "opp": "ARS",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 13,
+      "opp": "FUL",
+      "home": true,
+      "minutes": 45,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.03
+    },
+    {
+      "gw": 12,
+      "opp": "SUN",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

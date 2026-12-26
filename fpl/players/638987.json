@@ -1,0 +1,90 @@
+{
+  "code": 638987,
+  "name": "Mbaye",
+  "position": "MID",
+  "team": "AVL",
+  "price": 6.0,
+  "ev_points": 1.73,
+  "horizon_ev": 8.76,
+  "q10_points": 0.0,
+  "q90_points": 3.98,
+  "ev_minutes": 44.4,
+  "p_appearance": 0.893,
+  "p_60_plus": 0.293,
+  "p_clean_sheet": 0.209,
+  "model_version": "20261226T184839Z",
+  "recent": [
+    {
+      "gw": 17,
+      "opp": "LEE",
+      "home": true,
+      "minutes": 24,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.18
+    },
+    {
+      "gw": 16,
+      "opp": "CHE",
+      "home": false,
+      "minutes": 17,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 15,
+      "opp": "COV",
+      "home": false,
+      "minutes": 74,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 14,
+      "opp": "CRY",
+      "home": true,
+      "minutes": 45,
+      "points": 10,
+      "goals": 1,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 1,
+      "xgi": 0.41
+    },
+    {
+      "gw": 13,
+      "opp": "EVE",
+      "home": true,
+      "minutes": 5,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.04
+    },
+    {
+      "gw": 12,
+      "opp": "IPS",
+      "home": false,
+      "minutes": 22,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.02
+    }
+  ]
+}

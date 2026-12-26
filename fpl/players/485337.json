@@ -1,0 +1,90 @@
+{
+  "code": 485337,
+  "name": "Guessand",
+  "position": "MID",
+  "team": "CRY",
+  "price": 5.3,
+  "ev_points": 1.04,
+  "horizon_ev": 4.09,
+  "q10_points": 0.0,
+  "q90_points": 2.28,
+  "ev_minutes": 26.9,
+  "p_appearance": 0.592,
+  "p_60_plus": 0.152,
+  "p_clean_sheet": 0.225,
+  "model_version": "20261226T184839Z",
+  "recent": [
+    {
+      "gw": 16,
+      "opp": "SUN",
+      "home": false,
+      "minutes": 10,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 15,
+      "opp": "MUN",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 14,
+      "opp": "AVL",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 13,
+      "opp": "CHE",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 12,
+      "opp": "HUL",
+      "home": true,
+      "minutes": 81,
+      "points": 4,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.11
+    },
+    {
+      "gw": 11,
+      "opp": "COV",
+      "home": false,
+      "minutes": 11,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.24
+    }
+  ]
+}

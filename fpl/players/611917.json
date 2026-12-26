@@ -1,0 +1,90 @@
+{
+  "code": 611917,
+  "name": "Williams-Barnett",
+  "position": "MID",
+  "team": "TOT",
+  "price": 4.4,
+  "ev_points": 1.94,
+  "horizon_ev": 9.17,
+  "q10_points": 1.0,
+  "q90_points": 4.06,
+  "ev_minutes": 54.4,
+  "p_appearance": 0.901,
+  "p_60_plus": 0.457,
+  "p_clean_sheet": 0.221,
+  "model_version": "20261226T184839Z",
+  "recent": [
+    {
+      "gw": 17,
+      "opp": "BOU",
+      "home": true,
+      "minutes": 73,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.04
+    },
+    {
+      "gw": 16,
+      "opp": "LIV",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 15,
+      "opp": "HUL",
+      "home": false,
+      "minutes": 71,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.18
+    },
+    {
+      "gw": 14,
+      "opp": "ARS",
+      "home": true,
+      "minutes": 88,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.35
+    },
+    {
+      "gw": 13,
+      "opp": "FUL",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.06
+    },
+    {
+      "gw": 12,
+      "opp": "SUN",
+      "home": false,
+      "minutes": 19,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    }
+  ]
+}

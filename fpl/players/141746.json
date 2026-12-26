@@ -1,0 +1,91 @@
+{
+  "code": 141746,
+  "name": "B.Fernandes",
+  "position": "MID",
+  "team": "MUN",
+  "price": 11.7,
+  "ev_points": 5.93,
+  "horizon_ev": 22.34,
+  "q10_points": 1.0,
+  "q90_points": 12.36,
+  "ev_minutes": 86.9,
+  "p_appearance": 0.982,
+  "p_60_plus": 0.958,
+  "p_clean_sheet": 0.341,
+  "model_version": "20261226T184839Z",
+  "pk": true,
+  "recent": [
+    {
+      "gw": 16,
+      "opp": "ARS",
+      "home": false,
+      "minutes": 90,
+      "points": 15,
+      "goals": 2,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 3,
+      "xgi": 1.73
+    },
+    {
+      "gw": 15,
+      "opp": "CRY",
+      "home": false,
+      "minutes": 90,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 1,
+      "xgi": 0.64
+    },
+    {
+      "gw": 14,
+      "opp": "COV",
+      "home": true,
+      "minutes": 90,
+      "points": 16,
+      "goals": 1,
+      "assists": 2,
+      "cs": 0,
+      "bonus": 3,
+      "xgi": 1.07
+    },
+    {
+      "gw": 13,
+      "opp": "NEW",
+      "home": false,
+      "minutes": 90,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.11
+    },
+    {
+      "gw": 12,
+      "opp": "BRE",
+      "home": true,
+      "minutes": 90,
+      "points": 4,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.45
+    },
+    {
+      "gw": 11,
+      "opp": "LIV",
+      "home": false,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.57
+    }
+  ]
+}

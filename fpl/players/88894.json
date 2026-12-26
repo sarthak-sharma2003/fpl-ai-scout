@@ -1,0 +1,90 @@
+{
+  "code": 88894,
+  "name": "Barkley",
+  "position": "MID",
+  "team": "AVL",
+  "price": 4.8,
+  "ev_points": 1.7,
+  "horizon_ev": 7.68,
+  "q10_points": 0.0,
+  "q90_points": 3.55,
+  "ev_minutes": 47.0,
+  "p_appearance": 0.805,
+  "p_60_plus": 0.38,
+  "p_clean_sheet": 0.209,
+  "model_version": "20261226T184839Z",
+  "recent": [
+    {
+      "gw": 17,
+      "opp": "LEE",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.09
+    },
+    {
+      "gw": 16,
+      "opp": "CHE",
+      "home": false,
+      "minutes": 2,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 15,
+      "opp": "COV",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 14,
+      "opp": "CRY",
+      "home": true,
+      "minutes": 12,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.03
+    },
+    {
+      "gw": 13,
+      "opp": "EVE",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 12,
+      "opp": "IPS",
+      "home": false,
+      "minutes": 12,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

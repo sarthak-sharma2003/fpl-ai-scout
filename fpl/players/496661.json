@@ -1,0 +1,90 @@
+{
+  "code": 496661,
+  "name": "Dibling",
+  "position": "MID",
+  "team": "EVE",
+  "price": 5.3,
+  "ev_points": 1.97,
+  "horizon_ev": 9.92,
+  "q10_points": 1.0,
+  "q90_points": 4.21,
+  "ev_minutes": 57.1,
+  "p_appearance": 0.915,
+  "p_60_plus": 0.493,
+  "p_clean_sheet": 0.173,
+  "model_version": "20261226T184839Z",
+  "recent": [
+    {
+      "gw": 17,
+      "opp": "SUN",
+      "home": true,
+      "minutes": 45,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.15
+    },
+    {
+      "gw": 16,
+      "opp": "NFO",
+      "home": false,
+      "minutes": 45,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.06
+    },
+    {
+      "gw": 15,
+      "opp": "BHA",
+      "home": false,
+      "minutes": 90,
+      "points": 7,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.4
+    },
+    {
+      "gw": 14,
+      "opp": "FUL",
+      "home": true,
+      "minutes": 85,
+      "points": 4,
+      "goals": 0,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.13
+    },
+    {
+      "gw": 13,
+      "opp": "AVL",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 12,
+      "opp": "LIV",
+      "home": true,
+      "minutes": 73,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.02
+    }
+  ]
+}

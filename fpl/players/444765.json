@@ -1,0 +1,90 @@
+{
+  "code": 444765,
+  "name": "Van den Berg",
+  "position": "DEF",
+  "team": "BRE",
+  "price": 4.9,
+  "ev_points": 4.63,
+  "horizon_ev": 18.32,
+  "q10_points": 1.0,
+  "q90_points": 8.87,
+  "ev_minutes": 85.1,
+  "p_appearance": 0.964,
+  "p_60_plus": 0.936,
+  "p_clean_sheet": 0.328,
+  "model_version": "20261226T184839Z",
+  "recent": [
+    {
+      "gw": 17,
+      "opp": "IPS",
+      "home": false,
+      "minutes": 90,
+      "points": 10,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 2,
+      "xgi": 0.0
+    },
+    {
+      "gw": 16,
+      "opp": "NEW",
+      "home": true,
+      "minutes": 90,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.2
+    },
+    {
+      "gw": 15,
+      "opp": "FUL",
+      "home": false,
+      "minutes": 90,
+      "points": 8,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 14,
+      "opp": "MCI",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.06
+    },
+    {
+      "gw": 13,
+      "opp": "ARS",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 12,
+      "opp": "MUN",
+      "home": false,
+      "minutes": 90,
+      "points": 7,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 1,
+      "xgi": 0.0
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "code": 244042,
+  "name": "Muniz",
+  "position": "FWD",
+  "team": "FUL",
+  "price": 5.3,
+  "ev_points": 2.67,
+  "horizon_ev": 14.46,
+  "q10_points": 1.0,
+  "q90_points": 5.86,
+  "ev_minutes": 74.7,
+  "p_appearance": 0.95,
+  "p_60_plus": 0.769,
+  "p_clean_sheet": 0.179,
+  "model_version": "20261226T184839Z",
+  "pk": true,
+  "recent": [
+    {
+      "gw": 17,
+      "opp": "BHA",
+      "home": true,
+      "minutes": 90,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 16,
+      "opp": "LEE",
+      "home": false,
+      "minutes": 67,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.07
+    },
+    {
+      "gw": 15,
+      "opp": "BRE",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.4
+    },
+    {
+      "gw": 14,
+      "opp": "EVE",
+      "home": false,
+      "minutes": 90,
+      "points": 4,
+      "goals": 0,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.56
+    },
+    {
+      "gw": 13,
+      "opp": "TOT",
+      "home": false,
+      "minutes": 71,
+      "points": 9,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 3,
+      "xgi": 0.33
+    },
+    {
+      "gw": 12,
+      "opp": "BOU",
+      "home": true,
+      "minutes": 90,
+      "points": 6,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.87
+    }
+  ]
+}

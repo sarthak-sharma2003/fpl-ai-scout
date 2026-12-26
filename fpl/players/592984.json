@@ -1,0 +1,90 @@
+{
+  "code": 592984,
+  "name": "Andr\u00e9s",
+  "position": "MID",
+  "team": "BHA",
+  "price": 5.5,
+  "ev_points": 2.56,
+  "horizon_ev": 11.24,
+  "q10_points": 1.0,
+  "q90_points": 5.86,
+  "ev_minutes": 69.3,
+  "p_appearance": 0.941,
+  "p_60_plus": 0.684,
+  "p_clean_sheet": 0.295,
+  "model_version": "20261226T184839Z",
+  "recent": [
+    {
+      "gw": 17,
+      "opp": "FUL",
+      "home": false,
+      "minutes": 80,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.34
+    },
+    {
+      "gw": 16,
+      "opp": "IPS",
+      "home": true,
+      "minutes": 90,
+      "points": 6,
+      "goals": 0,
+      "assists": 1,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.05
+    },
+    {
+      "gw": 15,
+      "opp": "EVE",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 14,
+      "opp": "NFO",
+      "home": false,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.08
+    },
+    {
+      "gw": 13,
+      "opp": "BOU",
+      "home": false,
+      "minutes": 90,
+      "points": 5,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.12
+    },
+    {
+      "gw": 12,
+      "opp": "NEW",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.04
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "code": 568420,
+  "name": "Diomande",
+  "position": "DEF",
+  "team": "NFO",
+  "price": 5.3,
+  "ev_points": 3.54,
+  "horizon_ev": 18.42,
+  "q10_points": 0.0,
+  "q90_points": 7.17,
+  "ev_minutes": 78.5,
+  "p_appearance": 0.922,
+  "p_60_plus": 0.848,
+  "p_clean_sheet": 0.187,
+  "model_version": "20261226T184839Z",
+  "recent": [
+    {
+      "gw": 16,
+      "opp": "EVE",
+      "home": true,
+      "minutes": 90,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.43
+    },
+    {
+      "gw": 15,
+      "opp": "SUN",
+      "home": false,
+      "minutes": 90,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.19
+    },
+    {
+      "gw": 14,
+      "opp": "BHA",
+      "home": true,
+      "minutes": 90,
+      "points": 7,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.04
+    },
+    {
+      "gw": 13,
+      "opp": "HUL",
+      "home": false,
+      "minutes": 90,
+      "points": 4,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 12,
+      "opp": "CHE",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 11,
+      "opp": "BOU",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "gw": 18,
+  "bank": 9,
+  "free_transfers": 1,
+  "chip_advice": null,
+  "moves": [
+    {
+      "out": {
+        "code": 201666,
+        "name": "Barnes",
+        "team": "NEW",
+        "position": "MID",
+        "price": 6.6,
+        "ev": 4.35,
+        "pk": true
+      },
+      "in": {
+        "code": 247632,
+        "name": "Neto",
+        "team": "CHE",
+        "position": "MID",
+        "price": 6.6,
+        "ev": 5.48
+      }
+    }
+  ],
+  "squad_source": "synced"
+}

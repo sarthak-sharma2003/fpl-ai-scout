@@ -1,0 +1,91 @@
+{
+  "code": 424876,
+  "name": "Szoboszlai",
+  "position": "MID",
+  "team": "LIV",
+  "price": 6.9,
+  "ev_points": 3.75,
+  "horizon_ev": 18.52,
+  "q10_points": 1.0,
+  "q90_points": 9.43,
+  "ev_minutes": 83.4,
+  "p_appearance": 0.972,
+  "p_60_plus": 0.904,
+  "p_clean_sheet": 0.228,
+  "model_version": "20261226T184839Z",
+  "pk": true,
+  "recent": [
+    {
+      "gw": 16,
+      "opp": "TOT",
+      "home": true,
+      "minutes": 77,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.1
+    },
+    {
+      "gw": 15,
+      "opp": "LEE",
+      "home": true,
+      "minutes": 90,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.66
+    },
+    {
+      "gw": 14,
+      "opp": "CHE",
+      "home": false,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.34
+    },
+    {
+      "gw": 13,
+      "opp": "SUN",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.5
+    },
+    {
+      "gw": 12,
+      "opp": "EVE",
+      "home": false,
+      "minutes": 90,
+      "points": 10,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 3,
+      "xgi": 0.28
+    },
+    {
+      "gw": 11,
+      "opp": "MUN",
+      "home": true,
+      "minutes": 90,
+      "points": 9,
+      "goals": 1,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 1,
+      "xgi": 0.49
+    }
+  ]
+}

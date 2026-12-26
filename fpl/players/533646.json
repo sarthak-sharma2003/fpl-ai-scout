@@ -1,0 +1,90 @@
+{
+  "code": 533646,
+  "name": "Osorio",
+  "position": "MID",
+  "team": "CRY",
+  "price": 5.4,
+  "ev_points": 3.08,
+  "horizon_ev": 13.46,
+  "q10_points": 1.0,
+  "q90_points": 7.56,
+  "ev_minutes": 76.9,
+  "p_appearance": 0.964,
+  "p_60_plus": 0.799,
+  "p_clean_sheet": 0.225,
+  "model_version": "20261226T184839Z",
+  "recent": [
+    {
+      "gw": 16,
+      "opp": "SUN",
+      "home": false,
+      "minutes": 45,
+      "points": 13,
+      "goals": 2,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 3,
+      "xgi": 0.6
+    },
+    {
+      "gw": 15,
+      "opp": "MUN",
+      "home": true,
+      "minutes": 76,
+      "points": 11,
+      "goals": 0,
+      "assists": 2,
+      "cs": 1,
+      "bonus": 2,
+      "xgi": 0.72
+    },
+    {
+      "gw": 14,
+      "opp": "AVL",
+      "home": false,
+      "minutes": 68,
+      "points": 5,
+      "goals": 0,
+      "assists": 1,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.09
+    },
+    {
+      "gw": 13,
+      "opp": "CHE",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 12,
+      "opp": "HUL",
+      "home": true,
+      "minutes": 18,
+      "points": 4,
+      "goals": 0,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.03
+    },
+    {
+      "gw": 11,
+      "opp": "COV",
+      "home": false,
+      "minutes": 1,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

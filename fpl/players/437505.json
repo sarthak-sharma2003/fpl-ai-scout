@@ -1,0 +1,90 @@
+{
+  "code": 437505,
+  "name": "Isidor",
+  "position": "FWD",
+  "team": "SUN",
+  "price": 5.3,
+  "ev_points": 2.11,
+  "horizon_ev": 9.06,
+  "q10_points": 1.0,
+  "q90_points": 4.61,
+  "ev_minutes": 42.9,
+  "p_appearance": 0.909,
+  "p_60_plus": 0.26,
+  "p_clean_sheet": 0.217,
+  "model_version": "20261226T184839Z",
+  "recent": [
+    {
+      "gw": 17,
+      "opp": "EVE",
+      "home": false,
+      "minutes": 19,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 16,
+      "opp": "CRY",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 15,
+      "opp": "NFO",
+      "home": true,
+      "minutes": 45,
+      "points": 6,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 1,
+      "xgi": 0.91
+    },
+    {
+      "gw": 14,
+      "opp": "NEW",
+      "home": false,
+      "minutes": 80,
+      "points": 5,
+      "goals": 0,
+      "assists": 1,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.14
+    },
+    {
+      "gw": 13,
+      "opp": "LIV",
+      "home": false,
+      "minutes": 90,
+      "points": 8,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 2,
+      "xgi": 0.5
+    },
+    {
+      "gw": 12,
+      "opp": "TOT",
+      "home": true,
+      "minutes": 75,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.08
+    }
+  ]
+}

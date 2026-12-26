@@ -1,0 +1,35 @@
+{
+ "schema": 1,
+ "generatedAt": "2026-12-26T18:49:15.093236+00:00",
+ "season": "2026-27",
+ "tour": 90,
+ "matchday": 7,
+ "lastMatchday": 17,
+ "deadline": "2027-01-19T17:45:00+00:00",
+ "seasonOver": false,
+ "subs": null,
+ "budget": 101.7,
+ "maxPerClub": 3,
+ "round": "league",
+ "gamedays": [
+  "2027-01-19",
+  "2027-01-20"
+ ],
+ "subsAllowed": 2,
+ "checklist": [
+  "K. Mbapp\u00e9 is captain on Tuesday. On 6 points or fewer, give the armband to Vitinha before Wednesday's first match. You cannot switch back.",
+  "If one of your eleven does not play, bring on a substitute before the next day's first match. You can make up to 2.",
+  "Any change by hand, even to the bench order, turns automatic substitutions off for the whole matchday. You cannot turn them back on."
+ ],
+ "lineups": {
+  "sources": [],
+  "failed": [],
+  "players": 0,
+  "clubs": 0,
+  "matched": 0,
+  "listed": 0,
+  "matchRate": 0.0,
+  "note": "MD7: no club kicks off within 40h; not fetched"
+ },
+ "wait": "Make your moves in the last 12 hours. The predicted line-ups are only reliable by then, and this advice changes with them."
+}

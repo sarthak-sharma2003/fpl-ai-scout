@@ -1,0 +1,90 @@
+{
+  "code": 50175,
+  "name": "Welbeck",
+  "position": "FWD",
+  "team": "CHE",
+  "price": 5.7,
+  "ev_points": 2.62,
+  "horizon_ev": 11.2,
+  "q10_points": 1.0,
+  "q90_points": 6.74,
+  "ev_minutes": 49.3,
+  "p_appearance": 0.896,
+  "p_60_plus": 0.373,
+  "p_clean_sheet": 0.322,
+  "model_version": "20261226T184839Z",
+  "recent": [
+    {
+      "gw": 16,
+      "opp": "AVL",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.29
+    },
+    {
+      "gw": 15,
+      "opp": "MCI",
+      "home": false,
+      "minutes": 39,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 14,
+      "opp": "LIV",
+      "home": true,
+      "minutes": 60,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.14
+    },
+    {
+      "gw": 13,
+      "opp": "CRY",
+      "home": true,
+      "minutes": 14,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.09
+    },
+    {
+      "gw": 12,
+      "opp": "NFO",
+      "home": false,
+      "minutes": 45,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 11,
+      "opp": "LEE",
+      "home": true,
+      "minutes": 26,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.07
+    }
+  ]
+}

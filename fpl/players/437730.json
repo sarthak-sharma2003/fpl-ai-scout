@@ -1,0 +1,90 @@
+{
+  "code": 437730,
+  "name": "Semenyo",
+  "position": "MID",
+  "team": "MCI",
+  "price": 8.1,
+  "ev_points": 3.15,
+  "horizon_ev": 13.75,
+  "q10_points": 0.0,
+  "q90_points": 7.47,
+  "ev_minutes": 64.2,
+  "p_appearance": 0.893,
+  "p_60_plus": 0.623,
+  "p_clean_sheet": 0.399,
+  "model_version": "20261226T184839Z",
+  "recent": [
+    {
+      "gw": 16,
+      "opp": "HUL",
+      "home": true,
+      "minutes": 12,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.09
+    },
+    {
+      "gw": 15,
+      "opp": "CHE",
+      "home": true,
+      "minutes": 45,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.24
+    },
+    {
+      "gw": 14,
+      "opp": "BRE",
+      "home": false,
+      "minutes": 65,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.47
+    },
+    {
+      "gw": 13,
+      "opp": "LEE",
+      "home": true,
+      "minutes": 28,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.07
+    },
+    {
+      "gw": 12,
+      "opp": "ARS",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 11,
+      "opp": "FUL",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

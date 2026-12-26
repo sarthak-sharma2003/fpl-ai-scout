@@ -1,0 +1,90 @@
+{
+  "code": 172780,
+  "name": "Maddison",
+  "position": "MID",
+  "team": "TOT",
+  "price": 6.2,
+  "ev_points": 3.55,
+  "horizon_ev": 17.78,
+  "q10_points": 1.0,
+  "q90_points": 7.37,
+  "ev_minutes": 76.4,
+  "p_appearance": 0.967,
+  "p_60_plus": 0.79,
+  "p_clean_sheet": 0.221,
+  "model_version": "20261226T184839Z",
+  "recent": [
+    {
+      "gw": 17,
+      "opp": "BOU",
+      "home": true,
+      "minutes": 73,
+      "points": 11,
+      "goals": 1,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 3,
+      "xgi": 0.57
+    },
+    {
+      "gw": 16,
+      "opp": "LIV",
+      "home": false,
+      "minutes": 90,
+      "points": 9,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 2,
+      "xgi": 0.3
+    },
+    {
+      "gw": 15,
+      "opp": "HUL",
+      "home": false,
+      "minutes": 79,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.95
+    },
+    {
+      "gw": 14,
+      "opp": "ARS",
+      "home": true,
+      "minutes": 70,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.58
+    },
+    {
+      "gw": 13,
+      "opp": "FUL",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 12,
+      "opp": "SUN",
+      "home": false,
+      "minutes": 70,
+      "points": 16,
+      "goals": 2,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 3,
+      "xgi": 0.59
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "code": 208706,
+  "name": "Bruno G.",
+  "position": "MID",
+  "team": "ARS",
+  "price": 6.7,
+  "ev_points": 3.98,
+  "horizon_ev": 17.5,
+  "q10_points": 1.0,
+  "q90_points": 10.41,
+  "ev_minutes": 79.4,
+  "p_appearance": 0.965,
+  "p_60_plus": 0.84,
+  "p_clean_sheet": 0.468,
+  "model_version": "20261226T184839Z",
+  "recent": [
+    {
+      "gw": 16,
+      "opp": "MUN",
+      "home": true,
+      "minutes": 82,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.3
+    },
+    {
+      "gw": 15,
+      "opp": "BOU",
+      "home": true,
+      "minutes": 89,
+      "points": 9,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 2,
+      "xgi": 0.42
+    },
+    {
+      "gw": 14,
+      "opp": "TOT",
+      "home": false,
+      "minutes": 80,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.38
+    },
+    {
+      "gw": 13,
+      "opp": "BRE",
+      "home": false,
+      "minutes": 60,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.11
+    },
+    {
+      "gw": 12,
+      "opp": "MCI",
+      "home": true,
+      "minutes": 90,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.16
+    },
+    {
+      "gw": 11,
+      "opp": "NEW",
+      "home": false,
+      "minutes": 69,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.44
+    }
+  ]
+}

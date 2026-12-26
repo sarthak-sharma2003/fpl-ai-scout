@@ -1,0 +1,96 @@
+{
+  "code": 231747,
+  "name": "Mateta",
+  "position": "FWD",
+  "team": "CRY",
+  "price": 6.4,
+  "ev_points": 0.06,
+  "horizon_ev": 9.9,
+  "q10_points": 0.0,
+  "q90_points": 0.0,
+  "ev_minutes": 1.5,
+  "p_appearance": 0.025,
+  "p_60_plus": 0.013,
+  "p_clean_sheet": 0.225,
+  "model_version": "20261226T184839Z",
+  "flag": {
+    "status": "i",
+    "news": "Hamstring injury - Unknown return date",
+    "chance": 0
+  },
+  "pk": true,
+  "recent": [
+    {
+      "gw": 16,
+      "opp": "SUN",
+      "home": false,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 15,
+      "opp": "MUN",
+      "home": true,
+      "minutes": 90,
+      "points": 13,
+      "goals": 2,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 3,
+      "xgi": 1.73
+    },
+    {
+      "gw": 14,
+      "opp": "AVL",
+      "home": false,
+      "minutes": 77,
+      "points": 13,
+      "goals": 2,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 3,
+      "xgi": 0.53
+    },
+    {
+      "gw": 13,
+      "opp": "CHE",
+      "home": false,
+      "minutes": 68,
+      "points": 7,
+      "goals": 1,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 1,
+      "xgi": 0.71
+    },
+    {
+      "gw": 12,
+      "opp": "HUL",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 11,
+      "opp": "COV",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

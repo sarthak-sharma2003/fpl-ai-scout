@@ -1,0 +1,90 @@
+{
+  "code": 512462,
+  "name": "O'Brien",
+  "position": "DEF",
+  "team": "EVE",
+  "price": 4.8,
+  "ev_points": 2.24,
+  "horizon_ev": 11.23,
+  "q10_points": 0.0,
+  "q90_points": 5.25,
+  "ev_minutes": 61.8,
+  "p_appearance": 0.827,
+  "p_60_plus": 0.616,
+  "p_clean_sheet": 0.173,
+  "model_version": "20261226T184839Z",
+  "recent": [
+    {
+      "gw": 17,
+      "opp": "SUN",
+      "home": true,
+      "minutes": 45,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.18
+    },
+    {
+      "gw": 16,
+      "opp": "NFO",
+      "home": false,
+      "minutes": 45,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 15,
+      "opp": "BHA",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 14,
+      "opp": "FUL",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 13,
+      "opp": "AVL",
+      "home": false,
+      "minutes": 81,
+      "points": 10,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 1,
+      "xgi": 0.29
+    },
+    {
+      "gw": 12,
+      "opp": "LIV",
+      "home": true,
+      "minutes": 90,
+      "points": 4,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.02
+    }
+  ]
+}

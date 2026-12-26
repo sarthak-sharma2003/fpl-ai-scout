@@ -1,0 +1,90 @@
+{
+  "code": 501459,
+  "name": "Sakamoto",
+  "position": "MID",
+  "team": "COV",
+  "price": 4.8,
+  "ev_points": 2.79,
+  "horizon_ev": 13.35,
+  "q10_points": 1.0,
+  "q90_points": 5.31,
+  "ev_minutes": 72.8,
+  "p_appearance": 0.942,
+  "p_60_plus": 0.742,
+  "p_clean_sheet": 0.114,
+  "model_version": "20261226T184839Z",
+  "recent": [
+    {
+      "gw": 16,
+      "opp": "BOU",
+      "home": false,
+      "minutes": 26,
+      "points": 8,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 2,
+      "xgi": 0.17
+    },
+    {
+      "gw": 15,
+      "opp": "AVL",
+      "home": true,
+      "minutes": 72,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.17
+    },
+    {
+      "gw": 14,
+      "opp": "MUN",
+      "home": false,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.34
+    },
+    {
+      "gw": 13,
+      "opp": "IPS",
+      "home": true,
+      "minutes": 90,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.3
+    },
+    {
+      "gw": 12,
+      "opp": "LEE",
+      "home": false,
+      "minutes": 63,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 11,
+      "opp": "CRY",
+      "home": true,
+      "minutes": 90,
+      "points": 7,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.18
+    }
+  ]
+}

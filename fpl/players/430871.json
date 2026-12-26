@@ -1,0 +1,90 @@
+{
+  "code": 430871,
+  "name": "Cunha",
+  "position": "MID",
+  "team": "MUN",
+  "price": 7.7,
+  "ev_points": 3.25,
+  "horizon_ev": 13.53,
+  "q10_points": 1.0,
+  "q90_points": 9.23,
+  "ev_minutes": 61.3,
+  "p_appearance": 0.937,
+  "p_60_plus": 0.553,
+  "p_clean_sheet": 0.341,
+  "model_version": "20261226T184839Z",
+  "recent": [
+    {
+      "gw": 16,
+      "opp": "ARS",
+      "home": false,
+      "minutes": 11,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.04
+    },
+    {
+      "gw": 15,
+      "opp": "CRY",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 14,
+      "opp": "COV",
+      "home": true,
+      "minutes": 68,
+      "points": 14,
+      "goals": 2,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 2,
+      "xgi": 0.79
+    },
+    {
+      "gw": 13,
+      "opp": "NEW",
+      "home": false,
+      "minutes": 29,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 12,
+      "opp": "BRE",
+      "home": true,
+      "minutes": 27,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.38
+    },
+    {
+      "gw": 11,
+      "opp": "LIV",
+      "home": false,
+      "minutes": 45,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

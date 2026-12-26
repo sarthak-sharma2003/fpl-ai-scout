@@ -1,0 +1,95 @@
+{
+  "code": 232351,
+  "name": "Giles",
+  "position": "DEF",
+  "team": "HUL",
+  "price": 4.0,
+  "ev_points": 1.16,
+  "horizon_ev": 9.14,
+  "q10_points": 0.0,
+  "q90_points": 3.09,
+  "ev_minutes": 27.8,
+  "p_appearance": 0.412,
+  "p_60_plus": 0.257,
+  "p_clean_sheet": 0.447,
+  "model_version": "20261226T184839Z",
+  "flag": {
+    "status": "d",
+    "news": "Calf injury - 50% chance of playing",
+    "chance": 50
+  },
+  "recent": [
+    {
+      "gw": 16,
+      "opp": "MCI",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 15,
+      "opp": "TOT",
+      "home": true,
+      "minutes": 67,
+      "points": 10,
+      "goals": 0,
+      "assists": 1,
+      "cs": 1,
+      "bonus": 2,
+      "xgi": 0.14
+    },
+    {
+      "gw": 14,
+      "opp": "BOU",
+      "home": false,
+      "minutes": 88,
+      "points": 6,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.17
+    },
+    {
+      "gw": 13,
+      "opp": "NFO",
+      "home": true,
+      "minutes": 45,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.02
+    },
+    {
+      "gw": 12,
+      "opp": "CRY",
+      "home": false,
+      "minutes": 13,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 11,
+      "opp": "BHA",
+      "home": true,
+      "minutes": 23,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

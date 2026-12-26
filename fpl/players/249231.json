@@ -1,0 +1,90 @@
+{
+  "code": 249231,
+  "name": "Lewis-Potter",
+  "position": "MID",
+  "team": "BRE",
+  "price": 5.7,
+  "ev_points": 3.74,
+  "horizon_ev": 15.89,
+  "q10_points": 1.0,
+  "q90_points": 8.74,
+  "ev_minutes": 75.0,
+  "p_appearance": 0.957,
+  "p_60_plus": 0.771,
+  "p_clean_sheet": 0.328,
+  "model_version": "20261226T184839Z",
+  "recent": [
+    {
+      "gw": 17,
+      "opp": "IPS",
+      "home": false,
+      "minutes": 71,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.14
+    },
+    {
+      "gw": 16,
+      "opp": "NEW",
+      "home": true,
+      "minutes": 62,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.3
+    },
+    {
+      "gw": 15,
+      "opp": "FUL",
+      "home": false,
+      "minutes": 75,
+      "points": 9,
+      "goals": 1,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 1,
+      "xgi": 0.25
+    },
+    {
+      "gw": 14,
+      "opp": "MCI",
+      "home": true,
+      "minutes": 66,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.47
+    },
+    {
+      "gw": 13,
+      "opp": "ARS",
+      "home": true,
+      "minutes": 78,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.39
+    },
+    {
+      "gw": 12,
+      "opp": "MUN",
+      "home": false,
+      "minutes": 90,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.17
+    }
+  ]
+}

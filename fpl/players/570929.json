@@ -1,0 +1,42 @@
+{
+  "code": 570929,
+  "name": "Whittaker",
+  "position": "MID",
+  "team": "SUN",
+  "price": 4.5,
+  "ev_points": 0.03,
+  "horizon_ev": 0.16,
+  "q10_points": 0.0,
+  "q90_points": 0.0,
+  "ev_minutes": 0.9,
+  "p_appearance": 0.022,
+  "p_60_plus": 0.004,
+  "p_clean_sheet": 0.217,
+  "model_version": "20261226T184839Z",
+  "recent": [
+    {
+      "gw": 17,
+      "opp": "EVE",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 16,
+      "opp": "CRY",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

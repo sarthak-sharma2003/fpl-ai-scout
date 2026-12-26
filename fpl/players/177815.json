@@ -1,0 +1,91 @@
+{
+  "code": 177815,
+  "name": "Calvert-Lewin",
+  "position": "FWD",
+  "team": "LEE",
+  "price": 6.5,
+  "ev_points": 3.57,
+  "horizon_ev": 16.33,
+  "q10_points": 1.0,
+  "q90_points": 8.52,
+  "ev_minutes": 85.4,
+  "p_appearance": 0.981,
+  "p_60_plus": 0.933,
+  "p_clean_sheet": 0.293,
+  "model_version": "20261226T184839Z",
+  "pk": true,
+  "recent": [
+    {
+      "gw": 17,
+      "opp": "AVL",
+      "home": false,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.1
+    },
+    {
+      "gw": 16,
+      "opp": "FUL",
+      "home": true,
+      "minutes": 90,
+      "points": 11,
+      "goals": 2,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 3,
+      "xgi": 2.57
+    },
+    {
+      "gw": 15,
+      "opp": "LIV",
+      "home": false,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.55
+    },
+    {
+      "gw": 14,
+      "opp": "IPS",
+      "home": true,
+      "minutes": 90,
+      "points": 13,
+      "goals": 2,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 3,
+      "xgi": 0.9
+    },
+    {
+      "gw": 13,
+      "opp": "MCI",
+      "home": false,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 12,
+      "opp": "COV",
+      "home": true,
+      "minutes": 76,
+      "points": 7,
+      "goals": 1,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 1,
+      "xgi": 0.8
+    }
+  ]
+}

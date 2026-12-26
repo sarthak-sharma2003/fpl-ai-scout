@@ -1,0 +1,42 @@
+{
+  "code": 576622,
+  "name": "Armer",
+  "position": "DEF",
+  "team": "MUN",
+  "price": 4.0,
+  "ev_points": 0.05,
+  "horizon_ev": 0.2,
+  "q10_points": 0.0,
+  "q90_points": 0.0,
+  "ev_minutes": 1.3,
+  "p_appearance": 0.025,
+  "p_60_plus": 0.008,
+  "p_clean_sheet": 0.341,
+  "model_version": "20261226T184839Z",
+  "recent": [
+    {
+      "gw": 16,
+      "opp": "ARS",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 15,
+      "opp": "CRY",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

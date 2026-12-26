@@ -1,0 +1,90 @@
+{
+  "code": 232653,
+  "name": "J.Ramsey",
+  "position": "MID",
+  "team": "NEW",
+  "price": 4.8,
+  "ev_points": 2.63,
+  "horizon_ev": 11.9,
+  "q10_points": 1.0,
+  "q90_points": 5.55,
+  "ev_minutes": 75.0,
+  "p_appearance": 0.951,
+  "p_60_plus": 0.774,
+  "p_clean_sheet": 0.321,
+  "model_version": "20261226T184839Z",
+  "recent": [
+    {
+      "gw": 16,
+      "opp": "BRE",
+      "home": false,
+      "minutes": 90,
+      "points": 6,
+      "goals": 0,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 2,
+      "xgi": 0.14
+    },
+    {
+      "gw": 15,
+      "opp": "IPS",
+      "home": false,
+      "minutes": 87,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 14,
+      "opp": "SUN",
+      "home": true,
+      "minutes": 79,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.13
+    },
+    {
+      "gw": 13,
+      "opp": "MUN",
+      "home": true,
+      "minutes": 64,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.04
+    },
+    {
+      "gw": 12,
+      "opp": "BHA",
+      "home": false,
+      "minutes": 83,
+      "points": 4,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.08
+    },
+    {
+      "gw": 11,
+      "opp": "ARS",
+      "home": true,
+      "minutes": 45,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.13
+    }
+  ]
+}

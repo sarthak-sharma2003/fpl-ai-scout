@@ -1,0 +1,90 @@
+{
+  "code": 184029,
+  "name": "\u00d8degaard",
+  "position": "MID",
+  "team": "ARS",
+  "price": 6.8,
+  "ev_points": 3.73,
+  "horizon_ev": 16.94,
+  "q10_points": 1.0,
+  "q90_points": 9.62,
+  "ev_minutes": 81.1,
+  "p_appearance": 0.966,
+  "p_60_plus": 0.869,
+  "p_clean_sheet": 0.468,
+  "model_version": "20261226T184839Z",
+  "recent": [
+    {
+      "gw": 16,
+      "opp": "MUN",
+      "home": true,
+      "minutes": 82,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.1
+    },
+    {
+      "gw": 15,
+      "opp": "BOU",
+      "home": true,
+      "minutes": 90,
+      "points": 15,
+      "goals": 2,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 3,
+      "xgi": 1.34
+    },
+    {
+      "gw": 14,
+      "opp": "TOT",
+      "home": false,
+      "minutes": 61,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.1
+    },
+    {
+      "gw": 13,
+      "opp": "BRE",
+      "home": false,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.56
+    },
+    {
+      "gw": 12,
+      "opp": "MCI",
+      "home": true,
+      "minutes": 57,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.05
+    },
+    {
+      "gw": 11,
+      "opp": "NEW",
+      "home": false,
+      "minutes": 90,
+      "points": 5,
+      "goals": 0,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.43
+    }
+  ]
+}

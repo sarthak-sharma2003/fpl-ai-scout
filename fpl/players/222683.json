@@ -1,0 +1,90 @@
+{
+  "code": 222683,
+  "name": "Kluivert",
+  "position": "MID",
+  "team": "BOU",
+  "price": 5.9,
+  "ev_points": 3.3,
+  "horizon_ev": 14.49,
+  "q10_points": 1.0,
+  "q90_points": 7.39,
+  "ev_minutes": 75.1,
+  "p_appearance": 0.952,
+  "p_60_plus": 0.775,
+  "p_clean_sheet": 0.253,
+  "model_version": "20261226T184839Z",
+  "recent": [
+    {
+      "gw": 17,
+      "opp": "TOT",
+      "home": false,
+      "minutes": 61,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.22
+    },
+    {
+      "gw": 16,
+      "opp": "COV",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.65
+    },
+    {
+      "gw": 15,
+      "opp": "ARS",
+      "home": false,
+      "minutes": 63,
+      "points": 5,
+      "goals": 0,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.86
+    },
+    {
+      "gw": 14,
+      "opp": "HUL",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.19
+    },
+    {
+      "gw": 13,
+      "opp": "BHA",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 12,
+      "opp": "FUL",
+      "home": false,
+      "minutes": 30,
+      "points": 3,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.46
+    }
+  ]
+}

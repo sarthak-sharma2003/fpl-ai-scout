@@ -1,0 +1,54 @@
+{
+  "code": 628799,
+  "name": "Casey",
+  "position": "MID",
+  "team": "FUL",
+  "price": 4.5,
+  "ev_points": 0.06,
+  "horizon_ev": 0.3,
+  "q10_points": 0.0,
+  "q90_points": 0.19,
+  "ev_minutes": 1.9,
+  "p_appearance": 0.043,
+  "p_60_plus": 0.01,
+  "p_clean_sheet": 0.179,
+  "model_version": "20261226T184839Z",
+  "recent": [
+    {
+      "gw": 17,
+      "opp": "BHA",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 16,
+      "opp": "LEE",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 15,
+      "opp": "BRE",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

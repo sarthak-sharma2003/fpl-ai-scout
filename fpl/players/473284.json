@@ -1,0 +1,90 @@
+{
+  "code": 473284,
+  "name": "Tzolakis",
+  "position": "GKP",
+  "team": "HUL",
+  "price": 4.7,
+  "ev_points": 4.17,
+  "horizon_ev": 18.8,
+  "q10_points": 1.0,
+  "q90_points": 8.19,
+  "ev_minutes": 87.7,
+  "p_appearance": 0.978,
+  "p_60_plus": 0.973,
+  "p_clean_sheet": 0.447,
+  "model_version": "20261226T184839Z",
+  "recent": [
+    {
+      "gw": 16,
+      "opp": "MCI",
+      "home": false,
+      "minutes": 90,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 15,
+      "opp": "TOT",
+      "home": true,
+      "minutes": 90,
+      "points": 10,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 3,
+      "xgi": 0.0
+    },
+    {
+      "gw": 14,
+      "opp": "BOU",
+      "home": false,
+      "minutes": 90,
+      "points": 11,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 3,
+      "xgi": 0.0
+    },
+    {
+      "gw": 13,
+      "opp": "NFO",
+      "home": true,
+      "minutes": 90,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 12,
+      "opp": "CRY",
+      "home": false,
+      "minutes": 90,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 11,
+      "opp": "BHA",
+      "home": true,
+      "minutes": 90,
+      "points": 10,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 2,
+      "xgi": 0.0
+    }
+  ]
+}

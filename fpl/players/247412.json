@@ -1,0 +1,95 @@
+{
+  "code": 247412,
+  "name": "Strand Larsen",
+  "position": "FWD",
+  "team": "CRY",
+  "price": 5.9,
+  "ev_points": 1.12,
+  "horizon_ev": 6.35,
+  "q10_points": 0.0,
+  "q90_points": 1.78,
+  "ev_minutes": 22.8,
+  "p_appearance": 0.51,
+  "p_60_plus": 0.125,
+  "p_clean_sheet": 0.225,
+  "model_version": "20261226T184839Z",
+  "flag": {
+    "status": "d",
+    "news": "Ankle injury - 75% chance of playing",
+    "chance": 75
+  },
+  "recent": [
+    {
+      "gw": 16,
+      "opp": "SUN",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 15,
+      "opp": "MUN",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 14,
+      "opp": "AVL",
+      "home": false,
+      "minutes": 12,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 13,
+      "opp": "CHE",
+      "home": false,
+      "minutes": 21,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.13
+    },
+    {
+      "gw": 12,
+      "opp": "HUL",
+      "home": true,
+      "minutes": 90,
+      "points": 6,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.17
+    },
+    {
+      "gw": 11,
+      "opp": "COV",
+      "home": false,
+      "minutes": 78,
+      "points": 10,
+      "goals": 1,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 1,
+      "xgi": 0.86
+    }
+  ]
+}

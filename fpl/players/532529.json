@@ -1,0 +1,90 @@
+{
+  "code": 532529,
+  "name": "Hinshelwood",
+  "position": "MID",
+  "team": "BHA",
+  "price": 5.8,
+  "ev_points": 4.27,
+  "horizon_ev": 18.63,
+  "q10_points": 1.0,
+  "q90_points": 8.95,
+  "ev_minutes": 74.0,
+  "p_appearance": 0.964,
+  "p_60_plus": 0.751,
+  "p_clean_sheet": 0.295,
+  "model_version": "20261226T184839Z",
+  "recent": [
+    {
+      "gw": 17,
+      "opp": "FUL",
+      "home": false,
+      "minutes": 90,
+      "points": 16,
+      "goals": 2,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 3,
+      "xgi": 0.69
+    },
+    {
+      "gw": 16,
+      "opp": "IPS",
+      "home": true,
+      "minutes": 73,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.73
+    },
+    {
+      "gw": 15,
+      "opp": "EVE",
+      "home": true,
+      "minutes": 72,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.84
+    },
+    {
+      "gw": 14,
+      "opp": "NFO",
+      "home": false,
+      "minutes": 11,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 13,
+      "opp": "BOU",
+      "home": false,
+      "minutes": 79,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.15
+    },
+    {
+      "gw": 12,
+      "opp": "NEW",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

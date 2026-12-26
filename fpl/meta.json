@@ -1,0 +1,132 @@
+{
+  "generated_at": "2026-12-26T18:48:58.980790+00:00",
+  "commit": "a76a897",
+  "changelog": [
+    {
+      "sha": "831bd54",
+      "date": "2026-12-25T01:52:32-06:00",
+      "subject": "Keep the page styled for people who had it open during an update"
+    },
+    {
+      "sha": "9eba114",
+      "date": "2026-12-25T01:44:43-06:00",
+      "subject": "Keep every player's hands inside the card"
+    },
+    {
+      "sha": "c422aae",
+      "date": "2026-12-25T01:37:09-06:00",
+      "subject": "Night: a dark, quiet look for both sites"
+    },
+    {
+      "sha": "ad0e453",
+      "date": "2026-12-25T01:23:58-06:00",
+      "subject": "Line up the player cards in Safari"
+    },
+    {
+      "sha": "544cc71",
+      "date": "2026-12-25T01:22:35-06:00",
+      "subject": "Put the team in formation"
+    },
+    {
+      "sha": "97916d2",
+      "date": "2026-12-25T01:02:33-06:00",
+      "subject": "A new look for both sites"
+    },
+    {
+      "sha": "9265d00",
+      "date": "2026-12-24T17:55:58-06:00",
+      "subject": "UCL: a quick tap on the next player is no longer lost"
+    },
+    {
+      "sha": "63861d9",
+      "date": "2026-12-24T17:49:35-06:00",
+      "subject": "UCL: tap a player for their matches this season"
+    },
+    {
+      "sha": "f4663cb",
+      "date": "2026-12-24T17:38:34-06:00",
+      "subject": "Show more of each player, and posed photos in FPL too"
+    },
+    {
+      "sha": "807c6e7",
+      "date": "2026-12-24T17:25:02-06:00",
+      "subject": "Night cards on the pitch, with UEFA's posed photos"
+    },
+    {
+      "sha": "2999368",
+      "date": "2026-12-24T17:08:11-06:00",
+      "subject": "Show each player's photo on the pitch"
+    },
+    {
+      "sha": "920733b",
+      "date": "2026-12-24T07:23:12-06:00",
+      "subject": "Read a rival's own squad, not a Free Hit or a boosted bench"
+    },
+    {
+      "sha": "63e1b4c",
+      "date": "2026-12-24T07:14:47-06:00",
+      "subject": "Fit the hand-pick table to a phone"
+    },
+    {
+      "sha": "1f086b4",
+      "date": "2026-12-24T07:12:02-06:00",
+      "subject": "List the bench in the email as the site does"
+    },
+    {
+      "sha": "89f9857",
+      "date": "2026-12-24T07:09:38-06:00",
+      "subject": "Count a swap for what it adds to the best eleven"
+    },
+    {
+      "sha": "543741b",
+      "date": "2026-12-24T07:08:33-06:00",
+      "subject": "Bracket the multi-line checklist sentences for the linter"
+    },
+    {
+      "sha": "33ad011",
+      "date": "2026-12-24T06:58:47-06:00",
+      "subject": "Redesign both sites around what to do this week"
+    },
+    {
+      "sha": "112fafa",
+      "date": "2026-12-24T06:58:47-06:00",
+      "subject": "Name the 15 players to buy when the advice is the Wildcard"
+    },
+    {
+      "sha": "872686f",
+      "date": "2026-12-24T06:40:09-06:00",
+      "subject": "Say the season is over once the last deadline passes"
+    },
+    {
+      "sha": "ddf53ae",
+      "date": "2026-12-24T06:34:30-06:00",
+      "subject": "Keep both sites updating through bad days"
+    },
+    {
+      "sha": "6d50943",
+      "date": "2026-12-24T06:12:27-06:00",
+      "subject": "Read only the FPL fields the app uses"
+    },
+    {
+      "sha": "004d91a",
+      "date": "2026-12-24T06:03:53-06:00",
+      "subject": "UCL: use chips and free transfers before they go to waste"
+    },
+    {
+      "sha": "10f67fd",
+      "date": "2026-12-24T05:00:54-06:00",
+      "subject": "UCL: test the chip bars, break bench ties, record a played Limitless"
+    },
+    {
+      "sha": "bc5437a",
+      "date": "2026-12-24T04:05:39-06:00",
+      "subject": "UCL: replay the live forecast, refresh more on matchdays"
+    },
+    {
+      "sha": "19f4b1e",
+      "date": "2026-12-24T03:13:44-06:00",
+      "subject": "Report: exact pick changes and a fixed ownership check"
+    }
+  ],
+  "model_version": "20261226T184839Z"
+}

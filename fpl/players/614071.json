@@ -1,0 +1,90 @@
+{
+  "code": 614071,
+  "name": "Manzambi",
+  "position": "MID",
+  "team": "AVL",
+  "price": 6.2,
+  "ev_points": 2.74,
+  "horizon_ev": 13.77,
+  "q10_points": 1.0,
+  "q90_points": 7.44,
+  "ev_minutes": 79.1,
+  "p_appearance": 0.973,
+  "p_60_plus": 0.831,
+  "p_clean_sheet": 0.209,
+  "model_version": "20261226T184839Z",
+  "recent": [
+    {
+      "gw": 17,
+      "opp": "LEE",
+      "home": true,
+      "minutes": 90,
+      "points": 8,
+      "goals": 0,
+      "assists": 1,
+      "cs": 1,
+      "bonus": 2,
+      "xgi": 0.58
+    },
+    {
+      "gw": 16,
+      "opp": "CHE",
+      "home": false,
+      "minutes": 77,
+      "points": 11,
+      "goals": 0,
+      "assists": 2,
+      "cs": 1,
+      "bonus": 2,
+      "xgi": 0.2
+    },
+    {
+      "gw": 15,
+      "opp": "COV",
+      "home": false,
+      "minutes": 55,
+      "points": 11,
+      "goals": 1,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 1,
+      "xgi": 0.91
+    },
+    {
+      "gw": 14,
+      "opp": "CRY",
+      "home": true,
+      "minutes": 45,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.04
+    },
+    {
+      "gw": 13,
+      "opp": "EVE",
+      "home": true,
+      "minutes": 84,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.41
+    },
+    {
+      "gw": 12,
+      "opp": "IPS",
+      "home": false,
+      "minutes": 90,
+      "points": 9,
+      "goals": 0,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 2,
+      "xgi": 0.58
+    }
+  ]
+}

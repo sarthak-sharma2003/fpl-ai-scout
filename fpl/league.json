@@ -1,0 +1,2940 @@
+{
+  "configured": true,
+  "note": null,
+  "league": {
+    "id": 928777,
+    "name": "League of AI misfits",
+    "fetched_at": "2026-12-26 18:44:58.706209"
+  },
+  "our_entry_id": 5874404,
+  "our_squad_source": "synced picks",
+  "picks_gw": 16,
+  "projection_gw": 18,
+  "standings": [
+    {
+      "entry_id": 190324,
+      "entry_name": "Alibrime",
+      "player_name": "Ali \u0130\u00e7ingir",
+      "rank": 1,
+      "last_rank": 1,
+      "total": 1002,
+      "event_total": 30,
+      "is_us": false,
+      "chips_used": [
+        {
+          "chip": "freehit",
+          "gw": 5
+        },
+        {
+          "chip": "wildcard",
+          "gw": 9
+        }
+      ],
+      "bank": 2.2,
+      "team_value": 101.7,
+      "projected_next_ev": 52.3,
+      "captain": {
+        "code": 223094,
+        "name": "Haaland",
+        "team": "MCI",
+        "position": "FWD",
+        "price": 15.9,
+        "ev": 5.49,
+        "multiplier": 2,
+        "is_captain": true
+      },
+      "squad": [
+        {
+          "code": 201658,
+          "name": "Tavernier",
+          "team": "BOU",
+          "position": "MID",
+          "price": 6.8,
+          "ev": 4.85,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 154561,
+          "name": "Raya",
+          "team": "ARS",
+          "position": "GKP",
+          "price": 6.2,
+          "ev": 3.71,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 483067,
+          "name": "Silva",
+          "team": "BOU",
+          "position": "DEF",
+          "price": 5.3,
+          "ev": 4.24,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 610799,
+          "name": "Vuskovic",
+          "team": "BHA",
+          "position": "DEF",
+          "price": 5.6,
+          "ev": 4.36,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 522047,
+          "name": "Muharemovi\u0107",
+          "team": "LEE",
+          "position": "DEF",
+          "price": 5.5,
+          "ev": 4.39,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 108413,
+          "name": "Hughes",
+          "team": "CRY",
+          "position": "MID",
+          "price": 4.2,
+          "ev": 0.24,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 494595,
+          "name": "Wirtz",
+          "team": "LIV",
+          "position": "MID",
+          "price": 8.1,
+          "ev": 4.71,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 244850,
+          "name": "Rogers",
+          "team": "CHE",
+          "position": "MID",
+          "price": 8.0,
+          "ev": 5.63,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 184029,
+          "name": "\u00d8degaard",
+          "team": "ARS",
+          "position": "MID",
+          "price": 6.8,
+          "ev": 3.73,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 517052,
+          "name": "N.Jackson",
+          "team": "AVL",
+          "position": "FWD",
+          "price": 7.0,
+          "ev": 3.23,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 223094,
+          "name": "Haaland",
+          "team": "MCI",
+          "position": "FWD",
+          "price": 15.9,
+          "ev": 5.49,
+          "multiplier": 2,
+          "is_captain": true
+        },
+        {
+          "code": 647850,
+          "name": "Kostoulas",
+          "team": "BHA",
+          "position": "FWD",
+          "price": 5.4,
+          "ev": 2.46,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 67089,
+          "name": "Dubravka",
+          "team": "TOT",
+          "position": "GKP",
+          "price": 3.8,
+          "ev": 0.12,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 97032,
+          "name": "Virgil",
+          "team": "LIV",
+          "position": "DEF",
+          "price": 6.4,
+          "ev": 0.36,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 199798,
+          "name": "Konsa",
+          "team": "ARS",
+          "position": "DEF",
+          "price": 4.5,
+          "ev": 3.58,
+          "multiplier": 0,
+          "is_captain": false
+        }
+      ]
+    },
+    {
+      "entry_id": 5874404,
+      "entry_name": "Xabi's Long-Xo",
+      "player_name": "Sarthak Sharma",
+      "rank": 2,
+      "last_rank": 2,
+      "total": 955,
+      "event_total": 22,
+      "is_us": true,
+      "chips_used": [
+        {
+          "chip": "3xc",
+          "gw": 13
+        },
+        {
+          "chip": "wildcard",
+          "gw": 14
+        },
+        {
+          "chip": "bboost",
+          "gw": 16
+        },
+        {
+          "chip": "freehit",
+          "gw": 17
+        }
+      ],
+      "bank": 0.9,
+      "team_value": 100.1,
+      "projected_next_ev": 52.3,
+      "captain": {
+        "code": 223094,
+        "name": "Haaland",
+        "team": "MCI",
+        "position": "FWD",
+        "price": 15.9,
+        "ev": 5.49,
+        "multiplier": 2,
+        "is_captain": true
+      },
+      "squad": [
+        {
+          "code": 463210,
+          "name": "Charles",
+          "team": "FUL",
+          "position": "MID",
+          "price": 4.9,
+          "ev": 2.44,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 215379,
+          "name": "Anderson",
+          "team": "MCI",
+          "position": "MID",
+          "price": 6.2,
+          "ev": 4.03,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 80201,
+          "name": "Leno",
+          "team": "FUL",
+          "position": "GKP",
+          "price": 4.5,
+          "ev": 3.35,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 219168,
+          "name": "Isak",
+          "team": "LIV",
+          "position": "FWD",
+          "price": 9.2,
+          "ev": 3.27,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 223094,
+          "name": "Haaland",
+          "team": "MCI",
+          "position": "FWD",
+          "price": 15.9,
+          "ev": 5.49,
+          "multiplier": 2,
+          "is_captain": true
+        },
+        {
+          "code": 586309,
+          "name": "Barry",
+          "team": "EVE",
+          "position": "FWD",
+          "price": 5.7,
+          "ev": 3.48,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 201666,
+          "name": "Barnes",
+          "team": "NEW",
+          "position": "MID",
+          "price": 6.6,
+          "ev": 4.35,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 60307,
+          "name": "Gro\u00df",
+          "team": "BHA",
+          "position": "MID",
+          "price": 6.4,
+          "ev": 4.39,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 173774,
+          "name": "Elvedi",
+          "team": "LEE",
+          "position": "DEF",
+          "price": 4.5,
+          "ev": 4.21,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 522047,
+          "name": "Muharemovi\u0107",
+          "team": "LEE",
+          "position": "DEF",
+          "price": 5.5,
+          "ev": 4.39,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 606702,
+          "name": "Jacquet",
+          "team": "LIV",
+          "position": "DEF",
+          "price": 5.3,
+          "ev": 4.58,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 486672,
+          "name": "Caicedo",
+          "team": "CHE",
+          "position": "MID",
+          "price": 5.3,
+          "ev": 4.07,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 226597,
+          "name": "Gabriel",
+          "team": "ARS",
+          "position": "DEF",
+          "price": 8.3,
+          "ev": 4.66,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 116535,
+          "name": "A.Becker",
+          "team": "LIV",
+          "position": "GKP",
+          "price": 5.5,
+          "ev": 3.8,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 465730,
+          "name": "De Cuyper",
+          "team": "BHA",
+          "position": "DEF",
+          "price": 5.8,
+          "ev": 4.18,
+          "multiplier": 1,
+          "is_captain": false
+        }
+      ]
+    },
+    {
+      "entry_id": 6286989,
+      "entry_name": "Ha Ha land",
+      "player_name": "Sumit Sharma",
+      "rank": 3,
+      "last_rank": 3,
+      "total": 954,
+      "event_total": 22,
+      "is_us": false,
+      "chips_used": [
+        {
+          "chip": "3xc",
+          "gw": 3
+        },
+        {
+          "chip": "wildcard",
+          "gw": 4
+        }
+      ],
+      "bank": 0.2,
+      "team_value": 102.0,
+      "projected_next_ev": 52.4,
+      "captain": {
+        "code": 223094,
+        "name": "Haaland",
+        "team": "MCI",
+        "position": "FWD",
+        "price": 15.9,
+        "ev": 5.49,
+        "multiplier": 2,
+        "is_captain": true
+      },
+      "squad": [
+        {
+          "code": 522047,
+          "name": "Muharemovi\u0107",
+          "team": "LEE",
+          "position": "DEF",
+          "price": 5.5,
+          "ev": 4.39,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 154561,
+          "name": "Raya",
+          "team": "ARS",
+          "position": "GKP",
+          "price": 6.2,
+          "ev": 3.71,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 465730,
+          "name": "De Cuyper",
+          "team": "BHA",
+          "position": "DEF",
+          "price": 5.8,
+          "ev": 4.18,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 463981,
+          "name": "Hill",
+          "team": "BOU",
+          "position": "DEF",
+          "price": 6.0,
+          "ev": 4.46,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 199798,
+          "name": "Konsa",
+          "team": "ARS",
+          "position": "DEF",
+          "price": 4.5,
+          "ev": 3.58,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 469142,
+          "name": "Van Hecke",
+          "team": "TOT",
+          "position": "DEF",
+          "price": 5.2,
+          "ev": 3.59,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 184029,
+          "name": "\u00d8degaard",
+          "team": "ARS",
+          "position": "MID",
+          "price": 6.8,
+          "ev": 3.73,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 60307,
+          "name": "Gro\u00df",
+          "team": "BHA",
+          "position": "MID",
+          "price": 6.4,
+          "ev": 4.39,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 494595,
+          "name": "Wirtz",
+          "team": "LIV",
+          "position": "MID",
+          "price": 8.1,
+          "ev": 4.71,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 201658,
+          "name": "Tavernier",
+          "team": "BOU",
+          "position": "MID",
+          "price": 6.8,
+          "ev": 4.85,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 223094,
+          "name": "Haaland",
+          "team": "MCI",
+          "position": "FWD",
+          "price": 15.9,
+          "ev": 5.49,
+          "multiplier": 2,
+          "is_captain": true
+        },
+        {
+          "code": 444102,
+          "name": "Evanilson",
+          "team": "BOU",
+          "position": "FWD",
+          "price": 6.7,
+          "ev": 3.37,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 473284,
+          "name": "Tzolakis",
+          "team": "HUL",
+          "position": "GKP",
+          "price": 4.7,
+          "ev": 4.17,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 122806,
+          "name": "McGinn",
+          "team": "AVL",
+          "position": "MID",
+          "price": 5.3,
+          "ev": 3.32,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 543968,
+          "name": "Emersonn",
+          "team": "IPS",
+          "position": "FWD",
+          "price": 5.3,
+          "ev": 1.16,
+          "multiplier": 0,
+          "is_captain": false
+        }
+      ]
+    },
+    {
+      "entry_id": 9927826,
+      "entry_name": "Var-ified XI",
+      "player_name": "Vatsal Jain",
+      "rank": 4,
+      "last_rank": 4,
+      "total": 938,
+      "event_total": 25,
+      "is_us": false,
+      "chips_used": [
+        {
+          "chip": "wildcard",
+          "gw": 7
+        },
+        {
+          "chip": "freehit",
+          "gw": 11
+        },
+        {
+          "chip": "3xc",
+          "gw": 16
+        }
+      ],
+      "bank": 1.6,
+      "team_value": 102.0,
+      "projected_next_ev": 54.1,
+      "captain": {
+        "code": 223094,
+        "name": "Haaland",
+        "team": "MCI",
+        "position": "FWD",
+        "price": 15.9,
+        "ev": 5.49,
+        "multiplier": 3,
+        "is_captain": true
+      },
+      "squad": [
+        {
+          "code": 201666,
+          "name": "Barnes",
+          "team": "NEW",
+          "position": "MID",
+          "price": 6.6,
+          "ev": 4.35,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 489639,
+          "name": "Verbruggen",
+          "team": "BHA",
+          "position": "GKP",
+          "price": 5.0,
+          "ev": 4.68,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 483067,
+          "name": "Silva",
+          "team": "BOU",
+          "position": "DEF",
+          "price": 5.3,
+          "ev": 4.24,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 200834,
+          "name": "Mukiele",
+          "team": "SUN",
+          "position": "DEF",
+          "price": 5.3,
+          "ev": 3.61,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 226597,
+          "name": "Gabriel",
+          "team": "ARS",
+          "position": "DEF",
+          "price": 8.3,
+          "ev": 4.66,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 575476,
+          "name": "Murillo",
+          "team": "NFO",
+          "position": "DEF",
+          "price": 5.5,
+          "ev": 2.64,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 244850,
+          "name": "Rogers",
+          "team": "CHE",
+          "position": "MID",
+          "price": 8.0,
+          "ev": 5.63,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 494595,
+          "name": "Wirtz",
+          "team": "LIV",
+          "position": "MID",
+          "price": 8.1,
+          "ev": 4.71,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 60307,
+          "name": "Gro\u00df",
+          "team": "BHA",
+          "position": "MID",
+          "price": 6.4,
+          "ev": 4.39,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 223094,
+          "name": "Haaland",
+          "team": "MCI",
+          "position": "FWD",
+          "price": 15.9,
+          "ev": 5.49,
+          "multiplier": 3,
+          "is_captain": true
+        },
+        {
+          "code": 586309,
+          "name": "Barry",
+          "team": "EVE",
+          "position": "FWD",
+          "price": 5.7,
+          "ev": 3.48,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 444102,
+          "name": "Evanilson",
+          "team": "BOU",
+          "position": "FWD",
+          "price": 6.7,
+          "ev": 3.37,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 154561,
+          "name": "Raya",
+          "team": "ARS",
+          "position": "GKP",
+          "price": 6.2,
+          "ev": 3.71,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 243413,
+          "name": "Slater",
+          "team": "HUL",
+          "position": "MID",
+          "price": 4.5,
+          "ev": 3.25,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 199798,
+          "name": "Konsa",
+          "team": "ARS",
+          "position": "DEF",
+          "price": 4.5,
+          "ev": 3.58,
+          "multiplier": 0,
+          "is_captain": false
+        }
+      ]
+    },
+    {
+      "entry_id": 4801643,
+      "entry_name": "Bangladesh FC",
+      "player_name": "Aamer Quazi",
+      "rank": 5,
+      "last_rank": 5,
+      "total": 839,
+      "event_total": 9,
+      "is_us": false,
+      "chips_used": [],
+      "bank": 0.0,
+      "team_value": 98.6,
+      "projected_next_ev": 48.1,
+      "captain": {
+        "code": 141746,
+        "name": "B.Fernandes",
+        "team": "MUN",
+        "position": "MID",
+        "price": 11.7,
+        "ev": 5.93,
+        "multiplier": 2,
+        "is_captain": true
+      },
+      "squad": [
+        {
+          "code": 243413,
+          "name": "Slater",
+          "team": "HUL",
+          "position": "MID",
+          "price": 4.5,
+          "ev": 3.25,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 484420,
+          "name": "E.Le F\u00e9e",
+          "team": "SUN",
+          "position": "MID",
+          "price": 5.6,
+          "ev": 1.01,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 500040,
+          "name": "Mosquera",
+          "team": "ARS",
+          "position": "DEF",
+          "price": 5.0,
+          "ev": 0.69,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 67089,
+          "name": "Dubravka",
+          "team": "TOT",
+          "position": "GKP",
+          "price": 3.8,
+          "ev": 0.12,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 475168,
+          "name": "Jo\u00e3o Pedro",
+          "team": "CHE",
+          "position": "FWD",
+          "price": 7.5,
+          "ev": 2.76,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 223094,
+          "name": "Haaland",
+          "team": "MCI",
+          "position": "FWD",
+          "price": 15.9,
+          "ev": 5.49,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 482973,
+          "name": "Igor Jesus",
+          "team": "NFO",
+          "position": "FWD",
+          "price": 5.6,
+          "ev": 2.08,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 446008,
+          "name": "Mbeumo",
+          "team": "MUN",
+          "position": "MID",
+          "price": 7.5,
+          "ev": 4.36,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 141746,
+          "name": "B.Fernandes",
+          "team": "MUN",
+          "position": "MID",
+          "price": 11.7,
+          "ev": 5.93,
+          "multiplier": 2,
+          "is_captain": true
+        },
+        {
+          "code": 60307,
+          "name": "Gro\u00df",
+          "team": "BHA",
+          "position": "MID",
+          "price": 6.4,
+          "ev": 4.39,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 461102,
+          "name": "Thomas",
+          "team": "COV",
+          "position": "DEF",
+          "price": 3.9,
+          "ev": 2.84,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 95658,
+          "name": "Maguire",
+          "team": "MUN",
+          "position": "DEF",
+          "price": 4.5,
+          "ev": 2.64,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 226597,
+          "name": "Gabriel",
+          "team": "ARS",
+          "position": "DEF",
+          "price": 8.3,
+          "ev": 4.66,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 108416,
+          "name": "Egan",
+          "team": "HUL",
+          "position": "DEF",
+          "price": 3.9,
+          "ev": 3.38,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 485055,
+          "name": "Kinsky",
+          "team": "TOT",
+          "position": "GKP",
+          "price": 4.5,
+          "ev": 3.6,
+          "multiplier": 1,
+          "is_captain": false
+        }
+      ]
+    },
+    {
+      "entry_id": 5475730,
+      "entry_name": "mbappe special",
+      "player_name": "Kaustav Sikder",
+      "rank": 6,
+      "last_rank": 6,
+      "total": 793,
+      "event_total": 13,
+      "is_us": false,
+      "chips_used": [],
+      "bank": 0.3,
+      "team_value": 100.1,
+      "projected_next_ev": 34.8,
+      "captain": {
+        "code": 223094,
+        "name": "Haaland",
+        "team": "MCI",
+        "position": "FWD",
+        "price": 15.9,
+        "ev": 5.49,
+        "multiplier": 2,
+        "is_captain": true
+      },
+      "squad": [
+        {
+          "code": 543158,
+          "name": "Barco",
+          "team": "CHE",
+          "position": "MID",
+          "price": 5.3,
+          "ev": 1.21,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 432720,
+          "name": "Trafford",
+          "team": "LEE",
+          "position": "GKP",
+          "price": 5.2,
+          "ev": 5.0,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 193278,
+          "name": "Coyle",
+          "team": "HUL",
+          "position": "DEF",
+          "price": 4.0,
+          "ev": 0.03,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 550864,
+          "name": "Yoro",
+          "team": "MUN",
+          "position": "DEF",
+          "price": 4.8,
+          "ev": 0.02,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 465730,
+          "name": "De Cuyper",
+          "team": "BHA",
+          "position": "DEF",
+          "price": 5.8,
+          "ev": 4.18,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 223340,
+          "name": "Saka",
+          "team": "ARS",
+          "position": "MID",
+          "price": 9.4,
+          "ev": 0.04,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 466052,
+          "name": "Cherki",
+          "team": "MCI",
+          "position": "MID",
+          "price": 7.4,
+          "ev": 2.98,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 448047,
+          "name": "Enzo",
+          "team": "MCI",
+          "position": "MID",
+          "price": 6.8,
+          "ev": 3.95,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 232413,
+          "name": "Eze",
+          "team": "ARS",
+          "position": "MID",
+          "price": 6.2,
+          "ev": 2.31,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 205533,
+          "name": "Nketiah",
+          "team": "CRY",
+          "position": "FWD",
+          "price": 5.3,
+          "ev": 0.84,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 223094,
+          "name": "Haaland",
+          "team": "MCI",
+          "position": "FWD",
+          "price": 15.9,
+          "ev": 5.49,
+          "multiplier": 2,
+          "is_captain": true
+        },
+        {
+          "code": 219168,
+          "name": "Isak",
+          "team": "LIV",
+          "position": "FWD",
+          "price": 9.2,
+          "ev": 3.27,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 67089,
+          "name": "Dubravka",
+          "team": "TOT",
+          "position": "GKP",
+          "price": 3.8,
+          "ev": 0.12,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 225796,
+          "name": "James",
+          "team": "CHE",
+          "position": "DEF",
+          "price": 5.2,
+          "ev": 0.01,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 466075,
+          "name": "Calafiori",
+          "team": "ARS",
+          "position": "DEF",
+          "price": 5.5,
+          "ev": 2.43,
+          "multiplier": 0,
+          "is_captain": false
+        }
+      ]
+    },
+    {
+      "entry_id": 5103376,
+      "entry_name": "forcabarca",
+      "player_name": "Pat Thakkar",
+      "rank": 7,
+      "last_rank": 7,
+      "total": 746,
+      "event_total": 7,
+      "is_us": false,
+      "chips_used": [
+        {
+          "chip": "wildcard",
+          "gw": 2
+        },
+        {
+          "chip": "3xc",
+          "gw": 3
+        },
+        {
+          "chip": "bboost",
+          "gw": 7
+        }
+      ],
+      "bank": 0.1,
+      "team_value": 98.2,
+      "projected_next_ev": 44.2,
+      "captain": {
+        "code": 475168,
+        "name": "Jo\u00e3o Pedro",
+        "team": "CHE",
+        "position": "FWD",
+        "price": 7.5,
+        "ev": 2.76,
+        "multiplier": 2,
+        "is_captain": true
+      },
+      "squad": [
+        {
+          "code": 244851,
+          "name": "Palmer",
+          "team": "CHE",
+          "position": "MID",
+          "price": 9.5,
+          "ev": 4.36,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 204936,
+          "name": "Donnarumma",
+          "team": "MCI",
+          "position": "GKP",
+          "price": 5.3,
+          "ev": 3.74,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 441164,
+          "name": "Pedro Porro",
+          "team": "TOT",
+          "position": "DEF",
+          "price": 5.3,
+          "ev": 2.96,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 108416,
+          "name": "Egan",
+          "team": "HUL",
+          "position": "DEF",
+          "price": 3.9,
+          "ev": 3.38,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 199798,
+          "name": "Konsa",
+          "team": "ARS",
+          "position": "DEF",
+          "price": 4.5,
+          "ev": 3.58,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 607464,
+          "name": "Kayode",
+          "team": "BRE",
+          "position": "DEF",
+          "price": 4.5,
+          "ev": 3.86,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 204480,
+          "name": "Rice",
+          "team": "ARS",
+          "position": "MID",
+          "price": 7.4,
+          "ev": 4.69,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 208706,
+          "name": "Bruno G.",
+          "team": "ARS",
+          "position": "MID",
+          "price": 6.7,
+          "ev": 3.98,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 466052,
+          "name": "Cherki",
+          "team": "MCI",
+          "position": "MID",
+          "price": 7.4,
+          "ev": 2.98,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 247632,
+          "name": "Neto",
+          "team": "CHE",
+          "position": "MID",
+          "price": 6.6,
+          "ev": 5.48,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 154566,
+          "name": "Solanke",
+          "team": "TOT",
+          "position": "FWD",
+          "price": 5.8,
+          "ev": 3.5,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 475168,
+          "name": "Jo\u00e3o Pedro",
+          "team": "CHE",
+          "position": "FWD",
+          "price": 7.5,
+          "ev": 2.76,
+          "multiplier": 2,
+          "is_captain": true
+        },
+        {
+          "code": 67089,
+          "name": "Dubravka",
+          "team": "TOT",
+          "position": "GKP",
+          "price": 3.8,
+          "ev": 0.12,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 232351,
+          "name": "Giles",
+          "team": "HUL",
+          "position": "DEF",
+          "price": 4.0,
+          "ev": 1.16,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 223094,
+          "name": "Haaland",
+          "team": "MCI",
+          "position": "FWD",
+          "price": 15.9,
+          "ev": 5.49,
+          "multiplier": 0,
+          "is_captain": false
+        }
+      ]
+    },
+    {
+      "entry_id": 9765092,
+      "entry_name": "MyTeam!",
+      "player_name": "Mr Glass",
+      "rank": 8,
+      "last_rank": 8,
+      "total": 720,
+      "event_total": 19,
+      "is_us": false,
+      "chips_used": [],
+      "bank": 13.1,
+      "team_value": 100.3,
+      "projected_next_ev": 40.9,
+      "captain": {
+        "code": 475168,
+        "name": "Jo\u00e3o Pedro",
+        "team": "CHE",
+        "position": "FWD",
+        "price": 7.5,
+        "ev": 2.76,
+        "multiplier": 2,
+        "is_captain": true
+      },
+      "squad": [
+        {
+          "code": 607464,
+          "name": "Kayode",
+          "team": "BRE",
+          "position": "DEF",
+          "price": 4.5,
+          "ev": 3.86,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 432720,
+          "name": "Trafford",
+          "team": "LEE",
+          "position": "GKP",
+          "price": 5.2,
+          "ev": 5.0,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 606930,
+          "name": "Mendy",
+          "team": "HUL",
+          "position": "DEF",
+          "price": 4.1,
+          "ev": 3.92,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 198869,
+          "name": "White",
+          "team": "ARS",
+          "position": "DEF",
+          "price": 5.2,
+          "ev": 3.88,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 465730,
+          "name": "De Cuyper",
+          "team": "BHA",
+          "position": "DEF",
+          "price": 5.8,
+          "ev": 4.18,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 586309,
+          "name": "Barry",
+          "team": "EVE",
+          "position": "FWD",
+          "price": 5.7,
+          "ev": 3.48,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 244851,
+          "name": "Palmer",
+          "team": "CHE",
+          "position": "MID",
+          "price": 9.5,
+          "ev": 4.36,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 243298,
+          "name": "Gakpo",
+          "team": "LIV",
+          "position": "MID",
+          "price": 7.0,
+          "ev": 2.48,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 466525,
+          "name": "Stach",
+          "team": "LEE",
+          "position": "MID",
+          "price": 5.9,
+          "ev": 0.5,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 513545,
+          "name": "M.Sangar\u00e9",
+          "team": "BRE",
+          "position": "MID",
+          "price": 5.2,
+          "ev": 2.91,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 532529,
+          "name": "Hinshelwood",
+          "team": "BHA",
+          "position": "MID",
+          "price": 5.8,
+          "ev": 4.27,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 475168,
+          "name": "Jo\u00e3o Pedro",
+          "team": "CHE",
+          "position": "FWD",
+          "price": 7.5,
+          "ev": 2.76,
+          "multiplier": 2,
+          "is_captain": true
+        },
+        {
+          "code": 473284,
+          "name": "Tzolakis",
+          "team": "HUL",
+          "position": "GKP",
+          "price": 4.7,
+          "ev": 4.17,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 437499,
+          "name": "Lacroix",
+          "team": "CHE",
+          "position": "DEF",
+          "price": 5.8,
+          "ev": 1.73,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 543968,
+          "name": "Emersonn",
+          "team": "IPS",
+          "position": "FWD",
+          "price": 5.3,
+          "ev": 1.16,
+          "multiplier": 0,
+          "is_captain": false
+        }
+      ]
+    },
+    {
+      "entry_id": 3168209,
+      "entry_name": "Haalandaise Sauce",
+      "player_name": "Sumit Kumar Sharma",
+      "rank": 9,
+      "last_rank": 9,
+      "total": 710,
+      "event_total": 17,
+      "is_us": false,
+      "chips_used": [],
+      "bank": 3.5,
+      "team_value": 98.9,
+      "projected_next_ev": 42.2,
+      "captain": {
+        "code": 424876,
+        "name": "Szoboszlai",
+        "team": "LIV",
+        "position": "MID",
+        "price": 6.9,
+        "ev": 3.75,
+        "multiplier": 2,
+        "is_captain": true
+      },
+      "squad": [
+        {
+          "code": 437730,
+          "name": "Semenyo",
+          "team": "MCI",
+          "position": "MID",
+          "price": 8.1,
+          "ev": 3.15,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 111234,
+          "name": "Pickford",
+          "team": "EVE",
+          "position": "GKP",
+          "price": 5.5,
+          "ev": 2.74,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 480455,
+          "name": "Branthwaite",
+          "team": "EVE",
+          "position": "DEF",
+          "price": 5.5,
+          "ev": 3.76,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 146426,
+          "name": "Ajayi",
+          "team": "HUL",
+          "position": "DEF",
+          "price": 4.2,
+          "ev": 4.34,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 578153,
+          "name": "Khusanov",
+          "team": "MCI",
+          "position": "DEF",
+          "price": 5.3,
+          "ev": 3.68,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 437499,
+          "name": "Lacroix",
+          "team": "CHE",
+          "position": "DEF",
+          "price": 5.8,
+          "ev": 1.73,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 494595,
+          "name": "Wirtz",
+          "team": "LIV",
+          "position": "MID",
+          "price": 8.1,
+          "ev": 4.71,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 204480,
+          "name": "Rice",
+          "team": "ARS",
+          "position": "MID",
+          "price": 7.4,
+          "ev": 4.69,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 424876,
+          "name": "Szoboszlai",
+          "team": "LIV",
+          "position": "MID",
+          "price": 6.9,
+          "ev": 3.75,
+          "multiplier": 2,
+          "is_captain": true
+        },
+        {
+          "code": 216646,
+          "name": "Wissa",
+          "team": "NEW",
+          "position": "FWD",
+          "price": 5.7,
+          "ev": 0.04,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 502500,
+          "name": "Thiago",
+          "team": "BRE",
+          "position": "FWD",
+          "price": 7.9,
+          "ev": 4.55,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 219847,
+          "name": "Havertz",
+          "team": "ARS",
+          "position": "FWD",
+          "price": 7.5,
+          "ev": 3.01,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 40383,
+          "name": "Forster",
+          "team": "BOU",
+          "position": "GKP",
+          "price": 3.9,
+          "ev": 0.02,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 221466,
+          "name": "Senesi",
+          "team": "TOT",
+          "position": "DEF",
+          "price": 5.6,
+          "ev": 2.09,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 244850,
+          "name": "Rogers",
+          "team": "CHE",
+          "position": "MID",
+          "price": 8.0,
+          "ev": 5.63,
+          "multiplier": 0,
+          "is_captain": false
+        }
+      ]
+    },
+    {
+      "entry_id": 7912130,
+      "entry_name": "Ak.17",
+      "player_name": "Akshit Kudyar",
+      "rank": 10,
+      "last_rank": 10,
+      "total": 700,
+      "event_total": 8,
+      "is_us": false,
+      "chips_used": [],
+      "bank": 0.0,
+      "team_value": 98.3,
+      "projected_next_ev": 39.4,
+      "captain": {
+        "code": 475168,
+        "name": "Jo\u00e3o Pedro",
+        "team": "CHE",
+        "position": "FWD",
+        "price": 7.5,
+        "ev": 2.76,
+        "multiplier": 2,
+        "is_captain": true
+      },
+      "squad": [
+        {
+          "code": 141746,
+          "name": "B.Fernandes",
+          "team": "MUN",
+          "position": "MID",
+          "price": 11.7,
+          "ev": 5.93,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 111234,
+          "name": "Pickford",
+          "team": "EVE",
+          "position": "GKP",
+          "price": 5.5,
+          "ev": 2.74,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 226597,
+          "name": "Gabriel",
+          "team": "ARS",
+          "position": "DEF",
+          "price": 8.3,
+          "ev": 4.66,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 17761,
+          "name": "Tarkowski",
+          "team": "EVE",
+          "position": "DEF",
+          "price": 6.1,
+          "ev": 3.27,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 106760,
+          "name": "Shaw",
+          "team": "MUN",
+          "position": "DEF",
+          "price": 4.2,
+          "ev": 3.22,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 466075,
+          "name": "Calafiori",
+          "team": "ARS",
+          "position": "DEF",
+          "price": 5.5,
+          "ev": 2.43,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 466052,
+          "name": "Cherki",
+          "team": "MCI",
+          "position": "MID",
+          "price": 7.4,
+          "ev": 2.98,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 437730,
+          "name": "Semenyo",
+          "team": "MCI",
+          "position": "MID",
+          "price": 8.1,
+          "ev": 3.15,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 424876,
+          "name": "Szoboszlai",
+          "team": "LIV",
+          "position": "MID",
+          "price": 6.9,
+          "ev": 3.75,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 219847,
+          "name": "Havertz",
+          "team": "ARS",
+          "position": "FWD",
+          "price": 7.5,
+          "ev": 3.01,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 543968,
+          "name": "Emersonn",
+          "team": "IPS",
+          "position": "FWD",
+          "price": 5.3,
+          "ev": 1.16,
+          "multiplier": 1,
+          "is_captain": false
+        },
+        {
+          "code": 475168,
+          "name": "Jo\u00e3o Pedro",
+          "team": "CHE",
+          "position": "FWD",
+          "price": 7.5,
+          "ev": 2.76,
+          "multiplier": 2,
+          "is_captain": true
+        },
+        {
+          "code": 49262,
+          "name": "Steele",
+          "team": "BHA",
+          "position": "GKP",
+          "price": 3.8,
+          "ev": 0.01,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 434752,
+          "name": "Bijol",
+          "team": "LEE",
+          "position": "DEF",
+          "price": 4.9,
+          "ev": 0.51,
+          "multiplier": 0,
+          "is_captain": false
+        },
+        {
+          "code": 484420,
+          "name": "E.Le F\u00e9e",
+          "team": "SUN",
+          "position": "MID",
+          "price": 5.6,
+          "ev": 1.01,
+          "multiplier": 0,
+          "is_captain": false
+        }
+      ]
+    }
+  ],
+  "ownership": [
+    {
+      "code": 223094,
+      "name": "Haaland",
+      "team": "MCI",
+      "position": "FWD",
+      "price": 15.9,
+      "ev": 5.49,
+      "owned_by": [
+        "Alibrime",
+        "Bangladesh FC",
+        "Ha Ha land",
+        "Var-ified XI",
+        "forcabarca",
+        "mbappe special"
+      ],
+      "n_owned": 6,
+      "n_captained": 4,
+      "we_own": true
+    },
+    {
+      "code": 494595,
+      "name": "Wirtz",
+      "team": "LIV",
+      "position": "MID",
+      "price": 8.1,
+      "ev": 4.71,
+      "owned_by": [
+        "Alibrime",
+        "Ha Ha land",
+        "Haalandaise Sauce",
+        "Var-ified XI"
+      ],
+      "n_owned": 4,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 199798,
+      "name": "Konsa",
+      "team": "ARS",
+      "position": "DEF",
+      "price": 4.5,
+      "ev": 3.58,
+      "owned_by": [
+        "Alibrime",
+        "Ha Ha land",
+        "Var-ified XI",
+        "forcabarca"
+      ],
+      "n_owned": 4,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 475168,
+      "name": "Jo\u00e3o Pedro",
+      "team": "CHE",
+      "position": "FWD",
+      "price": 7.5,
+      "ev": 2.76,
+      "owned_by": [
+        "Ak.17",
+        "Bangladesh FC",
+        "MyTeam!",
+        "forcabarca"
+      ],
+      "n_owned": 4,
+      "n_captained": 3,
+      "we_own": false
+    },
+    {
+      "code": 67089,
+      "name": "Dubravka",
+      "team": "TOT",
+      "position": "GKP",
+      "price": 3.8,
+      "ev": 0.12,
+      "owned_by": [
+        "Alibrime",
+        "Bangladesh FC",
+        "forcabarca",
+        "mbappe special"
+      ],
+      "n_owned": 4,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 244850,
+      "name": "Rogers",
+      "team": "CHE",
+      "position": "MID",
+      "price": 8.0,
+      "ev": 5.63,
+      "owned_by": [
+        "Alibrime",
+        "Haalandaise Sauce",
+        "Var-ified XI"
+      ],
+      "n_owned": 3,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 226597,
+      "name": "Gabriel",
+      "team": "ARS",
+      "position": "DEF",
+      "price": 8.3,
+      "ev": 4.66,
+      "owned_by": [
+        "Ak.17",
+        "Bangladesh FC",
+        "Var-ified XI"
+      ],
+      "n_owned": 3,
+      "n_captained": 0,
+      "we_own": true
+    },
+    {
+      "code": 60307,
+      "name": "Gro\u00df",
+      "team": "BHA",
+      "position": "MID",
+      "price": 6.4,
+      "ev": 4.39,
+      "owned_by": [
+        "Bangladesh FC",
+        "Ha Ha land",
+        "Var-ified XI"
+      ],
+      "n_owned": 3,
+      "n_captained": 0,
+      "we_own": true
+    },
+    {
+      "code": 465730,
+      "name": "De Cuyper",
+      "team": "BHA",
+      "position": "DEF",
+      "price": 5.8,
+      "ev": 4.18,
+      "owned_by": [
+        "Ha Ha land",
+        "MyTeam!",
+        "mbappe special"
+      ],
+      "n_owned": 3,
+      "n_captained": 0,
+      "we_own": true
+    },
+    {
+      "code": 154561,
+      "name": "Raya",
+      "team": "ARS",
+      "position": "GKP",
+      "price": 6.2,
+      "ev": 3.71,
+      "owned_by": [
+        "Alibrime",
+        "Ha Ha land",
+        "Var-ified XI"
+      ],
+      "n_owned": 3,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 466052,
+      "name": "Cherki",
+      "team": "MCI",
+      "position": "MID",
+      "price": 7.4,
+      "ev": 2.98,
+      "owned_by": [
+        "Ak.17",
+        "forcabarca",
+        "mbappe special"
+      ],
+      "n_owned": 3,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 543968,
+      "name": "Emersonn",
+      "team": "IPS",
+      "position": "FWD",
+      "price": 5.3,
+      "ev": 1.16,
+      "owned_by": [
+        "Ak.17",
+        "Ha Ha land",
+        "MyTeam!"
+      ],
+      "n_owned": 3,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 141746,
+      "name": "B.Fernandes",
+      "team": "MUN",
+      "position": "MID",
+      "price": 11.7,
+      "ev": 5.93,
+      "owned_by": [
+        "Ak.17",
+        "Bangladesh FC"
+      ],
+      "n_owned": 2,
+      "n_captained": 1,
+      "we_own": false
+    },
+    {
+      "code": 432720,
+      "name": "Trafford",
+      "team": "LEE",
+      "position": "GKP",
+      "price": 5.2,
+      "ev": 5.0,
+      "owned_by": [
+        "MyTeam!",
+        "mbappe special"
+      ],
+      "n_owned": 2,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 201658,
+      "name": "Tavernier",
+      "team": "BOU",
+      "position": "MID",
+      "price": 6.8,
+      "ev": 4.85,
+      "owned_by": [
+        "Alibrime",
+        "Ha Ha land"
+      ],
+      "n_owned": 2,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 204480,
+      "name": "Rice",
+      "team": "ARS",
+      "position": "MID",
+      "price": 7.4,
+      "ev": 4.69,
+      "owned_by": [
+        "Haalandaise Sauce",
+        "forcabarca"
+      ],
+      "n_owned": 2,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 522047,
+      "name": "Muharemovi\u0107",
+      "team": "LEE",
+      "position": "DEF",
+      "price": 5.5,
+      "ev": 4.39,
+      "owned_by": [
+        "Alibrime",
+        "Ha Ha land"
+      ],
+      "n_owned": 2,
+      "n_captained": 0,
+      "we_own": true
+    },
+    {
+      "code": 244851,
+      "name": "Palmer",
+      "team": "CHE",
+      "position": "MID",
+      "price": 9.5,
+      "ev": 4.36,
+      "owned_by": [
+        "MyTeam!",
+        "forcabarca"
+      ],
+      "n_owned": 2,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 483067,
+      "name": "Silva",
+      "team": "BOU",
+      "position": "DEF",
+      "price": 5.3,
+      "ev": 4.24,
+      "owned_by": [
+        "Alibrime",
+        "Var-ified XI"
+      ],
+      "n_owned": 2,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 473284,
+      "name": "Tzolakis",
+      "team": "HUL",
+      "position": "GKP",
+      "price": 4.7,
+      "ev": 4.17,
+      "owned_by": [
+        "Ha Ha land",
+        "MyTeam!"
+      ],
+      "n_owned": 2,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 607464,
+      "name": "Kayode",
+      "team": "BRE",
+      "position": "DEF",
+      "price": 4.5,
+      "ev": 3.86,
+      "owned_by": [
+        "MyTeam!",
+        "forcabarca"
+      ],
+      "n_owned": 2,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 424876,
+      "name": "Szoboszlai",
+      "team": "LIV",
+      "position": "MID",
+      "price": 6.9,
+      "ev": 3.75,
+      "owned_by": [
+        "Ak.17",
+        "Haalandaise Sauce"
+      ],
+      "n_owned": 2,
+      "n_captained": 1,
+      "we_own": false
+    },
+    {
+      "code": 184029,
+      "name": "\u00d8degaard",
+      "team": "ARS",
+      "position": "MID",
+      "price": 6.8,
+      "ev": 3.73,
+      "owned_by": [
+        "Alibrime",
+        "Ha Ha land"
+      ],
+      "n_owned": 2,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 586309,
+      "name": "Barry",
+      "team": "EVE",
+      "position": "FWD",
+      "price": 5.7,
+      "ev": 3.48,
+      "owned_by": [
+        "MyTeam!",
+        "Var-ified XI"
+      ],
+      "n_owned": 2,
+      "n_captained": 0,
+      "we_own": true
+    },
+    {
+      "code": 108416,
+      "name": "Egan",
+      "team": "HUL",
+      "position": "DEF",
+      "price": 3.9,
+      "ev": 3.38,
+      "owned_by": [
+        "Bangladesh FC",
+        "forcabarca"
+      ],
+      "n_owned": 2,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 444102,
+      "name": "Evanilson",
+      "team": "BOU",
+      "position": "FWD",
+      "price": 6.7,
+      "ev": 3.37,
+      "owned_by": [
+        "Ha Ha land",
+        "Var-ified XI"
+      ],
+      "n_owned": 2,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 243413,
+      "name": "Slater",
+      "team": "HUL",
+      "position": "MID",
+      "price": 4.5,
+      "ev": 3.25,
+      "owned_by": [
+        "Bangladesh FC",
+        "Var-ified XI"
+      ],
+      "n_owned": 2,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 437730,
+      "name": "Semenyo",
+      "team": "MCI",
+      "position": "MID",
+      "price": 8.1,
+      "ev": 3.15,
+      "owned_by": [
+        "Ak.17",
+        "Haalandaise Sauce"
+      ],
+      "n_owned": 2,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 219847,
+      "name": "Havertz",
+      "team": "ARS",
+      "position": "FWD",
+      "price": 7.5,
+      "ev": 3.01,
+      "owned_by": [
+        "Ak.17",
+        "Haalandaise Sauce"
+      ],
+      "n_owned": 2,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 111234,
+      "name": "Pickford",
+      "team": "EVE",
+      "position": "GKP",
+      "price": 5.5,
+      "ev": 2.74,
+      "owned_by": [
+        "Ak.17",
+        "Haalandaise Sauce"
+      ],
+      "n_owned": 2,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 466075,
+      "name": "Calafiori",
+      "team": "ARS",
+      "position": "DEF",
+      "price": 5.5,
+      "ev": 2.43,
+      "owned_by": [
+        "Ak.17",
+        "mbappe special"
+      ],
+      "n_owned": 2,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 437499,
+      "name": "Lacroix",
+      "team": "CHE",
+      "position": "DEF",
+      "price": 5.8,
+      "ev": 1.73,
+      "owned_by": [
+        "Haalandaise Sauce",
+        "MyTeam!"
+      ],
+      "n_owned": 2,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 484420,
+      "name": "E.Le F\u00e9e",
+      "team": "SUN",
+      "position": "MID",
+      "price": 5.6,
+      "ev": 1.01,
+      "owned_by": [
+        "Ak.17",
+        "Bangladesh FC"
+      ],
+      "n_owned": 2,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 247632,
+      "name": "Neto",
+      "team": "CHE",
+      "position": "MID",
+      "price": 6.6,
+      "ev": 5.48,
+      "owned_by": [
+        "forcabarca"
+      ],
+      "n_owned": 1,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 489639,
+      "name": "Verbruggen",
+      "team": "BHA",
+      "position": "GKP",
+      "price": 5.0,
+      "ev": 4.68,
+      "owned_by": [
+        "Var-ified XI"
+      ],
+      "n_owned": 1,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 502500,
+      "name": "Thiago",
+      "team": "BRE",
+      "position": "FWD",
+      "price": 7.9,
+      "ev": 4.55,
+      "owned_by": [
+        "Haalandaise Sauce"
+      ],
+      "n_owned": 1,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 463981,
+      "name": "Hill",
+      "team": "BOU",
+      "position": "DEF",
+      "price": 6.0,
+      "ev": 4.46,
+      "owned_by": [
+        "Ha Ha land"
+      ],
+      "n_owned": 1,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 446008,
+      "name": "Mbeumo",
+      "team": "MUN",
+      "position": "MID",
+      "price": 7.5,
+      "ev": 4.36,
+      "owned_by": [
+        "Bangladesh FC"
+      ],
+      "n_owned": 1,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 610799,
+      "name": "Vuskovic",
+      "team": "BHA",
+      "position": "DEF",
+      "price": 5.6,
+      "ev": 4.36,
+      "owned_by": [
+        "Alibrime"
+      ],
+      "n_owned": 1,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 201666,
+      "name": "Barnes",
+      "team": "NEW",
+      "position": "MID",
+      "price": 6.6,
+      "ev": 4.35,
+      "owned_by": [
+        "Var-ified XI"
+      ],
+      "n_owned": 1,
+      "n_captained": 0,
+      "we_own": true
+    },
+    {
+      "code": 146426,
+      "name": "Ajayi",
+      "team": "HUL",
+      "position": "DEF",
+      "price": 4.2,
+      "ev": 4.34,
+      "owned_by": [
+        "Haalandaise Sauce"
+      ],
+      "n_owned": 1,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 532529,
+      "name": "Hinshelwood",
+      "team": "BHA",
+      "position": "MID",
+      "price": 5.8,
+      "ev": 4.27,
+      "owned_by": [
+        "MyTeam!"
+      ],
+      "n_owned": 1,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 208706,
+      "name": "Bruno G.",
+      "team": "ARS",
+      "position": "MID",
+      "price": 6.7,
+      "ev": 3.98,
+      "owned_by": [
+        "forcabarca"
+      ],
+      "n_owned": 1,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 448047,
+      "name": "Enzo",
+      "team": "MCI",
+      "position": "MID",
+      "price": 6.8,
+      "ev": 3.95,
+      "owned_by": [
+        "mbappe special"
+      ],
+      "n_owned": 1,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 606930,
+      "name": "Mendy",
+      "team": "HUL",
+      "position": "DEF",
+      "price": 4.1,
+      "ev": 3.92,
+      "owned_by": [
+        "MyTeam!"
+      ],
+      "n_owned": 1,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 198869,
+      "name": "White",
+      "team": "ARS",
+      "position": "DEF",
+      "price": 5.2,
+      "ev": 3.88,
+      "owned_by": [
+        "MyTeam!"
+      ],
+      "n_owned": 1,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 480455,
+      "name": "Branthwaite",
+      "team": "EVE",
+      "position": "DEF",
+      "price": 5.5,
+      "ev": 3.76,
+      "owned_by": [
+        "Haalandaise Sauce"
+      ],
+      "n_owned": 1,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 204936,
+      "name": "Donnarumma",
+      "team": "MCI",
+      "position": "GKP",
+      "price": 5.3,
+      "ev": 3.74,
+      "owned_by": [
+        "forcabarca"
+      ],
+      "n_owned": 1,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 578153,
+      "name": "Khusanov",
+      "team": "MCI",
+      "position": "DEF",
+      "price": 5.3,
+      "ev": 3.68,
+      "owned_by": [
+        "Haalandaise Sauce"
+      ],
+      "n_owned": 1,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 200834,
+      "name": "Mukiele",
+      "team": "SUN",
+      "position": "DEF",
+      "price": 5.3,
+      "ev": 3.61,
+      "owned_by": [
+        "Var-ified XI"
+      ],
+      "n_owned": 1,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 485055,
+      "name": "Kinsky",
+      "team": "TOT",
+      "position": "GKP",
+      "price": 4.5,
+      "ev": 3.6,
+      "owned_by": [
+        "Bangladesh FC"
+      ],
+      "n_owned": 1,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 469142,
+      "name": "Van Hecke",
+      "team": "TOT",
+      "position": "DEF",
+      "price": 5.2,
+      "ev": 3.59,
+      "owned_by": [
+        "Ha Ha land"
+      ],
+      "n_owned": 1,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 154566,
+      "name": "Solanke",
+      "team": "TOT",
+      "position": "FWD",
+      "price": 5.8,
+      "ev": 3.5,
+      "owned_by": [
+        "forcabarca"
+      ],
+      "n_owned": 1,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 122806,
+      "name": "McGinn",
+      "team": "AVL",
+      "position": "MID",
+      "price": 5.3,
+      "ev": 3.32,
+      "owned_by": [
+        "Ha Ha land"
+      ],
+      "n_owned": 1,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 17761,
+      "name": "Tarkowski",
+      "team": "EVE",
+      "position": "DEF",
+      "price": 6.1,
+      "ev": 3.27,
+      "owned_by": [
+        "Ak.17"
+      ],
+      "n_owned": 1,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 219168,
+      "name": "Isak",
+      "team": "LIV",
+      "position": "FWD",
+      "price": 9.2,
+      "ev": 3.27,
+      "owned_by": [
+        "mbappe special"
+      ],
+      "n_owned": 1,
+      "n_captained": 0,
+      "we_own": true
+    },
+    {
+      "code": 517052,
+      "name": "N.Jackson",
+      "team": "AVL",
+      "position": "FWD",
+      "price": 7.0,
+      "ev": 3.23,
+      "owned_by": [
+        "Alibrime"
+      ],
+      "n_owned": 1,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 106760,
+      "name": "Shaw",
+      "team": "MUN",
+      "position": "DEF",
+      "price": 4.2,
+      "ev": 3.22,
+      "owned_by": [
+        "Ak.17"
+      ],
+      "n_owned": 1,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 441164,
+      "name": "Pedro Porro",
+      "team": "TOT",
+      "position": "DEF",
+      "price": 5.3,
+      "ev": 2.96,
+      "owned_by": [
+        "forcabarca"
+      ],
+      "n_owned": 1,
+      "n_captained": 0,
+      "we_own": false
+    },
+    {
+      "code": 513545,
+      "name": "M.Sangar\u00e9",
+      "team": "BRE",
+      "position": "MID",
+      "price": 5.2,
+      "ev": 2.91,
+      "owned_by": [
+        "MyTeam!"
+      ],
+      "n_owned": 1,
+      "n_captained": 0,
+      "we_own": false
+    }
+  ],
+  "differentials": {
+    "our_edges": [
+      {
+        "code": 606702,
+        "name": "Jacquet",
+        "team": "LIV",
+        "position": "DEF",
+        "price": 5.3,
+        "ev": 4.58,
+        "n_owned": 0
+      },
+      {
+        "code": 522047,
+        "name": "Muharemovi\u0107",
+        "team": "LEE",
+        "position": "DEF",
+        "price": 5.5,
+        "ev": 4.39,
+        "n_owned": 2
+      },
+      {
+        "code": 201666,
+        "name": "Barnes",
+        "team": "NEW",
+        "position": "MID",
+        "price": 6.6,
+        "ev": 4.35,
+        "n_owned": 1
+      },
+      {
+        "code": 173774,
+        "name": "Elvedi",
+        "team": "LEE",
+        "position": "DEF",
+        "price": 4.5,
+        "ev": 4.21,
+        "n_owned": 0
+      },
+      {
+        "code": 486672,
+        "name": "Caicedo",
+        "team": "CHE",
+        "position": "MID",
+        "price": 5.3,
+        "ev": 4.07,
+        "n_owned": 0
+      },
+      {
+        "code": 215379,
+        "name": "Anderson",
+        "team": "MCI",
+        "position": "MID",
+        "price": 6.2,
+        "ev": 4.03,
+        "n_owned": 0
+      },
+      {
+        "code": 116535,
+        "name": "A.Becker",
+        "team": "LIV",
+        "position": "GKP",
+        "price": 5.5,
+        "ev": 3.8,
+        "n_owned": 0
+      },
+      {
+        "code": 586309,
+        "name": "Barry",
+        "team": "EVE",
+        "position": "FWD",
+        "price": 5.7,
+        "ev": 3.48,
+        "n_owned": 2
+      }
+    ],
+    "threats": [
+      {
+        "code": 494595,
+        "name": "Wirtz",
+        "team": "LIV",
+        "position": "MID",
+        "price": 8.1,
+        "ev": 4.71,
+        "owned_by": [
+          "Alibrime",
+          "Ha Ha land",
+          "Haalandaise Sauce",
+          "Var-ified XI"
+        ],
+        "n_owned": 4,
+        "n_captained": 0,
+        "we_own": false
+      },
+      {
+        "code": 199798,
+        "name": "Konsa",
+        "team": "ARS",
+        "position": "DEF",
+        "price": 4.5,
+        "ev": 3.58,
+        "owned_by": [
+          "Alibrime",
+          "Ha Ha land",
+          "Var-ified XI",
+          "forcabarca"
+        ],
+        "n_owned": 4,
+        "n_captained": 0,
+        "we_own": false
+      },
+      {
+        "code": 475168,
+        "name": "Jo\u00e3o Pedro",
+        "team": "CHE",
+        "position": "FWD",
+        "price": 7.5,
+        "ev": 2.76,
+        "owned_by": [
+          "Ak.17",
+          "Bangladesh FC",
+          "MyTeam!",
+          "forcabarca"
+        ],
+        "n_owned": 4,
+        "n_captained": 3,
+        "we_own": false
+      },
+      {
+        "code": 67089,
+        "name": "Dubravka",
+        "team": "TOT",
+        "position": "GKP",
+        "price": 3.8,
+        "ev": 0.12,
+        "owned_by": [
+          "Alibrime",
+          "Bangladesh FC",
+          "forcabarca",
+          "mbappe special"
+        ],
+        "n_owned": 4,
+        "n_captained": 0,
+        "we_own": false
+      },
+      {
+        "code": 244850,
+        "name": "Rogers",
+        "team": "CHE",
+        "position": "MID",
+        "price": 8.0,
+        "ev": 5.63,
+        "owned_by": [
+          "Alibrime",
+          "Haalandaise Sauce",
+          "Var-ified XI"
+        ],
+        "n_owned": 3,
+        "n_captained": 0,
+        "we_own": false
+      },
+      {
+        "code": 154561,
+        "name": "Raya",
+        "team": "ARS",
+        "position": "GKP",
+        "price": 6.2,
+        "ev": 3.71,
+        "owned_by": [
+          "Alibrime",
+          "Ha Ha land",
+          "Var-ified XI"
+        ],
+        "n_owned": 3,
+        "n_captained": 0,
+        "we_own": false
+      },
+      {
+        "code": 466052,
+        "name": "Cherki",
+        "team": "MCI",
+        "position": "MID",
+        "price": 7.4,
+        "ev": 2.98,
+        "owned_by": [
+          "Ak.17",
+          "forcabarca",
+          "mbappe special"
+        ],
+        "n_owned": 3,
+        "n_captained": 0,
+        "we_own": false
+      },
+      {
+        "code": 543968,
+        "name": "Emersonn",
+        "team": "IPS",
+        "position": "FWD",
+        "price": 5.3,
+        "ev": 1.16,
+        "owned_by": [
+          "Ak.17",
+          "Ha Ha land",
+          "MyTeam!"
+        ],
+        "n_owned": 3,
+        "n_captained": 0,
+        "we_own": false
+      }
+    ]
+  }
+}

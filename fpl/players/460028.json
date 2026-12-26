@@ -1,0 +1,95 @@
+{
+  "code": 460028,
+  "name": "Colwill",
+  "position": "DEF",
+  "team": "CHE",
+  "price": 4.8,
+  "ev_points": 0.11,
+  "horizon_ev": 12.21,
+  "q10_points": 0.0,
+  "q90_points": 0.0,
+  "ev_minutes": 2.6,
+  "p_appearance": 0.036,
+  "p_60_plus": 0.025,
+  "p_clean_sheet": 0.322,
+  "model_version": "20261226T184839Z",
+  "flag": {
+    "status": "s",
+    "news": "Suspended until 30 Dec",
+    "chance": 0
+  },
+  "recent": [
+    {
+      "gw": 16,
+      "opp": "AVL",
+      "home": true,
+      "minutes": 90,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.06
+    },
+    {
+      "gw": 15,
+      "opp": "MCI",
+      "home": false,
+      "minutes": 90,
+      "points": 4,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 1.09
+    },
+    {
+      "gw": 14,
+      "opp": "LIV",
+      "home": true,
+      "minutes": 90,
+      "points": 5,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 13,
+      "opp": "CRY",
+      "home": true,
+      "minutes": 90,
+      "points": 8,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.37
+    },
+    {
+      "gw": 12,
+      "opp": "NFO",
+      "home": false,
+      "minutes": 34,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 11,
+      "opp": "LEE",
+      "home": true,
+      "minutes": 90,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.2
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "code": 536661,
+  "name": "N.Angulo",
+  "position": "MID",
+  "team": "SUN",
+  "price": 4.9,
+  "ev_points": 0.08,
+  "horizon_ev": 8.01,
+  "q10_points": 0.0,
+  "q90_points": 0.0,
+  "ev_minutes": 2.1,
+  "p_appearance": 0.032,
+  "p_60_plus": 0.019,
+  "p_clean_sheet": 0.217,
+  "model_version": "20261226T184839Z",
+  "flag": {
+    "status": "s",
+    "news": "Suspended until 2 Jan",
+    "chance": 0
+  },
+  "recent": [
+    {
+      "gw": 17,
+      "opp": "EVE",
+      "home": false,
+      "minutes": 90,
+      "points": 12,
+      "goals": 1,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 3,
+      "xgi": 0.23
+    },
+    {
+      "gw": 16,
+      "opp": "CRY",
+      "home": true,
+      "minutes": 90,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.04
+    },
+    {
+      "gw": 15,
+      "opp": "NFO",
+      "home": true,
+      "minutes": 76,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.03
+    },
+    {
+      "gw": 14,
+      "opp": "NEW",
+      "home": false,
+      "minutes": 27,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 13,
+      "opp": "LIV",
+      "home": false,
+      "minutes": 16,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 12,
+      "opp": "TOT",
+      "home": true,
+      "minutes": 14,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.05
+    }
+  ]
+}
