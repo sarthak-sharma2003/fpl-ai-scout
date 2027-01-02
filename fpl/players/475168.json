@@ -1,0 +1,90 @@
+{
+  "code": 475168,
+  "name": "Jo\u00e3o Pedro",
+  "position": "FWD",
+  "team": "CHE",
+  "price": 7.9,
+  "ev_points": 3.56,
+  "horizon_ev": 15.21,
+  "q10_points": 1.0,
+  "q90_points": 8.05,
+  "ev_minutes": 61.9,
+  "p_appearance": 0.953,
+  "p_60_plus": 0.555,
+  "p_clean_sheet": 0.236,
+  "model_version": "20270102T192612Z",
+  "recent": [
+    {
+      "gw": 18,
+      "opp": "IPS",
+      "home": false,
+      "minutes": 10,
+      "points": 5,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.14
+    },
+    {
+      "gw": 17,
+      "opp": "COV",
+      "home": false,
+      "minutes": 65,
+      "points": 17,
+      "goals": 3,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 3,
+      "xgi": 1.51
+    },
+    {
+      "gw": 16,
+      "opp": "AVL",
+      "home": true,
+      "minutes": 28,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.03
+    },
+    {
+      "gw": 15,
+      "opp": "MCI",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 14,
+      "opp": "LIV",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 13,
+      "opp": "CRY",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

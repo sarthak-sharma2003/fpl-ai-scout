@@ -1,0 +1,90 @@
+{
+  "code": 474120,
+  "name": "Enciso",
+  "position": "MID",
+  "team": "IPS",
+  "price": 5.5,
+  "ev_points": 3.69,
+  "horizon_ev": 14.14,
+  "q10_points": 1.0,
+  "q90_points": 8.39,
+  "ev_minutes": 77.3,
+  "p_appearance": 0.955,
+  "p_60_plus": 0.81,
+  "p_clean_sheet": 0.226,
+  "model_version": "20270102T192612Z",
+  "recent": [
+    {
+      "gw": 19,
+      "opp": "ARS",
+      "home": false,
+      "minutes": 87,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.2
+    },
+    {
+      "gw": 18,
+      "opp": "CHE",
+      "home": true,
+      "minutes": 70,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.22
+    },
+    {
+      "gw": 17,
+      "opp": "BRE",
+      "home": true,
+      "minutes": 23,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.16
+    },
+    {
+      "gw": 16,
+      "opp": "BHA",
+      "home": false,
+      "minutes": 79,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.37
+    },
+    {
+      "gw": 15,
+      "opp": "NEW",
+      "home": true,
+      "minutes": 72,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.22
+    },
+    {
+      "gw": 14,
+      "opp": "LEE",
+      "home": false,
+      "minutes": 63,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    }
+  ]
+}

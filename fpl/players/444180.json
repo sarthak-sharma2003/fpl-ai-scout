@@ -1,0 +1,90 @@
+{
+  "code": 444180,
+  "name": "Anthony",
+  "position": "MID",
+  "team": "BRE",
+  "price": 5.9,
+  "ev_points": 2.98,
+  "horizon_ev": 15.7,
+  "q10_points": 1.0,
+  "q90_points": 6.4,
+  "ev_minutes": 81.6,
+  "p_appearance": 0.975,
+  "p_60_plus": 0.872,
+  "p_clean_sheet": 0.148,
+  "model_version": "20270102T192612Z",
+  "recent": [
+    {
+      "gw": 19,
+      "opp": "CRY",
+      "home": true,
+      "minutes": 83,
+      "points": 10,
+      "goals": 1,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.96
+    },
+    {
+      "gw": 18,
+      "opp": "COV",
+      "home": false,
+      "minutes": 72,
+      "points": 8,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 1,
+      "xgi": 0.27
+    },
+    {
+      "gw": 17,
+      "opp": "IPS",
+      "home": false,
+      "minutes": 88,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.15
+    },
+    {
+      "gw": 16,
+      "opp": "NEW",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.14
+    },
+    {
+      "gw": 15,
+      "opp": "FUL",
+      "home": false,
+      "minutes": 90,
+      "points": 10,
+      "goals": 1,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 2,
+      "xgi": 0.97
+    },
+    {
+      "gw": 14,
+      "opp": "MCI",
+      "home": true,
+      "minutes": 66,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.38
+    }
+  ]
+}

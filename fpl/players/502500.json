@@ -1,0 +1,91 @@
+{
+  "code": 502500,
+  "name": "Thiago",
+  "position": "FWD",
+  "team": "BRE",
+  "price": 8.0,
+  "ev_points": 3.67,
+  "horizon_ev": 17.88,
+  "q10_points": 1.0,
+  "q90_points": 7.45,
+  "ev_minutes": 84.7,
+  "p_appearance": 0.978,
+  "p_60_plus": 0.923,
+  "p_clean_sheet": 0.148,
+  "model_version": "20270102T192612Z",
+  "pk": true,
+  "recent": [
+    {
+      "gw": 19,
+      "opp": "CRY",
+      "home": true,
+      "minutes": 90,
+      "points": 16,
+      "goals": 2,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 3,
+      "xgi": 1.39
+    },
+    {
+      "gw": 18,
+      "opp": "COV",
+      "home": false,
+      "minutes": 90,
+      "points": 15,
+      "goals": 1,
+      "assists": 2,
+      "cs": 0,
+      "bonus": 3,
+      "xgi": 1.28
+    },
+    {
+      "gw": 17,
+      "opp": "IPS",
+      "home": false,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.36
+    },
+    {
+      "gw": 16,
+      "opp": "NEW",
+      "home": true,
+      "minutes": 80,
+      "points": 5,
+      "goals": 0,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.59
+    },
+    {
+      "gw": 15,
+      "opp": "FUL",
+      "home": false,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.54
+    },
+    {
+      "gw": 14,
+      "opp": "MCI",
+      "home": true,
+      "minutes": 90,
+      "points": 9,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 3,
+      "xgi": 1.28
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "code": 551466,
+  "name": "Gonzalo",
+  "position": "FWD",
+  "team": "FUL",
+  "price": 5.5,
+  "ev_points": 1.29,
+  "horizon_ev": 6.27,
+  "q10_points": 0.0,
+  "q90_points": 3.76,
+  "ev_minutes": 33.1,
+  "p_appearance": 0.736,
+  "p_60_plus": 0.184,
+  "p_clean_sheet": 0.288,
+  "model_version": "20270102T192612Z",
+  "recent": [
+    {
+      "gw": 19,
+      "opp": "NFO",
+      "home": false,
+      "minutes": 14,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 18,
+      "opp": "ARS",
+      "home": true,
+      "minutes": 11,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 17,
+      "opp": "BHA",
+      "home": true,
+      "minutes": 28,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 16,
+      "opp": "LEE",
+      "home": false,
+      "minutes": 45,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 15,
+      "opp": "BRE",
+      "home": true,
+      "minutes": 38,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.75
+    },
+    {
+      "gw": 14,
+      "opp": "EVE",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

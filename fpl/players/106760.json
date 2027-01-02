@@ -1,0 +1,95 @@
+{
+  "code": 106760,
+  "name": "Shaw",
+  "position": "DEF",
+  "team": "MUN",
+  "price": 4.2,
+  "ev_points": 1.76,
+  "horizon_ev": 9.27,
+  "q10_points": 0.0,
+  "q90_points": 5.86,
+  "ev_minutes": 47.2,
+  "p_appearance": 0.6,
+  "p_60_plus": 0.487,
+  "p_clean_sheet": 0.2,
+  "model_version": "20270102T192612Z",
+  "flag": {
+    "status": "d",
+    "news": "Illness - 75% chance of playing",
+    "chance": 75
+  },
+  "recent": [
+    {
+      "gw": 19,
+      "opp": "BHA",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 18,
+      "opp": "SUN",
+      "home": true,
+      "minutes": 90,
+      "points": 7,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.03
+    },
+    {
+      "gw": 17,
+      "opp": "NFO",
+      "home": true,
+      "minutes": 90,
+      "points": 6,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 16,
+      "opp": "ARS",
+      "home": false,
+      "minutes": 90,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 15,
+      "opp": "CRY",
+      "home": false,
+      "minutes": 90,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.03
+    },
+    {
+      "gw": 14,
+      "opp": "COV",
+      "home": true,
+      "minutes": 45,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.13
+    }
+  ]
+}

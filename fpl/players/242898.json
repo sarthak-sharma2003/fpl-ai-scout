@@ -1,0 +1,90 @@
+{
+  "code": 242898,
+  "name": "Johnson",
+  "position": "MID",
+  "team": "EVE",
+  "price": 5.7,
+  "ev_points": 1.5,
+  "horizon_ev": 7.27,
+  "q10_points": 0.0,
+  "q90_points": 4.32,
+  "ev_minutes": 39.3,
+  "p_appearance": 0.727,
+  "p_60_plus": 0.292,
+  "p_clean_sheet": 0.243,
+  "model_version": "20270102T192612Z",
+  "recent": [
+    {
+      "gw": 19,
+      "opp": "LEE",
+      "home": false,
+      "minutes": 45,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 18,
+      "opp": "MCI",
+      "home": true,
+      "minutes": 78,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 17,
+      "opp": "SUN",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 16,
+      "opp": "NFO",
+      "home": false,
+      "minutes": 6,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.11
+    },
+    {
+      "gw": 15,
+      "opp": "BHA",
+      "home": false,
+      "minutes": 2,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 14,
+      "opp": "FUL",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

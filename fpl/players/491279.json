@@ -1,0 +1,90 @@
+{
+  "code": 491279,
+  "name": "Van de Ven",
+  "position": "DEF",
+  "team": "TOT",
+  "price": 5.0,
+  "ev_points": 3.71,
+  "horizon_ev": 15.8,
+  "q10_points": 1.0,
+  "q90_points": 7.54,
+  "ev_minutes": 84.4,
+  "p_appearance": 0.96,
+  "p_60_plus": 0.927,
+  "p_clean_sheet": 0.284,
+  "model_version": "20270102T192612Z",
+  "recent": [
+    {
+      "gw": 18,
+      "opp": "BHA",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 17,
+      "opp": "BOU",
+      "home": true,
+      "minutes": 90,
+      "points": 6,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 16,
+      "opp": "LIV",
+      "home": false,
+      "minutes": 90,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.02
+    },
+    {
+      "gw": 15,
+      "opp": "HUL",
+      "home": false,
+      "minutes": 90,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.06
+    },
+    {
+      "gw": 14,
+      "opp": "ARS",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.06
+    },
+    {
+      "gw": 13,
+      "opp": "FUL",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.02
+    }
+  ]
+}

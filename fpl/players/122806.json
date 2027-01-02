@@ -1,0 +1,91 @@
+{
+  "code": 122806,
+  "name": "McGinn",
+  "position": "MID",
+  "team": "AVL",
+  "price": 5.3,
+  "ev_points": 3.67,
+  "horizon_ev": 19.17,
+  "q10_points": 1.0,
+  "q90_points": 7.69,
+  "ev_minutes": 85.0,
+  "p_appearance": 0.978,
+  "p_60_plus": 0.928,
+  "p_clean_sheet": 0.305,
+  "model_version": "20270102T192612Z",
+  "pk": true,
+  "recent": [
+    {
+      "gw": 18,
+      "opp": "LIV",
+      "home": true,
+      "minutes": 90,
+      "points": 14,
+      "goals": 1,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 2,
+      "xgi": 1.07
+    },
+    {
+      "gw": 17,
+      "opp": "LEE",
+      "home": true,
+      "minutes": 90,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.24
+    },
+    {
+      "gw": 16,
+      "opp": "CHE",
+      "home": false,
+      "minutes": 87,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.1
+    },
+    {
+      "gw": 15,
+      "opp": "COV",
+      "home": false,
+      "minutes": 90,
+      "points": 6,
+      "goals": 0,
+      "assists": 1,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.76
+    },
+    {
+      "gw": 14,
+      "opp": "CRY",
+      "home": true,
+      "minutes": 77,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.19
+    },
+    {
+      "gw": 13,
+      "opp": "EVE",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.12
+    }
+  ]
+}

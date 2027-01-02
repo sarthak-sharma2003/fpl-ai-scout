@@ -1,0 +1,90 @@
+{
+  "code": 540324,
+  "name": "Belloumi",
+  "position": "MID",
+  "team": "HUL",
+  "price": 4.9,
+  "ev_points": 2.74,
+  "horizon_ev": 12.13,
+  "q10_points": 1.0,
+  "q90_points": 6.35,
+  "ev_minutes": 62.4,
+  "p_appearance": 0.915,
+  "p_60_plus": 0.583,
+  "p_clean_sheet": 0.33,
+  "model_version": "20270102T192612Z",
+  "recent": [
+    {
+      "gw": 19,
+      "opp": "SUN",
+      "home": false,
+      "minutes": 19,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.08
+    },
+    {
+      "gw": 18,
+      "opp": "LEE",
+      "home": true,
+      "minutes": 57,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.06
+    },
+    {
+      "gw": 17,
+      "opp": "LIV",
+      "home": true,
+      "minutes": 86,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.3
+    },
+    {
+      "gw": 16,
+      "opp": "MCI",
+      "home": false,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.2
+    },
+    {
+      "gw": 15,
+      "opp": "TOT",
+      "home": true,
+      "minutes": 22,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.09
+    },
+    {
+      "gw": 14,
+      "opp": "BOU",
+      "home": false,
+      "minutes": 26,
+      "points": 7,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 1,
+      "xgi": 0.41
+    }
+  ]
+}

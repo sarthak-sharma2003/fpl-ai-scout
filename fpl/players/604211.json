@@ -1,0 +1,90 @@
+{
+  "code": 604211,
+  "name": "Tutierov",
+  "position": "MID",
+  "team": "SUN",
+  "price": 4.6,
+  "ev_points": 1.41,
+  "horizon_ev": 6.82,
+  "q10_points": 0.0,
+  "q90_points": 3.09,
+  "ev_minutes": 38.9,
+  "p_appearance": 0.739,
+  "p_60_plus": 0.278,
+  "p_clean_sheet": 0.208,
+  "model_version": "20270102T192612Z",
+  "recent": [
+    {
+      "gw": 19,
+      "opp": "HUL",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 18,
+      "opp": "MUN",
+      "home": false,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 17,
+      "opp": "EVE",
+      "home": false,
+      "minutes": 70,
+      "points": 6,
+      "goals": 0,
+      "assists": 1,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.5
+    },
+    {
+      "gw": 16,
+      "opp": "CRY",
+      "home": true,
+      "minutes": 62,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.07
+    },
+    {
+      "gw": 15,
+      "opp": "NFO",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 14,
+      "opp": "NEW",
+      "home": false,
+      "minutes": 9,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

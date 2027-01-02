@@ -1,0 +1,90 @@
+{
+  "code": 152551,
+  "name": "Lerma",
+  "position": "MID",
+  "team": "CRY",
+  "price": 4.8,
+  "ev_points": 1.79,
+  "horizon_ev": 8.69,
+  "q10_points": 0.0,
+  "q90_points": 4.53,
+  "ev_minutes": 50.4,
+  "p_appearance": 0.836,
+  "p_60_plus": 0.423,
+  "p_clean_sheet": 0.159,
+  "model_version": "20270102T192612Z",
+  "recent": [
+    {
+      "gw": 19,
+      "opp": "BRE",
+      "home": false,
+      "minutes": 75,
+      "points": 4,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 18,
+      "opp": "BOU",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 17,
+      "opp": "ARS",
+      "home": true,
+      "minutes": 3,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 16,
+      "opp": "SUN",
+      "home": false,
+      "minutes": 90,
+      "points": 9,
+      "goals": 0,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 2,
+      "xgi": 0.13
+    },
+    {
+      "gw": 15,
+      "opp": "MUN",
+      "home": true,
+      "minutes": 13,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 14,
+      "opp": "AVL",
+      "home": false,
+      "minutes": 2,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

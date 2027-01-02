@@ -1,0 +1,90 @@
+{
+  "code": 171314,
+  "name": "R\u00faben",
+  "position": "DEF",
+  "team": "MCI",
+  "price": 5.4,
+  "ev_points": 2.97,
+  "horizon_ev": 14.74,
+  "q10_points": 0.0,
+  "q90_points": 6.81,
+  "ev_minutes": 79.4,
+  "p_appearance": 0.937,
+  "p_60_plus": 0.855,
+  "p_clean_sheet": 0.321,
+  "model_version": "20270102T192612Z",
+  "recent": [
+    {
+      "gw": 18,
+      "opp": "EVE",
+      "home": false,
+      "minutes": 90,
+      "points": 7,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 1,
+      "xgi": 0.01
+    },
+    {
+      "gw": 17,
+      "opp": "NEW",
+      "home": false,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 16,
+      "opp": "HUL",
+      "home": true,
+      "minutes": 82,
+      "points": 5,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.19
+    },
+    {
+      "gw": 15,
+      "opp": "CHE",
+      "home": true,
+      "minutes": 90,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 14,
+      "opp": "BRE",
+      "home": false,
+      "minutes": 90,
+      "points": 4,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 13,
+      "opp": "LEE",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

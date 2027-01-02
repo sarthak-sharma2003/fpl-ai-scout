@@ -1,0 +1,90 @@
+{
+  "code": 437499,
+  "name": "Lacroix",
+  "position": "DEF",
+  "team": "CHE",
+  "price": 5.8,
+  "ev_points": 3.56,
+  "horizon_ev": 15.86,
+  "q10_points": 0.0,
+  "q90_points": 6.55,
+  "ev_minutes": 74.5,
+  "p_appearance": 0.883,
+  "p_60_plus": 0.801,
+  "p_clean_sheet": 0.236,
+  "model_version": "20270102T192612Z",
+  "recent": [
+    {
+      "gw": 18,
+      "opp": "IPS",
+      "home": false,
+      "minutes": 90,
+      "points": 6,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.03
+    },
+    {
+      "gw": 17,
+      "opp": "COV",
+      "home": false,
+      "minutes": 90,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 16,
+      "opp": "AVL",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 15,
+      "opp": "MCI",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 14,
+      "opp": "LIV",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 13,
+      "opp": "CRY",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

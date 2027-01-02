@@ -1,0 +1,90 @@
+{
+  "code": 242893,
+  "name": "Gboho",
+  "position": "MID",
+  "team": "COV",
+  "price": 5.5,
+  "ev_points": 2.09,
+  "horizon_ev": 8.92,
+  "q10_points": 0.0,
+  "q90_points": 4.46,
+  "ev_minutes": 48.3,
+  "p_appearance": 0.841,
+  "p_60_plus": 0.384,
+  "p_clean_sheet": 0.212,
+  "model_version": "20270102T192612Z",
+  "recent": [
+    {
+      "gw": 19,
+      "opp": "LIV",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 18,
+      "opp": "BRE",
+      "home": true,
+      "minutes": 65,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.25
+    },
+    {
+      "gw": 17,
+      "opp": "CHE",
+      "home": true,
+      "minutes": 74,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.39
+    },
+    {
+      "gw": 16,
+      "opp": "BOU",
+      "home": false,
+      "minutes": 9,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.07
+    },
+    {
+      "gw": 15,
+      "opp": "AVL",
+      "home": true,
+      "minutes": 17,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 14,
+      "opp": "MUN",
+      "home": false,
+      "minutes": 45,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.04
+    }
+  ]
+}

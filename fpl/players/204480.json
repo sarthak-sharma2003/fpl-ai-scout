@@ -1,0 +1,90 @@
+{
+  "code": 204480,
+  "name": "Rice",
+  "position": "MID",
+  "team": "ARS",
+  "price": 7.4,
+  "ev_points": 3.1,
+  "horizon_ev": 13.77,
+  "q10_points": 1.0,
+  "q90_points": 8.13,
+  "ev_minutes": 77.7,
+  "p_appearance": 0.94,
+  "p_60_plus": 0.825,
+  "p_clean_sheet": 0.418,
+  "model_version": "20270102T192612Z",
+  "recent": [
+    {
+      "gw": 19,
+      "opp": "IPS",
+      "home": true,
+      "minutes": 26,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 18,
+      "opp": "FUL",
+      "home": false,
+      "minutes": 83,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.1
+    },
+    {
+      "gw": 17,
+      "opp": "CRY",
+      "home": false,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.05
+    },
+    {
+      "gw": 16,
+      "opp": "MUN",
+      "home": true,
+      "minutes": 90,
+      "points": 4,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.03
+    },
+    {
+      "gw": 15,
+      "opp": "BOU",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.52
+    },
+    {
+      "gw": 14,
+      "opp": "TOT",
+      "home": false,
+      "minutes": 90,
+      "points": 7,
+      "goals": 0,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 2,
+      "xgi": 0.21
+    }
+  ]
+}

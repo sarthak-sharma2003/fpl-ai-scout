@@ -1,0 +1,90 @@
+{
+  "code": 201658,
+  "name": "Tavernier",
+  "position": "MID",
+  "team": "BOU",
+  "price": 6.5,
+  "ev_points": 3.4,
+  "horizon_ev": 19.43,
+  "q10_points": 1.0,
+  "q90_points": 7.87,
+  "ev_minutes": 73.2,
+  "p_appearance": 0.957,
+  "p_60_plus": 0.741,
+  "p_clean_sheet": 0.179,
+  "model_version": "20270102T192612Z",
+  "recent": [
+    {
+      "gw": 18,
+      "opp": "CRY",
+      "home": false,
+      "minutes": 27,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.34
+    },
+    {
+      "gw": 17,
+      "opp": "TOT",
+      "home": false,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.4
+    },
+    {
+      "gw": 16,
+      "opp": "COV",
+      "home": true,
+      "minutes": 80,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.25
+    },
+    {
+      "gw": 15,
+      "opp": "ARS",
+      "home": false,
+      "minutes": 71,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.04
+    },
+    {
+      "gw": 14,
+      "opp": "HUL",
+      "home": true,
+      "minutes": 75,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.31
+    },
+    {
+      "gw": 13,
+      "opp": "BHA",
+      "home": true,
+      "minutes": 28,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.12
+    }
+  ]
+}

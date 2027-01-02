@@ -1,0 +1,95 @@
+{
+  "code": 209365,
+  "name": "De Ligt",
+  "position": "DEF",
+  "team": "MUN",
+  "price": 4.9,
+  "ev_points": 0.21,
+  "horizon_ev": 1.67,
+  "q10_points": 0.0,
+  "q90_points": 0.09,
+  "ev_minutes": 6.0,
+  "p_appearance": 0.117,
+  "p_60_plus": 0.041,
+  "p_clean_sheet": 0.2,
+  "model_version": "20270102T192612Z",
+  "flag": {
+    "status": "d",
+    "news": "Unspecified injury - 25% chance of playing",
+    "chance": 25
+  },
+  "recent": [
+    {
+      "gw": 19,
+      "opp": "BHA",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 18,
+      "opp": "SUN",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 17,
+      "opp": "NFO",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 16,
+      "opp": "ARS",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 15,
+      "opp": "CRY",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 14,
+      "opp": "COV",
+      "home": true,
+      "minutes": 86,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.14
+    }
+  ]
+}

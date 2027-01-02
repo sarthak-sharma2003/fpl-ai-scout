@@ -1,0 +1,90 @@
+{
+  "code": 469266,
+  "name": "Gourna-Douath",
+  "position": "MID",
+  "team": "HUL",
+  "price": 4.9,
+  "ev_points": 2.62,
+  "horizon_ev": 11.47,
+  "q10_points": 1.0,
+  "q90_points": 4.77,
+  "ev_minutes": 69.8,
+  "p_appearance": 0.925,
+  "p_60_plus": 0.701,
+  "p_clean_sheet": 0.33,
+  "model_version": "20270102T192612Z",
+  "recent": [
+    {
+      "gw": 19,
+      "opp": "SUN",
+      "home": false,
+      "minutes": 81,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 18,
+      "opp": "LEE",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 17,
+      "opp": "LIV",
+      "home": true,
+      "minutes": 90,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.2
+    },
+    {
+      "gw": 16,
+      "opp": "MCI",
+      "home": false,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 15,
+      "opp": "TOT",
+      "home": true,
+      "minutes": 90,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 14,
+      "opp": "BOU",
+      "home": false,
+      "minutes": 63,
+      "points": 9,
+      "goals": 1,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 2,
+      "xgi": 0.08
+    }
+  ]
+}

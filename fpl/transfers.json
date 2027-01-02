@@ -1,0 +1,32 @@
+{
+  "gw": 20,
+  "bank": 5,
+  "free_transfers": 1,
+  "chip_advice": null,
+  "moves": [
+    {
+      "out": {
+        "code": 606702,
+        "name": "Jacquet",
+        "team": "LIV",
+        "position": "DEF",
+        "price": 5.4,
+        "ev": 0.47,
+        "flag": {
+          "status": "d",
+          "news": "Hamstring injury - 25% chance of playing",
+          "chance": 25
+        }
+      },
+      "in": {
+        "code": 146426,
+        "name": "Ajayi",
+        "team": "HUL",
+        "position": "DEF",
+        "price": 4.2,
+        "ev": 4.57
+      }
+    }
+  ],
+  "squad_source": "synced"
+}

@@ -1,0 +1,90 @@
+{
+  "code": 243951,
+  "name": "Thomas",
+  "position": "MID",
+  "team": "HUL",
+  "price": 5.5,
+  "ev_points": 3.22,
+  "horizon_ev": 14.7,
+  "q10_points": 1.0,
+  "q90_points": 6.28,
+  "ev_minutes": 72.6,
+  "p_appearance": 0.954,
+  "p_60_plus": 0.733,
+  "p_clean_sheet": 0.33,
+  "model_version": "20270102T192612Z",
+  "recent": [
+    {
+      "gw": 19,
+      "opp": "SUN",
+      "home": false,
+      "minutes": 87,
+      "points": 7,
+      "goals": 0,
+      "assists": 1,
+      "cs": 1,
+      "bonus": 1,
+      "xgi": 0.36
+    },
+    {
+      "gw": 18,
+      "opp": "LEE",
+      "home": true,
+      "minutes": 45,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 17,
+      "opp": "LIV",
+      "home": true,
+      "minutes": 90,
+      "points": 7,
+      "goals": 0,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 2,
+      "xgi": 0.31
+    },
+    {
+      "gw": 16,
+      "opp": "MCI",
+      "home": false,
+      "minutes": 45,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 15,
+      "opp": "TOT",
+      "home": true,
+      "minutes": 68,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 14,
+      "opp": "BOU",
+      "home": false,
+      "minutes": 70,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.08
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "code": 224967,
+  "name": "Mykolenko",
+  "position": "DEF",
+  "team": "EVE",
+  "price": 4.4,
+  "ev_points": 0.12,
+  "horizon_ev": 12.76,
+  "q10_points": 0.0,
+  "q90_points": 0.0,
+  "ev_minutes": 2.8,
+  "p_appearance": 0.036,
+  "p_60_plus": 0.028,
+  "p_clean_sheet": 0.243,
+  "model_version": "20270102T192612Z",
+  "flag": {
+    "status": "s",
+    "news": "Suspended until 16 Jan",
+    "chance": 0
+  },
+  "recent": [
+    {
+      "gw": 19,
+      "opp": "LEE",
+      "home": false,
+      "minutes": 90,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.1
+    },
+    {
+      "gw": 18,
+      "opp": "MCI",
+      "home": true,
+      "minutes": 90,
+      "points": 6,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.08
+    },
+    {
+      "gw": 17,
+      "opp": "SUN",
+      "home": true,
+      "minutes": 90,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.28
+    },
+    {
+      "gw": 16,
+      "opp": "NFO",
+      "home": false,
+      "minutes": 83,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.06
+    },
+    {
+      "gw": 15,
+      "opp": "BHA",
+      "home": false,
+      "minutes": 90,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.02
+    },
+    {
+      "gw": 14,
+      "opp": "FUL",
+      "home": true,
+      "minutes": 90,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.04
+    }
+  ]
+}

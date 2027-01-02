@@ -1,0 +1,91 @@
+{
+  "code": 443261,
+  "name": "Clarke",
+  "position": "MID",
+  "team": "IPS",
+  "price": 5.1,
+  "ev_points": 2.51,
+  "horizon_ev": 10.79,
+  "q10_points": 0.0,
+  "q90_points": 5.71,
+  "ev_minutes": 57.8,
+  "p_appearance": 0.857,
+  "p_60_plus": 0.535,
+  "p_clean_sheet": 0.226,
+  "model_version": "20270102T192612Z",
+  "pk": true,
+  "recent": [
+    {
+      "gw": 19,
+      "opp": "ARS",
+      "home": false,
+      "minutes": 16,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.33
+    },
+    {
+      "gw": 18,
+      "opp": "CHE",
+      "home": true,
+      "minutes": 70,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.06
+    },
+    {
+      "gw": 17,
+      "opp": "BRE",
+      "home": true,
+      "minutes": 77,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.12
+    },
+    {
+      "gw": 16,
+      "opp": "BHA",
+      "home": false,
+      "minutes": 28,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.01
+    },
+    {
+      "gw": 15,
+      "opp": "NEW",
+      "home": true,
+      "minutes": 17,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.2
+    },
+    {
+      "gw": 14,
+      "opp": "LEE",
+      "home": false,
+      "minutes": 26,
+      "points": 4,
+      "goals": 0,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.04
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "code": 154566,
+  "name": "Solanke",
+  "position": "FWD",
+  "team": "TOT",
+  "price": 5.8,
+  "ev_points": 3.05,
+  "horizon_ev": 13.61,
+  "q10_points": 1.0,
+  "q90_points": 7.47,
+  "ev_minutes": 60.4,
+  "p_appearance": 0.932,
+  "p_60_plus": 0.541,
+  "p_clean_sheet": 0.284,
+  "model_version": "20270102T192612Z",
+  "pk": true,
+  "recent": [
+    {
+      "gw": 18,
+      "opp": "BHA",
+      "home": true,
+      "minutes": 18,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.11
+    },
+    {
+      "gw": 17,
+      "opp": "BOU",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.3
+    },
+    {
+      "gw": 16,
+      "opp": "LIV",
+      "home": false,
+      "minutes": 88,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.65
+    },
+    {
+      "gw": 15,
+      "opp": "HUL",
+      "home": false,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.58
+    },
+    {
+      "gw": 14,
+      "opp": "ARS",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.08
+    },
+    {
+      "gw": 13,
+      "opp": "FUL",
+      "home": true,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "code": 488024,
+  "name": "Yeremy",
+  "position": "MID",
+  "team": "CRY",
+  "price": 5.5,
+  "ev_points": 3.94,
+  "horizon_ev": 18.26,
+  "q10_points": 1.0,
+  "q90_points": 8.1,
+  "ev_minutes": 85.7,
+  "p_appearance": 0.983,
+  "p_60_plus": 0.936,
+  "p_clean_sheet": 0.159,
+  "model_version": "20270102T192612Z",
+  "recent": [
+    {
+      "gw": 19,
+      "opp": "BRE",
+      "home": false,
+      "minutes": 90,
+      "points": 12,
+      "goals": 1,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 2,
+      "xgi": 0.71
+    },
+    {
+      "gw": 18,
+      "opp": "BOU",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.18
+    },
+    {
+      "gw": 17,
+      "opp": "ARS",
+      "home": true,
+      "minutes": 90,
+      "points": 4,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.12
+    },
+    {
+      "gw": 16,
+      "opp": "SUN",
+      "home": false,
+      "minutes": 79,
+      "points": 5,
+      "goals": 0,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.63
+    },
+    {
+      "gw": 15,
+      "opp": "MUN",
+      "home": true,
+      "minutes": 85,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.14
+    },
+    {
+      "gw": 14,
+      "opp": "AVL",
+      "home": false,
+      "minutes": 76,
+      "points": 12,
+      "goals": 1,
+      "assists": 1,
+      "cs": 1,
+      "bonus": 2,
+      "xgi": 0.18
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "code": 533646,
+  "name": "Osorio",
+  "position": "MID",
+  "team": "CRY",
+  "price": 5.4,
+  "ev_points": 3.78,
+  "horizon_ev": 17.41,
+  "q10_points": 1.0,
+  "q90_points": 7.9,
+  "ev_minutes": 78.9,
+  "p_appearance": 0.964,
+  "p_60_plus": 0.833,
+  "p_clean_sheet": 0.159,
+  "model_version": "20270102T192612Z",
+  "recent": [
+    {
+      "gw": 19,
+      "opp": "BRE",
+      "home": false,
+      "minutes": 80,
+      "points": 10,
+      "goals": 1,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 1,
+      "xgi": 1.23
+    },
+    {
+      "gw": 18,
+      "opp": "BOU",
+      "home": true,
+      "minutes": 70,
+      "points": 3,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.04
+    },
+    {
+      "gw": 17,
+      "opp": "ARS",
+      "home": true,
+      "minutes": 86,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.32
+    },
+    {
+      "gw": 16,
+      "opp": "SUN",
+      "home": false,
+      "minutes": 45,
+      "points": 13,
+      "goals": 2,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 3,
+      "xgi": 0.6
+    },
+    {
+      "gw": 15,
+      "opp": "MUN",
+      "home": true,
+      "minutes": 76,
+      "points": 11,
+      "goals": 0,
+      "assists": 2,
+      "cs": 1,
+      "bonus": 2,
+      "xgi": 0.72
+    },
+    {
+      "gw": 14,
+      "opp": "AVL",
+      "home": false,
+      "minutes": 68,
+      "points": 5,
+      "goals": 0,
+      "assists": 1,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.09
+    }
+  ]
+}

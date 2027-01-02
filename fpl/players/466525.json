@@ -1,0 +1,90 @@
+{
+  "code": 466525,
+  "name": "Stach",
+  "position": "MID",
+  "team": "LEE",
+  "price": 5.9,
+  "ev_points": 1.85,
+  "horizon_ev": 9.52,
+  "q10_points": 0.0,
+  "q90_points": 4.02,
+  "ev_minutes": 44.3,
+  "p_appearance": 0.912,
+  "p_60_plus": 0.282,
+  "p_clean_sheet": 0.205,
+  "model_version": "20270102T192612Z",
+  "recent": [
+    {
+      "gw": 19,
+      "opp": "EVE",
+      "home": true,
+      "minutes": 20,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.16
+    },
+    {
+      "gw": 18,
+      "opp": "HUL",
+      "home": false,
+      "minutes": 29,
+      "points": 14,
+      "goals": 2,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 3,
+      "xgi": 0.25
+    },
+    {
+      "gw": 17,
+      "opp": "AVL",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 16,
+      "opp": "FUL",
+      "home": true,
+      "minutes": 28,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.08
+    },
+    {
+      "gw": 15,
+      "opp": "LIV",
+      "home": false,
+      "minutes": 0,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    },
+    {
+      "gw": 14,
+      "opp": "IPS",
+      "home": true,
+      "minutes": 26,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

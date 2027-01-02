@@ -1,0 +1,155 @@
+{
+  "gw": 20,
+  "season": "2026-27",
+  "state": "live",
+  "deadline": "2027-01-05T18:00:00Z",
+  "generated_at": "2027-01-02T19:26:27.296270Z",
+  "our_points": 53.7,
+  "insight": {
+    "text": "Your own team, with this week's transfers made.",
+    "transfer_summary": "No hits taken",
+    "captain": "Haaland"
+  },
+  "hits": 0,
+  "captain_code": 223094,
+  "vice_captain_code": 424876,
+  "bench_order": [
+    {
+      "code": 522047,
+      "name": "Muharemovi\u0107",
+      "team": "LEE",
+      "position": "DEF",
+      "price": 5.6,
+      "ev": 2.89
+    },
+    {
+      "code": 173774,
+      "name": "Elvedi",
+      "team": "LEE",
+      "position": "DEF",
+      "price": 4.6,
+      "ev": 2.82
+    },
+    {
+      "code": 586309,
+      "name": "Barry",
+      "team": "EVE",
+      "position": "FWD",
+      "price": 5.6,
+      "ev": 2.45,
+      "xi_ev": 1.96,
+      "pk": true
+    },
+    {
+      "code": 80201,
+      "name": "Leno",
+      "team": "FUL",
+      "position": "GKP",
+      "price": 4.5,
+      "ev": 3.2
+    }
+  ],
+  "pitch": {
+    "gk": [
+      {
+        "code": 432720,
+        "name": "Trafford",
+        "team": "LEE",
+        "position": "GKP",
+        "price": 5.3,
+        "ev": 3.67
+      }
+    ],
+    "def": [
+      {
+        "code": 146426,
+        "name": "Ajayi",
+        "team": "HUL",
+        "position": "DEF",
+        "price": 4.2,
+        "ev": 4.57
+      },
+      {
+        "code": 226597,
+        "name": "Gabriel",
+        "team": "ARS",
+        "position": "DEF",
+        "price": 8.4,
+        "ev": 4.74
+      },
+      {
+        "code": 465730,
+        "name": "De Cuyper",
+        "team": "BHA",
+        "position": "DEF",
+        "price": 5.9,
+        "ev": 5.32
+      }
+    ],
+    "mid": [
+      {
+        "code": 60307,
+        "name": "Gro\u00df",
+        "team": "BHA",
+        "position": "MID",
+        "price": 6.4,
+        "ev": 4.19,
+        "pk": true
+      },
+      {
+        "code": 201666,
+        "name": "Barnes",
+        "team": "NEW",
+        "position": "MID",
+        "price": 6.8,
+        "ev": 4.46,
+        "pk": true
+      },
+      {
+        "code": 424876,
+        "name": "Szoboszlai",
+        "team": "LIV",
+        "position": "MID",
+        "price": 6.9,
+        "ev": 4.49,
+        "pk": true
+      },
+      {
+        "code": 463210,
+        "name": "Charles",
+        "team": "FUL",
+        "position": "MID",
+        "price": 4.9,
+        "ev": 3.37,
+        "xi_ev": 3.03
+      },
+      {
+        "code": 486672,
+        "name": "Caicedo",
+        "team": "CHE",
+        "position": "MID",
+        "price": 5.3,
+        "ev": 3.79
+      }
+    ],
+    "fwd": [
+      {
+        "code": 219168,
+        "name": "Isak",
+        "team": "LIV",
+        "position": "FWD",
+        "price": 9.0,
+        "ev": 3.3
+      },
+      {
+        "code": 223094,
+        "name": "Haaland",
+        "team": "MCI",
+        "position": "FWD",
+        "price": 15.9,
+        "ev": 5.88,
+        "pk": true
+      }
+    ]
+  }
+}

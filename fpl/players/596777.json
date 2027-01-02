@@ -1,0 +1,90 @@
+{
+  "code": 596777,
+  "name": "Dorgu",
+  "position": "MID",
+  "team": "MUN",
+  "price": 5.7,
+  "ev_points": 3.53,
+  "horizon_ev": 14.67,
+  "q10_points": 1.0,
+  "q90_points": 8.35,
+  "ev_minutes": 79.7,
+  "p_appearance": 0.963,
+  "p_60_plus": 0.846,
+  "p_clean_sheet": 0.2,
+  "model_version": "20270102T192612Z",
+  "recent": [
+    {
+      "gw": 19,
+      "opp": "BHA",
+      "home": false,
+      "minutes": 90,
+      "points": 8,
+      "goals": 0,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 3,
+      "xgi": 0.56
+    },
+    {
+      "gw": 18,
+      "opp": "SUN",
+      "home": true,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.07
+    },
+    {
+      "gw": 17,
+      "opp": "NFO",
+      "home": true,
+      "minutes": 68,
+      "points": 5,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.06
+    },
+    {
+      "gw": 16,
+      "opp": "ARS",
+      "home": false,
+      "minutes": 45,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.09
+    },
+    {
+      "gw": 15,
+      "opp": "CRY",
+      "home": false,
+      "minutes": 27,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.09
+    },
+    {
+      "gw": 14,
+      "opp": "COV",
+      "home": true,
+      "minutes": 21,
+      "points": 0,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.11
+    }
+  ]
+}

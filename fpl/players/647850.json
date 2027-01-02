@@ -1,0 +1,90 @@
+{
+  "code": 647850,
+  "name": "Kostoulas",
+  "position": "FWD",
+  "team": "BHA",
+  "price": 5.4,
+  "ev_points": 2.6,
+  "horizon_ev": 12.79,
+  "q10_points": 1.0,
+  "q90_points": 8.07,
+  "ev_minutes": 71.3,
+  "p_appearance": 0.963,
+  "p_60_plus": 0.707,
+  "p_clean_sheet": 0.34,
+  "model_version": "20270102T192612Z",
+  "recent": [
+    {
+      "gw": 19,
+      "opp": "MUN",
+      "home": true,
+      "minutes": 65,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.25
+    },
+    {
+      "gw": 18,
+      "opp": "TOT",
+      "home": false,
+      "minutes": 81,
+      "points": 8,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 3,
+      "xgi": 0.49
+    },
+    {
+      "gw": 17,
+      "opp": "FUL",
+      "home": false,
+      "minutes": 70,
+      "points": 11,
+      "goals": 1,
+      "assists": 1,
+      "cs": 1,
+      "bonus": 2,
+      "xgi": 0.78
+    },
+    {
+      "gw": 16,
+      "opp": "IPS",
+      "home": true,
+      "minutes": 79,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 1,
+      "bonus": 0,
+      "xgi": 0.36
+    },
+    {
+      "gw": 15,
+      "opp": "EVE",
+      "home": true,
+      "minutes": 72,
+      "points": 8,
+      "goals": 1,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 2,
+      "xgi": 0.26
+    },
+    {
+      "gw": 14,
+      "opp": "NFO",
+      "home": false,
+      "minutes": 11,
+      "points": 1,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.0
+    }
+  ]
+}

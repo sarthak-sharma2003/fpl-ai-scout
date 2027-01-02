@@ -1,0 +1,90 @@
+{
+  "code": 230730,
+  "name": "Thomas-Asante",
+  "position": "FWD",
+  "team": "COV",
+  "price": 5.0,
+  "ev_points": 3.17,
+  "horizon_ev": 13.97,
+  "q10_points": 1.0,
+  "q90_points": 6.12,
+  "ev_minutes": 69.6,
+  "p_appearance": 0.953,
+  "p_60_plus": 0.684,
+  "p_clean_sheet": 0.212,
+  "model_version": "20270102T192612Z",
+  "recent": [
+    {
+      "gw": 19,
+      "opp": "LIV",
+      "home": false,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.11
+    },
+    {
+      "gw": 18,
+      "opp": "BRE",
+      "home": true,
+      "minutes": 80,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.48
+    },
+    {
+      "gw": 17,
+      "opp": "CHE",
+      "home": true,
+      "minutes": 33,
+      "points": 4,
+      "goals": 0,
+      "assists": 1,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.12
+    },
+    {
+      "gw": 16,
+      "opp": "BOU",
+      "home": false,
+      "minutes": 90,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.84
+    },
+    {
+      "gw": 15,
+      "opp": "AVL",
+      "home": true,
+      "minutes": 72,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.23
+    },
+    {
+      "gw": 14,
+      "opp": "MUN",
+      "home": false,
+      "minutes": 78,
+      "points": 2,
+      "goals": 0,
+      "assists": 0,
+      "cs": 0,
+      "bonus": 0,
+      "xgi": 0.2
+    }
+  ]
+}
